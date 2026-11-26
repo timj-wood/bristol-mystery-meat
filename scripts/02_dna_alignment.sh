@@ -1,6 +1,5 @@
 #!/bin/bash
-
-# Align the 100 tagged DNA sequences with Clustal Omega 
+# Align the 100 tagged DNA sequences with Clustal Omega, longest step of main.sh pipeline (~40 seconds on Macbook Air M4, 16gm RAM)
 
 # Exit pipeline upon error or failure
 set -euo pipefail
