@@ -2,7 +2,7 @@
 set -euo pipefail
 
 refs="data/references/references.fasta"
-ecoli="data/references/outgroup.fasta"
+ecoli="data/references/ecoli_rpob.fasta"
 queries="results/04_translated.fasta"
 
 # Reference headers: ">WP_033609627.1 DNA-directed ... [Lactiplantibacillus paraplantarum]"
@@ -18,3 +18,4 @@ cat "$queries" results/06_references_clean.fasta results/06_outgroup.fasta > res
 # Checks
 echo "References: $(grep -c '^>' results/06_references_clean.fasta)"   # expect 20
 echo "Total sequences: $(grep -c '^>' results/06_all_proteins.fasta)"  # expect 26
+grep '^>' results/06_all_proteins.fasta

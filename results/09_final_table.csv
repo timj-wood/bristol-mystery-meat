@@ -1,0 +1,6 @@
+"Cluster","Species","Size","N_outlets","Outlets"
+"1","Lactiplantibacillus plantarum",22,8,"outlet_01 outlet_02 outlet_03 outlet_04 outlet_05 outlet_06 outlet_07 outlet_08"
+"2","Staphylococcus aureus",17,2,"outlet_01 outlet_02"
+"3","Micrococcus luteus",22,7,"outlet_01 outlet_02 outlet_03 outlet_04 outlet_05 outlet_06 outlet_08"
+"4","Brachybacterium alimentarium",22,8,"outlet_01 outlet_02 outlet_03 outlet_04 outlet_05 outlet_06 outlet_07 outlet_08"
+"5","Bifidobacterium longum",17,6,"outlet_02 outlet_04 outlet_05 outlet_06 outlet_07 outlet_08"
