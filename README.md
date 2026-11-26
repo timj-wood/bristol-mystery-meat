@@ -1,6 +1,7 @@
 # Bristol Bacteria Mystery Meant 
 
 **Assignment for the MSc Bioinformatics programme at the University of Bristol**
+<<<<<<< HEAD
 
 Script run:
 
@@ -46,3 +47,5 @@ Time elapsed: 2 min 1 sec
  
 ===========================================================================
 ```
+=======
+>>>>>>> origin/main
