@@ -137,6 +137,7 @@ echo "Aligned proteins: $(grep -c '^>' results/07_aligned_proteins.fasta)" # exp
 echo "Tree file: results/08_rpoB_ML_tree.nwk"
 echo "Tree figure: figures/08_phylogeny.png"
 echo "Final table: results/09_final_table.csv"
+echo ""
 echo "Pipeline complete."
 echo "Time elapsed: $((SECONDS / 60)) min $((SECONDS % 60)) sec"
 
