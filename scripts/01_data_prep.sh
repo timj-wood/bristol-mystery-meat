@@ -30,8 +30,8 @@ done
 # concatenate all files into one, for alignment and R cluster analysis
 cat "$out_dir"/*.fasta > results/01_all_sequences.fasta
 
-# Finally, check that it has worked
-# Want 100 output for both 
+# Check that it has worked correctly
+# Expect 100 output for both outputs
 
 echo "Files copied: $(ls "$out_dir" | wc -l)"
 echo "Sequences combined: $(grep -c '^>' results/01_all_sequences.fasta)"
