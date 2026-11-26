@@ -1,4 +1,4 @@
-library(treesurgeon)
+suppressPackageStartupMessages(library(treesurgeon))
 
 # Prevents null device save, as in 03_cluster_analysis.r
 if (!interactive()) pdf(NULL)
@@ -19,7 +19,9 @@ names(protein_alignment) <- sub("_subsp\\..*$", "", names(protein_alignment))
 
 
 pdat <- phyDat(protein_alignment, type = "AA")
-pdat
+
+cat("Proteins:", length(pdat), "\n")
+cat("Alignment columns:", sum(attr(pdat, "weight")), "\n")
 
 
 # =====================
@@ -46,34 +48,31 @@ plot(rooted_NJtree, cex = 0.6, no.margin = TRUE)
 # ======================
 # Protein substitution models instead of JC/HKY: compare WAG and LG
 fit <- pml(nj_tree, data = pdat, model = "WAG")
-fitWAG <- optim.pml(fit, rearrangement = "NNI", model = "WAG")
+fitWAG <- optim.pml(fit, rearrangement = "NNI", model = "WAG",  control = pml.control(trace = 0))
 
 fit <- pml(nj_tree, data = pdat, model = "LG")
-fitLG <- optim.pml(fit, rearrangement = "NNI", model = "LG")
+fitLG <- optim.pml(fit, rearrangement = "NNI", model = "LG",  control = pml.control(trace = 0))
 
-logLik(fitWAG)
-logLik(fitLG)
+cat("Log-likelihood  WAG:", round(logLik(fitWAG), 2), " LG:", round(logLik(fitLG), 2), "\n")
 
 
 # ============================
 # 5. Model selection with AIC
 # ============================
-AIC(fitWAG)
-AIC(fitLG)
-AIC(fitWAG) - AIC(fitLG)   # positive means LG is preferred, vice versa
 
+cat("Log-likelihood  WAG:", round(logLik(fitWAG), 2), " LG:", round(logLik(fitLG), 2), "\n")
 
-# =============================================================
-# 6. Pick the model with the lower AIC and use it from here on
-# =============================================================
+# =======================================
+# 6. Pick the model with the lower AIC 
+# =======================================
 best_fit <- if (AIC(fitWAG) <= AIC(fitLG)) fitWAG else fitLG
 best_model <- best_fit$model
 cat("Model with the lower AIC:", best_model, "\n")
 
 
-# ======================================
+# ========================================
 # 7. Bootstrap support (preferred model)
-# ======================================
+# ========================================
 rooted_MLtree <- root(best_fit$tree, outgroup = OG, resolve.root = TRUE)
 
 set.seed(1)
@@ -86,7 +85,7 @@ bs_ML <- bootstrap.pml(
 rooted_MLtree <- clade_support(trees = bs_ML, con = rooted_MLtree, digits = 2)
 
 # Save the rooted ML tree with bootstrap proportions as node labels
-write.tree(rooted_MLtree, "results/07_rpoB_ML_tree.nwk")
+write.tree(rooted_MLtree, "results/08_rpoB_ML_tree.nwk")
 
 # ================
 # 8. Final figure
@@ -112,6 +111,6 @@ tree_plot <- function() {
 }
 tree_plot()   # on screen (RStudio)
 
-png("figures/07_phylogeny.png", width = 2400, height = 2200, res = 300)
+png("figures/08_phylogeny.png", width = 2400, height = 2200, res = 300)
 tree_plot()
-dev.off()
+invisible(dev.off())
