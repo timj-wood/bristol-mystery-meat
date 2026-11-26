@@ -1,0 +1,8 @@
+name: mystery-meat
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12.16
+  - biopython=1.88
+  - clustalo=1.2.4
