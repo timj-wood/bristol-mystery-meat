@@ -2,11 +2,13 @@ library(treesurgeon)
 library(cluster)
 library(ggplot2)
 
+# When this script is run in terminal, using Rscript, a null device pdf is saved, this file is irrelevant
+# Prevents null file: 
 if (!interactive()) pdf(NULL)
 
-# =================
+# ==================
 # 1. Load the data
-# =================
+# ==================
 
 # Run from the top folder of the repository: Rscript scripts/03_cluster_sequences.R
 alignment <- read.FASTA("results/02_aligned_dna.fasta")
@@ -20,9 +22,9 @@ image(alignment, show.labels = TRUE, cex = 0.4,
       col = c(hcl.colors(n = 4, palette = "zissou"), "grey", "white"))
 
 
-# ====================
+# ======================
 # 2. Pairwise distances 
-# ====================
+# ======================
 raw_distances <- dist.dna(alignment, model = "raw", pairwise.deletion = TRUE)
 # pairwise.deletion = TRUE means that each pair is compared at all sites where neither has a gap
 
@@ -37,9 +39,9 @@ max(raw_mat)
 jc_dist <- dist.dna(alignment, model = "JC69", pairwise.deletion = TRUE)
 
 
-# ===================
+# ==============
 # 3. PCoA setup
-# ===================
+# ==============
 pcoa_result <- cmdscale(jc_dist, k = 10, eig = TRUE)
 pcoa_df <- as.data.frame(pcoa_result$points)
 colnames(pcoa_df) <- paste0("PCoA", seq_len(ncol(pcoa_df)))
@@ -51,9 +53,9 @@ round(variance[1:10], 1)
 round(cumsum(variance[1:4]), 1)
 
 
-# ========================
+# ===========================
 # 4. PCoA coloured by outlet
-# ========================
+# ===========================
 p1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = outlets)) +
   geom_point(size = 3, alpha = 0.8) +
   labs(
@@ -80,9 +82,9 @@ ggsave("figures/03_pcoa_3v4_outlet.png", p2, width = 7, height = 6, dpi = 300)
 
 
 
-# =====================
+# ======================
 # 5. k-means clustering 
-# =====================
+# ======================
 pcoa_coords <- pcoa_df[, paste0("PCoA", 1:10)]
 
 set.seed(123)
@@ -92,9 +94,9 @@ pcoa_df$Cluster3 <- factor(km$cluster)
 table(pcoa_df$Cluster3)
 
 
-# =====================================
+# =======================================
 # 6. Choosing k with silhouette analysis
-# =====================================
+# =======================================
 pcoa_dist <- dist(pcoa_coords)   # Euclidean distances in PCoA space
 
 k_values <- 2:10
@@ -126,9 +128,9 @@ optimal_k
 round(mean_silhouette, 3)
 
 
-# ==============================
+# ================================
 # 7. k-means with optimal k value
-# ==============================
+# ================================
 set.seed(123)
 km_optimal <- kmeans(pcoa_coords, centers = optimal_k, nstart = 25)
 pcoa_df$Clusters <- factor(km_optimal$cluster)
@@ -146,9 +148,9 @@ p3
 ggsave("figures/03_pcoa_cluster.png", p3, width = 7, height = 6, dpi = 300)
 
 
-# ===============================================
+# ==================================================
 # 8. Comparing clusters with the outlet information
-# ===============================================
+# ==================================================
 cluster_by_outlet <- table(Cluster = pcoa_df$Clusters, Outlet = outlets)
 cluster_by_outlet
 write.csv(as.data.frame.matrix(cluster_by_outlet), "results/03_cluster_by_outlet.csv")
@@ -163,9 +165,9 @@ ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = outlets, shape = Clusters)) +
   theme_classic()
 
 
-# =============================================================
+# ================================================================
 # 9. Selecting representative sequences for each clustering group
-# =============================================================
+# ================================================================
 
 med <- medoids(pcoa_coords, km_optimal$cluster)
 reps <- labels(alignment)[med]
