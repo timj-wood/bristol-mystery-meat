@@ -119,11 +119,12 @@ if [ "$start" -le 8 ]; then
   Rscript scripts/08_phylogeny.r
   echo
 fi
+echo 
 
 
 # Step 09 Final table
 if [ "$start" -le 9 ]; then
-  echo "[9] Final table: species per cluster and number of outlets..."
+  echo "[9] Constructing final table: species per cluster and number of outlets..."
   Rscript scripts/09_summary.r
   echo
 fi
