@@ -78,9 +78,6 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 ## 3. Running the analysis
 
->[!NOTE]
-> Scripts are designed to be run from the repository root
-
 ### 3.1 Setup
 
 In terminal:
