@@ -111,7 +111,7 @@ Final table: results/09_final_table.csv
 \____/\____/_/  /_/_/   /_____/_____/ /_/ /_____/   
 
 =====================================================
-Time elapsed: 0 min 1 sec
+Time elapsed: X min X sec
 ```
 
 Scripts can also be run individually:
