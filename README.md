@@ -13,6 +13,11 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [3.1 Setup](#31-setup)
   - [3.2 Running the pipeline](#32-running-the-pipeline)
   - [3.3 Manual BLASTP step](#33-manual-step-blastp-and-reference-selection)
+    - [Step 1: Run BLASTP](#step-1-run-blastp)
+    - [Step 2: Identifying suitable references](#step-2-identifying-suitable-references)
+    - [Step 3: Resolving MULTISPECIES top hit](#step-3-resolve-multispecies-top-hits)
+    - [Step 4: Choosing and downloading references](#step-4-choose-and-download-references)
+    - [Step 5: Resuming pipeline](#step-5-resume-the-pipeline)
 - [4. Viewing results](#4-viewing-results)
 - [5. Reflection on methods used](#5-reflection-on-the-methods-used)
   - [5.1 Running everything locally](#51-running-everything-locally)
@@ -20,6 +25,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [5.3 Identifying the protein and corresponding species](#53-identifying-the-protein-and-corresponding-species)
   - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
   - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
+- [References](#references)
 
 ## 1. Repository structure
 
