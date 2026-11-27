@@ -199,7 +199,7 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 1. the two named species in the same genus with the highest identity, and
 2. the best named hit from each of the first two other genera in the list.
 
-Skip `MULTISPECIES` records, because they cannot be given a species name on the tree. The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
+If `MULTISPECIES` appears as the top hit, they cannot be given a species name on the tree, consult [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
 <p float="left">
   <img src="figures/05_blastp_queries.png" width="80%"/>
