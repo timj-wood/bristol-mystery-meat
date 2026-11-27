@@ -258,3 +258,12 @@ To produce this result, one representative per cluster was taken to the next sta
 |5|17|outlet_06_seq047|_Bifidobacterium longum_|all except 01 and 03|
 
 ### 5.2 Identifying the protein and corresponding species
+
+
+## References
+
+Jukes, T.H. and Cantor, C.R. (1969) 'Evolution of protein molecules', in Munro, H.N. (ed.) *Mammalian Protein Metabolism*. New York: Academic Press, pp. 21–132. Available at: https://doi.org/10.1016/B978-1-4832-3211-9.50009-7.
+
+Rousseeuw, P.J. (1987) 'Silhouettes: a graphical aid to the interpretation and validation of cluster analysis', *Journal of Computational and Applied Mathematics*, 20, pp. 53–65. Available at: https://doi.org/10.1016/0377-0427(87)90125-7.
+
+Sievers, F. *et al.* (2011) 'Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega', *Molecular Systems Biology*, 7, 539. Available at: https://doi.org/10.1038/msb.2011.75.
