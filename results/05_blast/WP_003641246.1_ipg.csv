@@ -1,0 +1,493 @@
+Id	Source	Nucleotide Accession	Start	Stop	Strand	Protein	Protein Name	Organism	Strain	Assembly
+17149627	RefSeq	NZ_AP028153.1	861264	864878	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AWA2045	GCF_030297735.1
+17149627	RefSeq	NZ_AZEJ01000004.1	160445	164059	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437	CGMCC 1.2437	GCF_001434175.1
+17149627	RefSeq	NZ_CAKMAN010000007.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_925281465.1
+17149627	RefSeq	NZ_CAKMCO010000003.1	245047	248661	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_925301115.1
+17149627	RefSeq	NZ_CAKMCS010000009.1	6023	9637	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_925301295.1
+17149627	RefSeq	NZ_CAKMCY010000004.1	161740	165354	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_925320525.1
+17149627	RefSeq	NZ_CAXLJR010000003.1	132162	135776	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964186765.1
+17149627	RefSeq	NZ_CAXLJZ010000005.1	249942	253556	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964186885.1
+17149627	RefSeq	NZ_CAXLKA010000007.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964186825.1
+17149627	RefSeq	NZ_CAXLKB010000003.1	249450	253064	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964187025.1
+17149627	RefSeq	NZ_CAXLKE010000002.1	132178	135792	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964186875.1
+17149627	RefSeq	NZ_CAXLKG010000001.1	132162	135776	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964186975.1
+17149627	RefSeq	NZ_CAXLKR010000001.1	176118	179732	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964187015.1
+17149627	RefSeq	NZ_CBDIXJ010000004.1	382134	385748	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VUB-B043 E5M	GCF_965286335.1
+17149627	RefSeq	NZ_CBDIXL010000005.1	1256389	1260003	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	POM1	GCF_965286015.1
+17149627	RefSeq	NZ_CBDIXM010000007.1	187028	190642	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VUB-H044 M1	GCF_965286095.1
+17149627	RefSeq	NZ_CBZW010000001.1	160917	164531	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	80	GCF_001368775.1
+17149627	RefSeq	NZ_CDXGPV010000003.1	249450	253064	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_978042085.1
+17149627	RefSeq	NZ_CDXGQQ010000002.1	132162	135776	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_978042295.1
+17149627	RefSeq	NZ_CDXGUM010000003.1	132162	135776	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_978043245.1
+17149627	RefSeq	NZ_CEMABG010000004.1	66388	70002	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980642435.1
+17149627	RefSeq	NZ_CEMAJU010000004.1	249547	253161	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980644455.1
+17149627	RefSeq	NZ_CEMAML010000004.1	66388	70002	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980645155.1
+17149627	RefSeq	NZ_CEMATQ010000004.1	66388	70002	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980647025.1
+17149627	RefSeq	NZ_CEMATS010000004.1	249547	253161	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980647035.1
+17149627	RefSeq	NZ_CEMAUL010000004.1	66388	70002	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980647225.1
+17149627	RefSeq	NZ_CEMBFX010000003.1	249942	253556	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980650185.1
+17149627	RefSeq	NZ_CEMBOG010000004.1	66388	70002	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_980652355.1
+17149627	RefSeq	NZ_CM132927.1	863301	866915	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZZM01	GCF_054031125.1
+17149627	RefSeq	NZ_CM137647.1	2256654	2260268	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PMC105	GCF_054568115.1
+17149627	RefSeq	NZ_CM149695.1	967581	971195	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SLpl002	GCF_056175105.1
+17149627	RefSeq	NZ_CM152745.1	889074	892688	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BIM B-404D	GCF_056618465.1
+17149627	RefSeq	NZ_CM173529.1	397229	400843	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_057786755.1
+17149627	RefSeq	NZ_CM176836.1	914357	917971	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP8	GCF_058134395.1
+17149627	RefSeq	NZ_CM176839.1	914357	917971	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP9	GCF_058134455.1
+17149627	RefSeq	NZ_CM176844.1	957791	961405	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP6	GCF_058134565.1
+17149627	RefSeq	NZ_CM176854.1	909918	913532	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH31	GCF_058134795.1
+17149627	RefSeq	NZ_CM176855.1	909917	913531	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH3	GCF_058134785.1
+17149627	RefSeq	NZ_CM176861.1	909919	913533	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH1	GCF_058134955.1
+17149627	RefSeq	NZ_CM176862.1	914356	917970	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP7	GCF_058135345.1
+17149627	RefSeq	NZ_CM180097.1	1521854	1525468	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	NC-034	GCF_059031825.1
+17149627	RefSeq	NZ_CM183167.1	867334	870948	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BH3-1	GCF_059488785.1
+17149627	RefSeq	NZ_CM183659.1	956190	959804	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_059547555.1
+17149627	RefSeq	NZ_CM184367.1	926775	930389	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AMS-19	GCF_059620905.1
+17149627	RefSeq	NZ_CM187592.1	901913	905527	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-8	GCF_059873725.1
+17149627	RefSeq	NZ_CM187594.1	901921	905535	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-4	GCF_059873845.1
+17149627	RefSeq	NZ_CM187605.1	901915	905529	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-6	GCF_059874185.1
+17149627	RefSeq	NZ_CM187609.1	901916	905530	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-2	GCF_059878295.1
+17149627	RefSeq	NZ_CM191276.1	869189	872803	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CMUB-N14	GCF_060336945.1
+17149627	RefSeq	NZ_CM197965.1	882917	886531	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GXS77	GCF_062004066.1
+17149627	RefSeq	NZ_CM205712.1	864677	868291	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATCC 14917	GCF_062070558.1
+17149627	RefSeq	NZ_CP013749.1	3179433	3183047	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KP	GCF_001704315.1
+17149627	RefSeq	NZ_CP013753.1	146323	149937	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DF	GCF_001704335.1
+17149627	RefSeq	NZ_CP014780.1	922424	926038	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JBE245	GCF_001596095.1
+17149627	RefSeq	NZ_CP017379.1	865227	868841	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TMW 1.1623	GCF_002117305.1
+17149627	RefSeq	NZ_CP017406.1	1800783	1804397	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-113	GCF_001990145.1
+17149627	RefSeq	NZ_CP019722.1	865840	869454	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CLP0611	GCF_002024845.1
+17149627	RefSeq	NZ_CP021528.1	2312150	2315764	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum		GCF_002174195.1
+17149627	RefSeq	NZ_CP022373.1	1348511	1352125	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	dm	GCF_002220175.1
+17149627	RefSeq	NZ_CP023174.1	145434	149048	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BDGP2	GCF_002290185.1
+17149627	RefSeq	NZ_CP023301.1	892268	895882	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	pc-26	GCF_006770485.1
+17149627	RefSeq	NZ_CP028219.1	2244896	2248510	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM100438	GCF_009913615.1
+17149627	RefSeq	NZ_CP028220.1	984527	988141	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM100440	GCF_009913635.1
+17149627	RefSeq	NZ_CP028221.1	2244138	2247752	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM100442	GCF_009913655.1
+17149627	RefSeq	NZ_CP028235.1	193990	197604	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM101511	GCF_009937825.1
+17149627	RefSeq	NZ_CP028422.1	1117030	1120644	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AS-8	GCF_003045665.1
+17149627	RefSeq	NZ_CP029349.1	931185	934799	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HAC01	GCF_003143915.1
+17149627	RefSeq	NZ_CP030881.1	1935844	1939458	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	nF1	GCF_003325395.1
+17149627	RefSeq	NZ_CP031127.2	2309913	2313527	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	022AE	GCF_021279005.2
+17149627	RefSeq	NZ_CP031318.1	711544	715158	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DR7	GCF_003586485.1
+17149627	RefSeq	NZ_CP031702.1	1160196	1163810	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	IDCC3501	GCF_003428355.1
+17149627	RefSeq	NZ_CP032464.1	2058790	2062404	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATG-K6	GCF_003597595.1
+17149627	RefSeq	NZ_CP032466.1	1433033	1436647	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATG-K8	GCF_003597615.1
+17149627	RefSeq	NZ_CP037429.1	915970	919584	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	EM	GCF_004337615.1
+17149627	RefSeq	NZ_CP039121.1	2376209	2379823	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 20174	GCF_014131735.1
+17149627	RefSeq	NZ_CP040858.1	1713954	1717568	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	202195	GCF_010586945.1
+17149627	RefSeq	NZ_CP046262.1	864240	867854	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KCCP11226	GCF_009720585.1
+17149627	RefSeq	NZ_CP046726.1	930835	934449	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8P-A3	GCF_009762745.1
+17149627	RefSeq	NZ_CP046935.1	2829994	2833608	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HC-2	GCF_013458335.1
+17149627	RefSeq	NZ_CP048022.1	468805	472419	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CACC 558	GCF_010092485.1
+17149627	RefSeq	NZ_CP053571.1	1199895	1203509	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNEI-KCA4	GCF_013155145.1
+17149627	RefSeq	NZ_CP053912.1	2061812	2065426	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	G1	GCF_013256965.1
+17149627	RefSeq	NZ_CP058967.1	879137	882751	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DW12	GCF_019425695.1
+17149627	RefSeq	NZ_CP059294.1	929478	933092	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNEI-KCA5	GCF_013694305.1
+17149627	RefSeq	NZ_CP062059.1	734493	738107	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PMO08	GCF_014840995.1
+17149627	RefSeq	NZ_CP063750.1	866662	870276	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATCC 202195	GCF_018351295.1
+17149627	RefSeq	NZ_CP063986.1	887863	891477	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMDL 9010	GCF_039725565.1
+17149627	RefSeq	NZ_CP071449.1	929249	932863	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AR195	GCF_017351995.1
+17149627	RefSeq	NZ_CP072452.1	2964136	2967750	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LRCC5314	GCF_017742875.1
+17149627	RefSeq	NZ_CP074419.1	124756	128370	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	L75a	GCF_019321805.1
+17149627	RefSeq	NZ_CP090184.1	857101	860715	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ST	GCF_022558425.1
+17149627	RefSeq	NZ_CP090817.1	867901	871515	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPC904	GCF_023348385.1
+17149627	RefSeq	NZ_CP090818.1	947107	950721	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPIMC513	GCF_023348465.1
+17149627	RefSeq	NZ_CP091094.1	870618	874232	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	W2	GCF_021560135.1
+17149627	RefSeq	NZ_CP094961.1	882377	885991	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi E15	GCF_027558615.1
+17149627	RefSeq	NZ_CP097163.1	882356	885970	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi O10	GCF_024758745.1
+17149627	RefSeq	NZ_CP097175.1	865219	868833	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JB-1	GCF_023370155.1
+17149627	RefSeq	NZ_CP098327.1	867334	870948	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HOM3204	GCF_024396815.1
+17149627	RefSeq	NZ_CP099549.1	930506	934120	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Z.6-1	GCF_023973045.1
+17149627	RefSeq	NZ_CP102362.1	52018	55632	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GK502	GCF_029910155.1
+17149627	RefSeq	NZ_CP103324.1	873625	877239	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Ep-M17	GCF_032818175.1
+17149627	RefSeq	NZ_CP103411.1	2317082	2320696	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210459	GCF_024800605.1
+17149627	RefSeq	NZ_CP103907.1	2317082	2320696	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210465	GCF_024969905.1
+17149627	RefSeq	NZ_CP103909.1	2378525	2382139	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210576	GCF_024969715.1
+17149627	RefSeq	NZ_CP103910.1	874276	877890	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210579	GCF_024970125.1
+17149627	RefSeq	NZ_CP103911.1	874552	878166	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210580	GCF_024970145.1
+17149627	RefSeq	NZ_CP103912.1	876961	880575	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210797	GCF_024970165.1
+17149627	RefSeq	NZ_CP104753.1	39558	43172	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	MGEL20154	GCF_025402835.1
+17149627	RefSeq	NZ_CP110242.1	914811	918425	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	E2	GCF_026013765.1
+17149627	RefSeq	NZ_CP110799.1	865848	869462	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BRD_L15	GCF_026183415.1
+17149627	RefSeq	NZ_CP115480.1	2897014	2900628	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	EN6	GCF_029542245.1
+17149627	RefSeq	NZ_CP115813.1	2950306	2953920	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	IS-10506	GCF_032602185.1
+17149627	RefSeq	NZ_CP118222.1	67285	70899	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SMB758	GCF_028768485.1
+17149627	RefSeq	NZ_CP123053.1	886198	889812	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMC-S1	GCF_029855105.1
+17149627	RefSeq	NZ_CP123438.1	923295	926909	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KUFM11	GCF_058437055.1
+17149627	RefSeq	NZ_CP126117.1	873623	877237	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HC-2	GCF_030463605.1
+17149627	RefSeq	NZ_CP134217.1	956329	959943	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi QSH01	GCF_031597175.1
+17149627	RefSeq	NZ_CP134220.1	909038	912652	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi SY	GCF_031596315.1
+17149627	RefSeq	NZ_CP137551.1	882258	885872	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	BSe	GCF_046529735.1
+17149627	RefSeq	NZ_CP137847.1	872618	876232	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	beLP1	GCF_033546835.1
+17149627	RefSeq	NZ_CP138486.1	873333	876947	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GA_C_14	GCF_033802745.1
+17149627	RefSeq	NZ_CP141331.1	1004883	1008497	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CYLB101	GCF_035336205.1
+17149627	RefSeq	NZ_CP142771.1	903659	907273	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi M25	GCF_036259715.1
+17149627	RefSeq	NZ_CP144144.1	947107	950721	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP140	GCF_038024955.1
+17149627	RefSeq	NZ_CP146267.1	864365	867979	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SC27	GCF_057073965.1
+17149627	RefSeq	NZ_CP146615.1	986674	990288	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lrld-22	GCF_037094665.1
+17149627	RefSeq	NZ_CP146865.1	2306053	2309667	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS1902	GCF_037100195.1
+17149627	RefSeq	NZ_CP147888.1	2306053	2309667	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CUDS1902	GCF_037414365.1
+17149627	RefSeq	NZ_CP150141.1	866662	870276	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SBS-CC-2127	GCF_037992995.1
+17149627	RefSeq	NZ_CP150848.1	378314	381928	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TCI999	GCF_045348195.1
+17149627	RefSeq	NZ_CP151092.1	2726953	2730567	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	L75	GCF_038096155.1
+17149627	RefSeq	NZ_CP151432.1	1131451	1135065	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TCI227	GCF_046109905.1
+17149627	RefSeq	NZ_CP156959.1	974474	978088	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	P87	GCF_057074005.1
+17149627	RefSeq	NZ_CP157747.1	2380059	2383673	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	O24	GCF_040112745.1
+17149627	RefSeq	NZ_CP160637.1	865806	869420	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AUSA004	GCF_040790905.1
+17149627	RefSeq	NZ_CP162410.1	448594	452208	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DH24	GCF_049477935.1
+17149627	RefSeq	NZ_CP165976.1	968469	972083	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HME10	GCF_059995405.1
+17149627	RefSeq	NZ_CP169422.1	873623	877237	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GBW-LP001	GCF_041941405.1
+17149627	RefSeq	NZ_CP170480.1	865848	869462	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP01	GCF_042691645.1
+17149627	RefSeq	NZ_CP176397.1	2812949	2816563	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP8	GCF_046244405.1
+17149627	RefSeq	NZ_CP179939.1	865848	869462	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	OBM7	GCF_047495545.1
+17149627	RefSeq	NZ_CP180259.1	865848	869462	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	V2	GCF_047649195.1
+17149627	RefSeq	NZ_CP183360.1	864365	867979	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZG308	GCF_048541615.1
+17149627	RefSeq	NZ_CP184654.1	2628039	2631653	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	N3	GCF_048814805.1
+17149627	RefSeq	NZ_CP185854.1	534184	537798	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPJBC5	GCF_049190885.1
+17149627	RefSeq	NZ_CP187835.1	2994825	2998439	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KU210152	GCF_049942725.1
+17149627	RefSeq	NZ_CP187839.1	907691	911305	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KU15149	GCF_049942745.1
+17149627	RefSeq	NZ_CP188235.1	944050	947664	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	R26	GCF_049990875.1
+17149627	RefSeq	NZ_CP188311.1	56700	60314	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATG-V2	GCF_050037215.1
+17149627	RefSeq	NZ_CP195198.1	420906	424520	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL-02	GCF_051217015.1
+17149627	RefSeq	NZ_CP195251.1	862867	866481	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CLP51	GCF_051225605.1
+17149627	RefSeq	NZ_CP196044.1	862993	866607	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Hi188	GCF_051903995.1
+17149627	RefSeq	NZ_CP196203.1	901216	904830	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	NX87	GCF_051557165.1
+17149627	RefSeq	NZ_CP196714.1	907755	911369	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LAB-GS-CSR1	GCF_057365125.1
+17149627	RefSeq	NZ_FMBQ01000006.1	156068	159682	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_900095055.1
+17149627	RefSeq	NZ_FMBR01000025.1	85482	89096	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_900095065.1
+17149627	RefSeq	NZ_GL379762.1	376887	380501	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437	ATCC 14917	GCF_000143745.1
+17149627	RefSeq	NZ_JAAWWO010000003.1	34892	38506	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMR 17	GCF_012272935.1
+17149627	RefSeq	NZ_JABXWO010000004.1	245344	248958	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZN-3	GCF_013377705.1
+17149627	RefSeq	NZ_JADANI010000003.1	34892	38506	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMR09	GCF_014878225.1
+17149627	RefSeq	NZ_JADMNO010000002.1	66085	69699	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001287B_170213_A4	GCF_015558185.1
+17149627	RefSeq	NZ_JADQDL010000004.1	316953	320567	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	g22	GCF_015694325.1
+17149627	RefSeq	NZ_JAHWFM020000001.1	349154	352768	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8p-a3-Clr-Amx	GCF_019311725.2
+17149627	RefSeq	NZ_JAIWJL010000002.1	353858	357472	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FUA3038	GCF_026127765.1
+17149627	RefSeq	NZ_JAIWJN010000001.1	236993	240607	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FUA3112	GCF_026127745.1
+17149627	RefSeq	NZ_JAJSYR010000001.1	251078	254692	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FCa3L	GCF_023145715.1
+17149627	RefSeq	NZ_JANEZF010000004.1	120872	124486	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PG3	GCF_026156815.1
+17149627	RefSeq	NZ_JANEZG010000012.1	69067	72681	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	QZSL	GCF_026156805.1
+17149627	RefSeq	NZ_JANEZM010000019.1	17237	20851	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	YC1.2	GCF_026156925.1
+17149627	RefSeq	NZ_JAPHQN010000010.1	25864	29478	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	B958	GCF_026622935.1
+17149627	RefSeq	NZ_JAPJTQ010000001.1	2107411	2111025	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	V1	GCF_026275505.1
+17149627	RefSeq	NZ_JAQEAS010000012.1	58659	62273	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AM25-29	GCF_027671205.1
+17149627	RefSeq	NZ_JAQFAC010000009.1	5307	8921	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	OM09-1A	GCF_027691765.1
+17149627	RefSeq	NZ_JAQLVE010000002.1	66085	69699	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001287st1_A4_1001287B_170213	GCF_028322885.1
+17149627	RefSeq	NZ_JAQLVF010000012.1	128051	131665	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001274st1_G7_1001274B_151102	GCF_028323145.1
+17149627	RefSeq	NZ_JAQLVG010000056.1	4790	8404	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001274st1_B5_1001274B_151102	GCF_028323205.1
+17149627	RefSeq	NZ_JAQQLP010000001.1	2356056	2359670	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CCHR2	GCF_029623555.1
+17149627	RefSeq	NZ_JARUWW010000004.1	125867	129481	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	33C	GCF_029849115.1
+17149627	RefSeq	NZ_JARUXF010000006.1	125865	129479	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB25	GCF_029764995.1
+17149627	RefSeq	NZ_JARYGG010000015.1	25967	29581	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB66	GCF_029906245.1
+17149627	RefSeq	NZ_JAYWSU010000006.1	17138	20752	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SCO1	GCF_035966695.1
+17149627	RefSeq	NZ_JAZFND010000001.1	346464	350078	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	F53	GCF_036353265.1
+17149627	RefSeq	NZ_JBDPMP010000013.1	5628	9242	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	C6	GCF_039871905.1
+17149627	RefSeq	NZ_JBEBZI010000033.1	27753	31367	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 12028	GCF_044731905.1
+17149627	RefSeq	NZ_JBEGGS010000007.1	128051	131665	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATA-LPC98052	GCF_040822595.1
+17149627	RefSeq	NZ_JBGGUA010000001.1	66095	69709	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HS1-L2	GCF_049525355.1
+17149627	RefSeq	NZ_JBGQQE010000008.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FAM 25263	GCF_045528025.1
+17149627	RefSeq	NZ_JBIADR010000009.1	5647	9261	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LM12	GCF_043360675.1
+17149627	RefSeq	NZ_JBJDUB010000004.1	137378	140992	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FNCPS 37	GCF_044990725.1
+17149627	RefSeq	NZ_JBLIZE010000008.1	5680	9294	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BM10	GCF_047613345.1
+17149627	RefSeq	NZ_JBLIZF010000008.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BM04	GCF_047613425.1
+17149627	RefSeq	NZ_JBMAGC010000013.1	26657	30271	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	M31	GCF_048565635.1
+17149627	RefSeq	NZ_JBMDID010000008.1	128148	131762	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RAL-4	GCF_048657025.1
+17149627	RefSeq	NZ_JBOZGW010000013.1	62758	66372	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TDM 0103	GCF_050847075.1
+17149627	RefSeq	NZ_JBRERV010000001.1	113885	117499	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-T3M03	GCF_057387805.1
+17149627	RefSeq	NZ_JBSLPX010000009.1	64437	68051	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0031	GCF_053748695.1
+17149627	RefSeq	NZ_JBSLPZ010000003.1	192253	195867	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0027	GCF_053748735.1
+17149627	RefSeq	NZ_JBSLQB010000002.1	68944	72558	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0024	GCF_053748805.1
+17149627	RefSeq	NZ_JBSLQC010000002.1	375340	378954	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0023	GCF_053748855.1
+17149627	RefSeq	NZ_JBSLQI010000010.1	66242	69856	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0012	GCF_053749075.1
+17149627	RefSeq	NZ_JBSVYJ010000001.1	113885	117499	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-T3M62	GCF_057376815.1
+17149627	RefSeq	NZ_JBSVYP010000001.1	113885	117499	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-C6M04	GCF_057377055.1
+17149627	RefSeq	NZ_JBTMXP010000002.1	374175	377789	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	D25	GCF_055502195.1
+17149627	RefSeq	NZ_JBTWNK010000004.1	249905	253519	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PM-A0087	GCF_054850305.1
+17149627	RefSeq	NZ_JBTZRC010000011.1	17149	20763	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPPE1	GCF_054889015.1
+17149627	RefSeq	NZ_JBTZRD010000014.1	4687	8301	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPPE2	GCF_054888415.1
+17149627	RefSeq	NZ_JBVAYE010000008.1	5522	9136	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus sp. 3062	3062	GCF_055413545.1
+17149627	RefSeq	NZ_JBWGSX010000001.1	177162	180776	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	L103_LB-1	GCF_056385295.1
+17149627	RefSeq	NZ_JBWWCZ010000001.1	374916	378530	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMC-R	GCF_056676055.1
+17149627	RefSeq	NZ_JBXVRR010000007.1	5664	9278	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JH-N1	GCF_057220755.1
+17149627	RefSeq	NZ_JBYCLH010000013.1	66168	69782	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	OP5	GCF_057475195.1
+17149627	RefSeq	NZ_JBYUPD010000003.1	54354	57968	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CR10	GCF_058133705.1
+17149627	RefSeq	NZ_JBYUPE010000004.1	53850	57464	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CR09	GCF_058133725.1
+17149627	RefSeq	NZ_JBYUPK010000002.1	345898	349512	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KR3	GCF_058137885.1
+17149627	RefSeq	NZ_JHWA01000008.1	120967	124581	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AG30	GCF_000687495.1
+17149627	RefSeq	NZ_JIBX01000011.1	59538	63152	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lp90	GCF_000731855.1
+17149627	RefSeq	NZ_JQAW01000065.1	375523	379137	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 13273	GCF_001436855.1
+17149627	RefSeq	NZ_LBDF01000004.1	316350	319964	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8 RA-3	GCF_001010175.1
+17149627	RefSeq	NZ_LDEL01000005.1	44485	48099	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lp1610	GCF_001540925.1
+17149627	RefSeq	NZ_LEAW01000004.1	370858	374472	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TISTR875	GCF_001888725.1
+17149627	RefSeq	NZ_LEAX01000007.1	211968	215582	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 20246	GCF_001888665.1
+17149627	RefSeq	NZ_LEAY01000005.1	250364	253978	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 2601	GCF_001888655.1
+17149627	RefSeq	NZ_LEBI01000001.1	120745	124359	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	MHO2.4	GCF_001888485.1
+17149627	RefSeq	NZ_LEBR01000016.1	23698	27312	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	P22	GCF_001888255.1
+17149627	RefSeq	NZ_LEBW01000003.1	371065	374679	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	K36	GCF_001888745.1
+17149627	RefSeq	NZ_LKHZ01000002.1	376513	380127	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Nizo2877	GCF_001308305.1
+17149627	RefSeq	NZ_LKLZ01000003.1	1267477	1271091	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum WJL	WJL	GCF_001307325.1
+17149627	RefSeq	NZ_LSND01000035.1	249514	253128	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UC8491	GCF_001643065.1
+17149627	RefSeq	NZ_LUWP01000031.1	64530	68144	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Nizo2485	GCF_001633335.1
+17149627	RefSeq	NZ_LUWT01000044.1	346215	349829	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Nizo2741	GCF_001633415.1
+17149627	RefSeq	NZ_LUXB01000049.1	23602	27216	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Nizo2814	GCF_001633575.1
+17149627	RefSeq	NZ_LUXE01000014.1	379302	382916	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Nizo2855	GCF_001633645.1
+17149627	RefSeq	NZ_LZXZ01000019.1	42061	45675	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TL2766	GCF_001675425.1
+17149627	RefSeq	NZ_MKDB01000037.1	25931	29545	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-393	GCF_002749875.1
+17149627	RefSeq	NZ_MKDK01000037.1	67314	70928	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-422	GCF_001981875.1
+17149627	RefSeq	NZ_MKDQ01000013.1	25836	29450	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-123	GCF_001982005.1
+17149627	RefSeq	NZ_MKDS01000039.1	68915	72529	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-139	GCF_001982285.1
+17149627	RefSeq	NZ_MKDT01000023.1	5318	8932	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-140	GCF_001982035.1
+17149627	RefSeq	NZ_MKDV01000010.1	68915	72529	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-147	GCF_001982325.1
+17149627	RefSeq	NZ_MKDW01000001.1	375974	379588	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-203	GCF_002750675.1
+17149627	RefSeq	NZ_MKDY01000023.1	25875	29489	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-266	GCF_001982125.1
+17149627	RefSeq	NZ_MKEG01000022.1	79355	82969	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RI-513	GCF_001982385.1
+17149627	RefSeq	NZ_NIGV01000005.1	128010	131624	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BP06	GCF_002914965.1
+17149627	RefSeq	NZ_NKRH01000001.1	66095	69709	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8 PA 3	GCF_002234395.1
+17149627	RefSeq	NZ_OZ061574.1	909418	913032	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCF_964065245.1
+17149627	RefSeq	NZ_OZ260797.1	2681989	2685603	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2MM1	GCF_965286415.1
+17149627	RefSeq	NZ_OZ260855.1	2087739	2091353	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	E-78076	GCF_965286275.1
+17149627	RefSeq	NZ_OZ260918.1	3070882	3074496	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PUR-C47-01	GCF_965286025.1
+17149627	RefSeq	NZ_OZ543060.1	928691	932305	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNGBqF3MHA05001	GCF_988233705.1
+17149627	RefSeq	NZ_OZ543163.1	928691	932305	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNGBmF3MHA05006B	GCF_988234155.1
+17149627	RefSeq	NZ_OZ543310.1	928691	932305	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNGBlF3MHA05004	GCF_988234765.1
+17149627	RefSeq	NZ_OZ543500.1	928691	932305	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNGBoF3MHA05003B	GCF_988235205.1
+17149627	RefSeq	NZ_PYBS01000011.1	128148	131762	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JDARSH	GCF_003023825.1
+17149627	RefSeq	NZ_QAHE01000009.1	5680	9294	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS9_9	GCF_003061785.1
+17149627	RefSeq	NZ_QAHF01000007.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS6_9	GCF_003061725.1
+17149627	RefSeq	NZ_QAHG01000018.1	5647	9261	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS14_9	GCF_003061765.1
+17149627	RefSeq	NZ_QAHH01000008.1	5680	9294	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS11_9	GCF_003061805.1
+17149627	RefSeq	NZ_QAZO01000009.1	128101	131715	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS18_9	GCF_003053035.1
+17149627	RefSeq	NZ_QAZP01000013.1	58069	61683	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DS23_9	GCF_003053045.1
+17149627	RefSeq	NZ_QMJE01000008.1	249270	252884	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KMB_597	GCF_003346175.1
+17149627	RefSeq	NZ_QSLM01000003.1	40380	43994	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AM25-25	GCF_003469805.1
+17149627	RefSeq	NZ_RHLZ01000004.1	416939	420553	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SF9C	GCF_009914805.1
+17149627	RefSeq	NZ_SDQY01000003.1	132177	135791	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	P5	GCF_011009755.1
+17149627	RefSeq	NZ_SMSV01000002.1	161172	164786	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATCC 202195	GCF_004354995.1
+17149627	RefSeq	NZ_SOPZ01000001.1	349155	352769	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8p-a3-Clr	GCF_004404125.1
+17149627	RefSeq	NZ_SOQA02000001.1	349155	352769	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8p-a3	GCF_004403045.2
+17149627	RefSeq	NZ_VDGF01000009.1	5600	9214	+	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	NTTN08	GCF_006364975.1
+17149627	RefSeq	NZ_WWDD01000010.1	23742	27356	-	WP_003641246.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AJ11	GCF_017581005.1
+17149627	INSDC	CP014780.1	922424	926038	+	AMR18969.2	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JBE245	GCA_001596095.1
+17149627	INSDC	CP013749.1	3179433	3183047	-	AOB20899.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KP	GCA_001704315.1
+17149627	INSDC	CP013753.1	146323	149937	-	AOB21568.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DF	GCA_001704335.1
+17149627	INSDC	ACGZ02000008.1	281058	284672	+	EFK29956.1	DNA-directed RNA polymerase, beta subunit	Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437	ATCC 14917	GCA_000143745.1
+17149627	INSDC	GL379762.1	376887	380501	+	EFK29956.1	DNA-directed RNA polymerase, beta subunit	Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437	ATCC 14917	GCA_000143745.1
+17149627	INSDC	JIBX01000011.1	59538	63152	+	KEZ15077.1	DNA-directed RNA polymerase beta subunit	Lactiplantibacillus plantarum	Lp90	GCA_000731855.1
+17149627	INSDC	JXAX01000003.1	132048	135662	-	KIN21262.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	90sk	GCA_000830535.1
+17149627	INSDC	LBDF01000004.1	316350	319964	+	KLD42006.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8 RA-3	GCA_001010175.1
+17149627	INSDC	AZEJ01000004.1	160445	164059	+	KRL35228.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum ATCC 14917 = JCM 1149 = CGMCC 1.2437	CGMCC 1.2437	GCA_001434175.1
+17149627	INSDC	JQAW01000065.1	375523	379137	+	KRN35853.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 13273	GCA_001436855.1
+17149627	INSDC	LDEL01000005.1	44485	48099	-	KWT51481.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lp1610	GCA_001540925.1
+17149627	INSDC	JADANI010000003.1	34892	38506	-	MBE1725522.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMR09	GCA_014878225.1
+17149627	INSDC	JADQDL010000004.1	316953	320567	+	MBF9191722.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	g22	GCA_015694325.1
+17149627	INSDC	JAEMUU010000018.1	142200	145814	-	MBJ7524930.1	DNA-directed RNA polymerase subunit beta	Lactobacillus sp. CRM56-2	CRM56-2	GCA_016463895.1
+17149627	INSDC	JAGMWC010000065.1	5302	8916	+	MBP5842251.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	XSBN-6	GCA_017963605.1
+17149627	INSDC	JAGYGT010000005.1	131971	135585	-	MBU7471114.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	T1R2B	GCA_018993325.1
+17149627	INSDC	JAIFOR010000005.1	66045	69659	-	MBX4154445.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LB244R	GCA_019641415.1
+17149627	INSDC	JAHWFM020000001.1	349154	352768	+	MCG3567273.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8p-a3-Clr-Amx	GCA_019311725.2
+17149627	INSDC	SOQA02000001.1	349155	352769	+	MCG3570285.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	8p-a3	GCA_004403045.2
+17149627	INSDC	JAJSYR010000001.1	251078	254692	+	MCK6238180.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FCa3L	GCA_023145715.1
+17149627	INSDC	JAMSLA010000001.1	309409	313023	+	MCM8648768.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus sp. E932	E932	GCA_023806785.1
+17149627	INSDC	JAIWJN010000001.1	236993	240607	-	MCW6131727.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FUA3112	GCA_026127745.1
+17149627	INSDC	JAIWJL010000002.1	353858	357472	+	MCW6144129.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FUA3038	GCA_026127765.1
+17149627	INSDC	JAPJTQ010000001.1	2107411	2111025	+	MCX3294462.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	V1	GCA_026275505.1
+17149627	INSDC	JAQLVE010000002.1	66085	69699	-	MDB7770659.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001287st1_A4_1001287B_170213	GCA_028322885.1
+17149627	INSDC	JAQLVF010000012.1	128051	131665	-	MDB7780419.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001274st1_G7_1001274B_151102	GCA_028323145.1
+17149627	INSDC	JAQLVG010000056.1	4790	8404	+	MDB7784918.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1001274st1_B5_1001274B_151102	GCA_028323205.1
+17149627	INSDC	JARUXF010000006.1	125865	129479	+	MDG6763580.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB25	GCA_029764995.1
+17149627	INSDC	JARUWW010000004.1	125867	129481	+	MDH2713864.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	33C	GCA_029849115.1
+17149627	INSDC	JARYGG010000015.1	25967	29581	+	MDH7467036.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB66	GCA_029906245.1
+17149627	INSDC	JAUEME010000006.1	125867	129481	+	MDN3214096.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB 66W	GCA_030403425.1
+17149627	INSDC	JAUEMD010000006.1	125860	129474	+	MDN3217221.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ELAB 48C	GCA_030403475.1
+17149627	INSDC	JAUKUH010000015.1	58085	61699	-	MDO1573693.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	40C	GCA_030504705.1
+17149627	INSDC	JALEAD010000001.1	309409	313023	+	MDO7546110.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	E932	GCA_030575255.1
+17149627	INSDC	JAUTDJ010000001.1	898728	902342	+	MDO7794740.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZBK1-5	GCA_030578335.1
+17149627	INSDC	JAUYUV010000001.1	927928	931542	+	MDO8174251.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	NAB1	GCA_030644445.1
+17149627	INSDC	JAUTDK010000002.1	23692	27306	-	MDO8193957.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HA3	GCA_030646105.1
+17149627	INSDC	JAUDPS010000001.1	1080561	1084175	-	MDP5371588.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PA21	GCA_030736815.1
+17149627	INSDC	JAVENX010000005.1	4687	8301	+	MDR4072122.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KKP 3573	GCA_031296365.1
+17149627	INSDC	JAYWSU010000006.1	17138	20752	+	MEC5118301.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SCO1	GCA_035966695.1
+17149627	INSDC	JAZFND010000001.1	346464	350078	+	MEE4646102.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	F53	GCA_036353265.1
+17149627	INSDC	JBDPMP010000013.1	5628	9242	+	MEO3669400.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	C6	GCA_039871905.1
+17149627	INSDC	JBDPJJ010000026.1	36113	39727	-	MEO3733853.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	MKMB02	GCA_039871925.1
+17149627	INSDC	JBFEFO010000001.1	147795	151409	-	MEW4662272.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	C0502	GCA_040717425.1
+17149627	INSDC	JBCJKC010000007.1	128101	131715	-	MEW7058655.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	gbc_d	GCA_040785175.1
+17149627	INSDC	JBDGIG010000008.1	6153	9767	+	MEW7067826.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	gbc_C	GCA_040785225.1
+17149627	INSDC	JAGJSK020000008.1	133680	137294	-	MEW9071371.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ILSF15	GCA_030263185.2
+17149627	INSDC	JBEGGS010000007.1	128051	131665	-	MEX0262624.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATA-LPC98052	GCA_040822595.1
+17149627	INSDC	JBEUMB010000007.1	5539	9153	+	MEX1374821.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AM-LP-81	GCA_040883545.1
+17149627	INSDC	JBEBZI010000033.1	27753	31367	-	MFJ1526221.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DSM 12028	GCA_044731905.1
+17149627	INSDC	JBIYSJ010000052.1	6768	10382	-	MFJ6961334.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_044760245.1
+17149627	INSDC	JBJDUB010000004.1	4790	8404	+	MFK5258562.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FNCPS 37	GCA_044990725.1
+17149627	INSDC	JBJDUB010000004.1	137378	140992	-	MFK5258701.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FNCPS 37	GCA_044990725.1
+17149627	INSDC	JBGQQE010000008.1	128101	131715	-	MFL2109221.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	FAM 25263	GCA_045528025.1
+17149627	INSDC	JBMAGB010000023.1	23729	27343	-	MFW2844282.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Y52	GCA_048565615.1
+17149627	INSDC	JBMAGC010000013.1	26657	30271	+	MFW2893628.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	M31	GCA_048565635.1
+17149627	INSDC	JBMDID010000008.1	128148	131762	-	MFW6748658.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RAL-4	GCA_048657025.1
+17149627	INSDC	JBGGUA010000001.1	66095	69709	-	MGA3460259.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HS1-L2	GCA_049525355.1
+17149627	INSDC	JBGGUD010000006.1	91981	95595	+	MGA3556586.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KY4-L8	GCA_049525235.1
+17149627	INSDC	JBOZGW010000013.1	62758	66372	+	MGI1825817.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TDM 0103	GCA_050847075.1
+17149627	INSDC	JBPBAB020000004.1	72752	76366	+	MGJ3691806.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	90-TC-4	GCA_050896535.2
+17149627	INSDC	JBKPXA010000008.1	64910	68524	+	MGJ3822250.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BE1004-5-36	GCA_051155175.1
+17149627	INSDC	JBKPXB010000008.1	132007	135621	-	MGJ3884890.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BE1004-5-12	GCA_051155195.1
+17149627	INSDC	JBKPXT010000010.1	64910	68524	+	MGJ3918834.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BE1001-5-20	GCA_051156635.1
+17149627	INSDC	JBFCRY010000004.1	64358	67972	-	MGK4019526.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HC64	GCA_051371445.1
+17149627	INSDC	JBPUKU010000001.1	146248	149862	-	MGL3694942.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	NIAB_GJ011C03	GCA_051550575.1
+17149627	INSDC	JBPUKW010000004.1	10925	14539	-	MGL3824977.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	NIAB_GJ009C10	GCA_051550615.1
+17149627	INSDC	JAYFSE010000007.1	161633	165247	-	MGL9671402.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JCM 1149	GCA_051712885.1
+17149627	INSDC	JBLHEH010000005.1	202711	206325	-	MGN5466965.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	IGMA4EH	GCA_051943145.1
+17149627	INSDC	JBPENQ010000002.1	2857377	2860991	+	MGN8676809.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lp-115	GCA_052064905.1
+17149627	INSDC	JBQEEZ010000010.1	5251	8865	+	MGO3459077.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_052107515.1
+17149627	INSDC	JBQJSC010000001.1	348684	352298	+	MGO5908277.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	NIAB_GJ005C01	GCA_052125515.1
+17149627	INSDC	JBSLPX010000009.1	64437	68051	+	MGX6401988.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0031	GCA_053748695.1
+17149627	INSDC	JBSLQC010000002.1	375340	378954	+	MGX6405483.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0023	GCA_053748855.1
+17149627	INSDC	JBSLQB010000002.1	68944	72558	-	MGX6433206.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0024	GCA_053748805.1
+17149627	INSDC	JBSLPZ010000003.1	192253	195867	-	MGX6505989.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0027	GCA_053748735.1
+17149627	INSDC	JBSLQI010000010.1	66242	69856	-	MGX6524675.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL0012	GCA_053749075.1
+17149627	INSDC	JBSTYT010000001.1	863301	866915	+	MGY0470339.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZZM01	GCA_054031125.1
+17149627	INSDC	JBTOOD010000001.1	2256654	2260268	-	MHA9730781.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PMC105	GCA_054568115.1
+17149627	INSDC	JBTWNK010000004.1	249905	253519	+	MHC3631241.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PM-A0087	GCA_054850305.1
+17149627	INSDC	JBTZRD010000014.1	4687	8301	+	MHC6174682.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPPE2	GCA_054888415.1
+17149627	INSDC	JBTZRC010000011.1	17149	20763	+	MHC6193687.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPPE1	GCA_054889015.1
+17149627	INSDC	JBVAYE010000008.1	5522	9136	+	MHF5821145.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus sp. 3062	3062	GCA_055413545.1
+17149627	INSDC	JBWCAQ010000001.1	967581	971195	+	MHN4424144.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	S2	GCA_056175105.1
+17149627	INSDC	JBWLAS010000001.1	867221	870835	+	MHP0618464.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2DA-MRS10-2	GCA_056490425.1
+17149627	INSDC	JBWQUA010000001.1	889074	892688	+	MHP7110566.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BIM B-404D	GCA_056618465.1
+17149627	INSDC	JBWWCZ010000001.1	374916	378530	+	MHQ0643052.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMC-R	GCA_056676055.1
+17149627	INSDC	JBXAXH010000001.1	921864	925478	+	MHQ9065198.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HDM 1-2	GCA_056782295.1
+17149627	INSDC	JBSVYJ010000001.1	113885	117499	-	MHU0377706.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-T3M62	GCA_057376815.1
+17149627	INSDC	JBSVYP010000001.1	113885	117499	-	MHU0380842.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-C6M04	GCA_057377055.1
+17149627	INSDC	JBRERV010000001.1	113885	117499	-	MHU0627374.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UNCP-T3M03	GCA_057387805.1
+17149627	INSDC	JBYCLH010000013.1	66168	69782	-	MHU4296540.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	OP5	GCA_057475195.1
+17149627	INSDC	JBYNTW010000001.1	397229	400843	+	MHV4624495.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_057786755.1
+17149627	INSDC	JBYUSS010000001.1	909918	913532	+	MHW6954754.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH31	GCA_058134795.1
+17149627	INSDC	JBYUTB010000001.1	957791	961405	+	MHW6991648.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP6	GCA_058134565.1
+17149627	INSDC	JBYUSU010000001.1	909917	913531	+	MHW7010374.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH3	GCA_058134785.1
+17149627	INSDC	JBYUTA010000001.1	914357	917971	+	MHW7037188.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP8	GCA_058134395.1
+17149627	INSDC	JBYUSZ010000001.1	914357	917971	+	MHW7068695.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP9	GCA_058134455.1
+17149627	INSDC	JBYUTP010000001.1	909919	913533	+	MHW7125761.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UFLA CH1	GCA_058134955.1
+17149627	INSDC	JBYUTQ010000001.1	914356	917970	+	MHW7141139.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UCPH LP7	GCA_058135345.1
+17149627	INSDC	JBYUPD010000003.1	54354	57968	-	MHW7349422.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CR10	GCA_058133705.1
+17149627	INSDC	JBYUPE010000004.1	53850	57464	-	MHW7410906.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CR09	GCA_058133725.1
+17149627	INSDC	JBYUPK010000002.1	345898	349512	+	MHW7781190.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KR3	GCA_058137885.1
+17149627	INSDC	JBZVFX010000012.1	67175	70789	-	MIA2201160.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	RVG4	GCA_058598205.1
+17149627	INSDC	JBZVEU010000002.1	249453	253067	+	MIA5815443.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-5	GCA_058664135.1
+17149627	INSDC	JBZVEW010000002.1	249459	253073	+	MIA5818478.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-10	GCA_058664235.1
+17149627	INSDC	JBZVES010000002.1	132151	135765	-	MIA5821525.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-2	GCA_058664055.1
+17149627	INSDC	JBZVEV010000002.1	132171	135785	-	MIA5835171.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-8	GCA_058664175.1
+17149627	INSDC	JBZVET010000002.1	132171	135785	-	MIA5838197.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-4	GCA_058664115.1
+17149627	INSDC	JBZVEX010000002.1	249455	253069	+	MIA5846638.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VM-12	GCA_058664275.1
+17149627	INSDC	JBZBUM010000001.1	867334	870948	+	MID7226944.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BH3-1	GCA_059488785.1
+17149627	INSDC	JCANKR010000001.1	956190	959804	+	MIE3784741.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_059547555.1
+17149627	INSDC	JALCCD010000007.1	5522	9136	+	MIE3949661.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	lpl20	GCA_059552075.1
+17149627	INSDC	JCASDV010000001.1	934521	938135	+	MIF9570363.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SGF5-M1	GCA_059683765.1
+17149627	INSDC	JCBCON010000001.1	901910	905524	+	MIG9645367.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-18	GCA_059873445.1
+17149627	INSDC	JCBCOI010000001.1	901919	905533	+	MIG9651115.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-26	GCA_059873305.1
+17149627	INSDC	JCBCOV010000001.1	901909	905523	+	MIG9676858.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-5	GCA_059873825.1
+17149627	INSDC	JCBCOW010000001.1	901921	905535	+	MIG9693594.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-4	GCA_059873845.1
+17149627	INSDC	JCBCOS010000001.1	901913	905527	+	MIG9705074.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-8	GCA_059873725.1
+17149627	INSDC	JCBCOL010000001.1	901916	905530	+	MIG9724812.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	2-20	GCA_059873425.1
+17149627	INSDC	JCBCPD010000001.1	901909	905523	+	MIG9730441.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-9	GCA_059874105.1
+17149627	INSDC	JCBCPE010000001.1	901919	905533	+	MIG9733337.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-8	GCA_059874125.1
+17149627	INSDC	JCBCPG010000001.1	901915	905529	+	MIG9736238.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-6	GCA_059874185.1
+17149627	INSDC	JCBCPF010000001.1	901911	905525	+	MIG9744693.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-7	GCA_059874145.1
+17149627	INSDC	JCBCPK010000001.1	901916	905530	+	MIG9761672.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	1-2	GCA_059878295.1
+17149627	INSDC	JCCJSY010000051.1	53947	57561	-	MIL7640983.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AN	GCA_060595095.1
+17149627	INSDC	JCAZZT010000007.1	137083	140697	+	MIL8936698.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	IFCR-36	GCA_060640645.1
+17149627	INSDC	JCCVMQ010000040.1	25978	29592	+	MIO6850712.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060937665.1
+17149627	INSDC	JCCVMY010000057.1	59943	63557	+	MIO6893713.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060939425.1
+17149627	INSDC	JCCWPK010000020.1	66047	69661	-	MIO8033114.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060950025.1
+17149627	INSDC	JCCWQW010000050.1	66063	69677	-	MIO8119495.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060950765.1
+17149627	INSDC	JCCWQP010000043.1	4721	8335	+	MIO8139267.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060950625.1
+17149627	INSDC	JCCWRI010000029.1	66061	69675	-	MIO8210621.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060950985.1
+17149627	INSDC	JCCWVQ010000021.1	389778	393392	+	MIO8633507.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060953885.1
+17149627	INSDC	JCCWWA010000007.1	66866	70480	-	MIO8648362.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060954085.1
+17149627	INSDC	JCCWVW010000014.1	389778	393392	+	MIO8652289.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060954005.1
+17149627	INSDC	JCCWWI010000031.1	66045	69659	-	MIO8695960.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060954265.1
+17149627	INSDC	JCCXHN010000023.1	66290	69904	-	MIO9600486.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060964115.1
+17149627	INSDC	JCCXJV010000018.1	66063	69677	-	MIO9684997.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060966415.1
+17149627	INSDC	JCCXJN010000001.1	349123	352737	+	MIO9720681.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060966115.1
+17149627	INSDC	JCCXKQ010000010.1	66063	69677	-	MIO9755624.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060967175.1
+17149627	INSDC	JCCXKF010000037.1	349123	352737	+	MIO9775885.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060966735.1
+17149627	INSDC	JCCXLA010000003.1	349123	352737	+	MIO9780459.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060967555.1
+17149627	INSDC	JCCXLL010000026.1	349123	352737	+	MIO9809748.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060967975.1
+17149627	INSDC	JCCYSP010000019.1	124724	128338	-	MIP2311034.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_060991625.1
+17149627	INSDC	JCDBMT010000044.1	83628	87242	+	MIP4756064.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_061016065.1
+17149627	INSDC	JCDBMH010000033.1	433834	437448	+	MIP4776997.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_061015585.1
+17149627	INSDC	JCDDWJ010000012.1	50015	53629	-	MIP8421502.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_061046235.1
+17149627	INSDC	JCDEBL010000074.1	14430	18044	-	MIP8809418.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_061051175.1
+17149627	INSDC	JCDNMN010000012.1	249603	253217	+	MIR9414645.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	A11	GCA_061339635.1
+17149627	INSDC	JCDCYS010000023.1	4714	8328	+	MIT5320346.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_062002585.1
+17149627	INSDC	JCEHVW010000001.1	882917	886531	+	MIT6651285.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GXS77	GCA_062004066.1
+17149627	INSDC	JBPZPM010000001.1	864677	868291	+	MJD0962945.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATCC 14917	GCA_062070558.1
+17149627	INSDC	JCFLEC010000010.1	75480	79094	+	MJE1058497.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BNA1	GCA_062077327.1
+17149627	INSDC	JBXSEQ010000001.1	416969	420583	+	MJF3713995.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lp1051	GCA_062090036.1
+17149627	INSDC	JCGSEC010000028.1	66063	69677	-	MJG0817008.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum		GCA_062094183.1
+17149627	INSDC	JAAWWO010000003.1	34892	38506	-	NKI37492.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMR 17	GCA_012272935.1
+17149627	INSDC	JABXWO010000004.1	245344	248958	-	NVO64425.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZN-3	GCA_013377705.1
+17149627	INSDC	LSND01000035.1	249514	253128	+	OAH18247.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	UC8491	GCA_001643065.1
+17149627	INSDC	LZXZ01000019.1	42061	45675	+	OBS42944.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TL2766	GCA_001675425.1
+17149627	INSDC	CP053571.1	1199895	1203509	+	QJY42427.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNEI-KCA4	GCA_013155145.1
+17149627	INSDC	CP053912.1	2061812	2065426	-	QKG61112.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum subsp. plantarum	G1	GCA_013256965.1
+17149627	INSDC	CP059294.1	929478	933092	+	QLQ50814.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CNEI-KCA5	GCA_013694305.1
+17149627	INSDC	CP062059.1	734493	738107	-	QOF02485.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PMO08	GCA_014840995.1
+17149627	INSDC	CP071449.1	929249	932863	+	QSW67709.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AR195	GCA_017351995.1
+17149627	INSDC	CP072452.1	2964136	2967750	+	QTL11531.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LRCC5314	GCA_017742875.1
+17149627	INSDC	CP063750.1	866662	870276	+	QVG76973.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATCC 202195	GCA_018351295.1
+17149627	INSDC	CP058967.1	879137	882751	+	QYC98638.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DW12	GCA_019425695.1
+17149627	INSDC	CP091094.1	870618	874232	+	UJM25200.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	W2	GCA_021560135.1
+17149627	INSDC	CP090184.1	857101	860715	+	UNB88194.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ST	GCA_022558425.1
+17149627	INSDC	CP097175.1	865219	868833	+	UQN23186.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	JB-1	GCA_023370155.1
+17149627	INSDC	CP099549.1	930506	934120	+	USR71229.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Z.6-1	GCA_023973045.1
+17149627	INSDC	CP098327.1	867334	870948	+	UTV84595.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HOM3204	GCA_024396815.1
+17149627	INSDC	CP097163.1	882356	885970	+	UVO58165.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi O10	GCA_024758745.1
+17149627	INSDC	CP103411.1	2317082	2320696	-	UVW05196.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210459	GCA_024800605.1
+17149627	INSDC	CP103909.1	2378525	2382139	-	UWF30622.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210576	GCA_024969715.1
+17149627	INSDC	CP103907.1	2317082	2320696	-	UWF35367.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210465	GCA_024969905.1
+17149627	INSDC	CP103910.1	874276	877890	+	UWF39934.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210579	GCA_024970125.1
+17149627	INSDC	CP103911.1	874552	878166	+	UWF42933.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210580	GCA_024970145.1
+17149627	INSDC	CP103912.1	876961	880575	+	UWF45916.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SRCM210797	GCA_024970165.1
+17149627	INSDC	CP110242.1	914811	918425	+	UZD34298.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	E2	GCA_026013765.1
+17149627	INSDC	CP110799.1	865848	869462	+	UZM88563.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	BRD_L15	GCA_026183415.1
+17149627	INSDC	CP094961.1	882377	885991	+	WBF40956.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi E15	GCA_027558615.1
+17149627	INSDC	CP118222.1	67285	70899	-	WDQ21142.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SMB758	GCA_028768485.1
+17149627	INSDC	CP115480.1	2897014	2900628	+	WFB98177.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	EN6	GCA_029542245.1
+17149627	INSDC	CP123053.1	886198	889812	+	WGJ12046.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMC-S1	GCA_029855105.1
+17149627	INSDC	CP102362.1	52018	55632	-	WGS68853.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GK502	GCA_029910155.1
+17149627	INSDC	CP096853.1	2164666	2168280	-	WHQ47742.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPgoji	GCA_030061915.1
+17149627	INSDC	CP126117.1	873623	877237	+	WKE63024.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HC-2	GCA_030463605.1
+17149627	INSDC	CP134220.1	909038	912652	+	WND28947.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi SY	GCA_031596315.1
+17149627	INSDC	CP134217.1	956329	959943	+	WND31998.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi QSH01	GCA_031597175.1
+17149627	INSDC	CP103324.1	873625	877239	+	WOD60211.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Ep-M17	GCA_032818175.1
+17149627	INSDC	CP137847.1	872618	876232	+	WPB52944.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	beLP1	GCA_033546835.1
+17149627	INSDC	CP138486.1	873333	876947	+	WPG34093.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GA_C_14	GCA_033802745.1
+17149627	INSDC	CP141326.1	232933	236547	-	WRM17637.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	S96-52w	GCA_035328725.1
+17149627	INSDC	CP141331.1	1004883	1008497	+	WRM29079.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CYLB101	GCA_035336205.1
+17149627	INSDC	CP142771.1	903659	907273	+	WVD89687.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	VHProbi M25	GCA_036259715.1
+17149627	INSDC	CP146615.1	986674	990288	+	WWY06608.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Lrld-22	GCA_037094665.1
+17149627	INSDC	CP144144.1	947107	950721	+	WYY25331.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP140	GCA_038024955.1
+17149627	INSDC	CP150848.1	378314	381928	+	WYZ55196.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TCI999	GCA_045348195.1
+17149627	INSDC	CP151092.1	2726953	2730567	+	WZF06754.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	L75	GCA_038096155.1
+17149627	INSDC	CP063986.1	887863	891477	+	XAZ09785.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	DMDL 9010	GCA_039725565.1
+17149627	INSDC	CP160637.1	865806	869420	+	XDA68798.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	AUSA004	GCA_040790905.1
+17149627	INSDC	CP169422.1	873623	877237	+	XGW99888.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	GBW-LP001	GCA_041941405.1
+17149627	INSDC	CP170480.1	865848	869462	+	XHR25895.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP01	GCA_042691645.1
+17149627	INSDC	CP151432.1	1131451	1135065	+	XLO93468.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	TCI227	GCA_046109905.1
+17149627	INSDC	CP176397.1	2812949	2816563	-	XLV68208.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LP8	GCA_046244405.1
+17149627	INSDC	CP179939.1	865848	869462	+	XOC19068.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	OBM7	GCA_047495545.1
+17149627	INSDC	CP180259.1	865848	869462	+	XOF16673.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	V2	GCA_047649195.1
+17149627	INSDC	CP183360.1	864365	867979	+	XPQ92414.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ZG308	GCA_048541615.1
+17149627	INSDC	CP185854.1	534184	537798	+	XQQ39230.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LPJBC5	GCA_049190885.1
+17149627	INSDC	CP141775.1	928015	931629	+	XRA95045.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	EL2	
+17149627	INSDC	CP188235.1	944050	947664	+	XSB58088.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	R26	GCA_049990875.1
+17149627	INSDC	CP188311.1	56700	60314	+	XSE66143.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	ATG-V2	GCA_050037215.1
+17149627	INSDC	CP195198.1	420906	424520	+	XXK95627.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	PL-02	GCA_051217015.1
+17149627	INSDC	CP195251.1	862867	866481	+	XXL13835.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	CLP51	GCA_051225605.1
+17149627	INSDC	CP196203.1	901216	904830	+	XYD15030.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	NX87	GCA_051557165.1
+17149627	INSDC	CP196044.1	862993	866607	+	XYP62147.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	Hi188	GCA_051903995.1
+17149627	INSDC	CP146267.1	864365	867979	+	YEK24302.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	SC27	GCA_057073965.1
+17149627	INSDC	CP156959.1	974474	978088	+	YEK29347.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	P87	GCA_057074005.1
+17149627	INSDC	CP196714.1	907755	911369	+	YEP30426.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	LAB-GS-CSR1	GCA_057365125.1
+17149627	INSDC	CP123438.1	923295	926909	+	YFJ14573.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	KUFM11	GCA_058437055.1
+17149627	INSDC	CP156759.1	926591	930205	-	YGE94215.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	IZITR_24	GCA_059995395.1
+17149627	INSDC	CP165976.1	968469	972083	+	YGF00357.1	DNA-directed RNA polymerase subunit beta	Lactiplantibacillus plantarum	HME10	GCA_059995405.1

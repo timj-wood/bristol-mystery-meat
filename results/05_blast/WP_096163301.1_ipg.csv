@@ -1,0 +1,50 @@
+Id	Source	Nucleotide Accession	Start	Stop	Strand	Protein	Protein Name	Organism	Strain	Assembly
+161006972	RefSeq	NZ_BAAAIQ010000026.1	65921	69409	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	JCM 11607	GCF_039526145.1
+161006972	RefSeq	NZ_CM176893.1	394019	397507	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP3-F2-37	GCF_058137985.1
+161006972	RefSeq	NZ_CM176897.1	1829365	1832853	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	122	GCF_058138085.1
+161006972	RefSeq	NZ_JBHSLP010000006.1	66042	69530	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	CCUG 50349	GCF_042655225.1
+161006972	RefSeq	NZ_JBQCXU010000004.1	13771	17259	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCF_052087525.1
+161006972	RefSeq	NZ_NRGR01000007.1	98217	101705	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	341_9	GCF_002332305.1
+161006972	RefSeq	NZ_NRGS01000002.1	80416	83904	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	908_11	GCF_002332425.1
+161006972	RefSeq	NZ_QPGF01000018.1	65851	69339	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	738_10	GCF_003335355.1
+161006972	RefSeq	NZ_QPGG01000035.1	62718	66206	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	862_8	GCF_003335315.1
+161006972	RefSeq	NZ_QPGH01000001.1	95975	99463	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	876_9	GCF_003335415.1
+161006972	RefSeq	NZ_QPGI01000013.1	98424	101912	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	900_8	GCF_003335305.1
+161006972	RefSeq	NZ_QPGK01000014.1	93755	97243	+	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	962_10	GCF_003335295.1
+161006972	RefSeq	NZ_QPGN01000010.1	67919	71407	-	WP_096163301.1	DNA-directed RNA polymerase subunit beta	Brachybacterium sp. JB7	JB7	GCF_003335205.1
+161006972	INSDC	BAAAIQ010000026.1	65921	69409	-	GAA1295204.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	JCM 11607	GCA_039526145.1
+161006972	INSDC	JBHSLP010000006.1	66042	69530	-	MFC5318484.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	CCUG 50349	GCA_042655225.1
+161006972	INSDC	JBQCXU010000004.1	13771	17259	-	MGO1388680.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCA_052087525.1
+161006972	INSDC	JBQDIQ010000003.1	10867	14355	-	MGO1980968.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCA_052094485.1
+161006972	INSDC	JBQDVC010000007.1	10804	14292	-	MGO2753912.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCA_052101415.1
+161006972	INSDC	JBQDYK010000012.1	48132	51620	+	MGO2994037.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCA_052105295.1
+161006972	INSDC	JBQEDJ010000001.1	6153	9641	-	MGO3291056.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium		GCA_052107895.1
+161006972	INSDC	JBQQHC010000007.1	55396	58884	-	MGP5034419.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP43-D1-26	GCA_052259165.1
+161006972	INSDC	JBQQGT010000005.1	87338	90826	+	MGP5050772.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP5-B2-24	GCA_052258565.1
+161006972	INSDC	JBQQHT010000009.1	55309	58797	-	MGP5097789.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP40-10SA-1	GCA_052262815.1
+161006972	INSDC	JBQQIN010000001.1	3061296	3064784	+	MGP5200146.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP33-3CA-14	GCA_052263115.1
+161006972	INSDC	JBQQKB010000004.1	66770	70258	-	MGP5251638.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP27-A1-14	GCA_052547015.1
+161006972	INSDC	JBQQJY010000005.1	99943	103431	+	MGP5266420.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP28-C2-36	GCA_052263845.1
+161006972	INSDC	JBQQKG010000008.1	65826	69314	-	MGP5305390.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP25-B2-4	GCA_052263975.1
+161006972	INSDC	JBQQKT010000007.1	92964	96452	+	MGP5375937.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP22-C2-7	GCA_052264225.1
+161006972	INSDC	JBQQLY010000003.1	105501	108989	-	MGP5481878.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP12-C2-6	GCA_052261855.1
+161006972	INSDC	JBQQNQ010000008.1	66664	70152	-	MGP5595420.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	328	GCA_052266985.1
+161006972	INSDC	JBQQNZ010000010.1	55248	58736	-	MGP5611027.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	315	GCA_052264405.1
+161006972	INSDC	JBQQOD010000019.1	514	4002	-	MGP5625998.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	310	GCA_052264585.1
+161006972	INSDC	JBQQPC010000005.1	104820	108308	-	MGP5671285.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	124	GCA_052264945.1
+161006972	INSDC	JBQQOJ010000006.1	98300	101788	+	MGP5675842.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	292	GCA_052264645.1
+161006972	INSDC	JBQQPH010000005.1	25481	28969	+	MGP5681683.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	115	GCA_052265045.1
+161006972	INSDC	JBQQPA010000007.1	101722	105210	-	MGP5694935.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	127	GCA_052264985.1
+161006972	INSDC	JBQQOY010000008.1	101118	104606	+	MGP5708090.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	192	GCA_052264925.1
+161006972	INSDC	JBQQPL010000012.1	95956	99444	+	MGP5837408.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	95	GCA_052265235.1
+161006972	INSDC	JBQQPJ010000015.1	98251	101739	+	MGP5920476.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	104	GCA_052265145.1
+161006972	INSDC	JBYUVG010000001.1	394019	397507	+	MHW7808736.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	AOP3-F2-37	GCA_058137985.1
+161006972	INSDC	JBYUVK010000001.1	1829365	1832853	+	MHW7906210.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	122	GCA_058138085.1
+161006972	INSDC	NRGS01000002.1	80416	83904	-	PCC35917.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	908_11	GCA_002332425.1
+161006972	INSDC	NRGR01000007.1	98217	101705	+	PCC40351.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	341_9	GCA_002332305.1
+161006972	INSDC	QPGN01000010.1	67919	71407	-	RCS63497.1	DNA-directed RNA polymerase subunit beta	Brachybacterium sp. JB7	JB7	GCA_003335205.1
+161006972	INSDC	QPGG01000035.1	62718	66206	+	RCS67723.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	862_8	GCA_003335315.1
+161006972	INSDC	QPGK01000014.1	93755	97243	+	RCS68104.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	962_10	GCA_003335295.1
+161006972	INSDC	QPGI01000013.1	98424	101912	+	RCS79535.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	900_8	GCA_003335305.1
+161006972	INSDC	QPGF01000018.1	65851	69339	-	RCS84477.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	738_10	GCA_003335355.1
+161006972	INSDC	QPGH01000001.1	95975	99463	+	RCS94095.1	DNA-directed RNA polymerase subunit beta	Brachybacterium alimentarium	876_9	GCA_003335415.1

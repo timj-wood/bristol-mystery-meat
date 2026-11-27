@@ -8,13 +8,13 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 - [1. Repository structure](#1-repository-structure)
 - [2. Software and hardware used](#2-software--hardware-used)
   - [Software overview](#21-software-overview)
-  - [OS and hardware compatability](#22-os-and-hardware-compatability)
+  - [OS and hardware compatibility](#22-os-and-hardware-compatibility)
 - [3. Running the analysis](#3-running-the-analysis)
   - [3.1 Setup](#31-setup)
   - [3.2 Running the pipeline](#32-running-the-pipeline)
   - [3.3 Manual BLASTP step](#33-manual-step-blastp-and-reference-selection)
     - [Step 1: Run BLASTP](#step-1-run-blastp)
-    - [Step 2: Identifying suitable references](#step-2-identifying-suitable-references)
+    - [Step 2: Identifying suitable references](#step-2-identify-suitable-references)
     - [Step 3: Resolving MULTISPECIES top hit](#step-3-resolve-multispecies-top-hits)
     - [Step 4: Choosing and downloading references](#step-4-choose-and-download-references)
     - [Step 5: Resuming pipeline](#step-5-resume-the-pipeline)
@@ -44,7 +44,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   ├── 05_blastp_instructions.sh  # instructions for the manual BLASTP step
 │   ├── 06_build_protein_set.sh    # combine queries, references and outgroup
 │   ├── 07_align_proteins.sh       # Clustal Omega alignment of the 26 proteins
-│   ├── 08_phylogeny.r             # NJ, ML (WAG vs LG by AIC), bootstraps, rooted tree
+│   ├── 08_phylogeny.r             # NJ, ML (WAG+Γ chosen by AIC), bootstraps, rooted tree
 │   ├── 09_summary.r               # summary table: species, clusters and outlets
 │   └── main.sh                    # runs the whole pipeline end to end
 ├── results/                       # output of every step, prefixed with the step number
@@ -68,9 +68,9 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | Biopython (Python) | 1.88 | FASTA parsing, translation (conda env) |
 | NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step ([Section 3.3](#33-manual-step-blastp-and-reference-selection)) |
 
-### 2.2 OS and hardware compatability
+### 2.2 OS and hardware compatibility
 
-- macOS 26.5.1, MacBook Air (M2, 16 GB RAM): 2 min 12 sec
+- macOS 26.5.1, MacBook Air (M2, 16 GB RAM): 2 min 24 sec
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
 - Windows: untested
 
@@ -156,7 +156,7 @@ Final table: results/09_final_table.csv
 \____/\____/_/  /_/_/   /_____/_____/ /_/ /_____/   
 
 =====================================================
-Time elapsed: X min X sec
+Time elapsed: 2 min 24 sec
 ```
 
 Scripts can also be run individually:
@@ -199,7 +199,7 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 1. the two named species in the same genus with the highest identity, and
 2. the best named hit from each of the first two other genera in the list.
 
-If `MULTISPECIES` appears as the top hit, they cannot be given a species name on the tree, consult [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
+If the top hit is a MULTISPECIES record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
 <p float="left">
   <img src="figures/05_blastp_queries.png" width="80%"/>
@@ -209,17 +209,17 @@ If `MULTISPECIES` appears as the top hit, they cannot be given a species name on
 
 #### Step 3: Resolve `MULTISPECIES` top hits
  
-If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.6](#56-blastp-against-refseq-select).
+If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.3](#53-identifying-the-protein-and-corresponding-species).
  
 <p float="left">
   <img src="figures/05_blastp_identical.png" width="80%"/>
 </p>
 
-***Fig 2.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in section 5.6.*
+***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in [section 5.3](#53-identifying-the-protein-and-corresponding-species).*
  
 #### Step 4: Choose and download references
  
-Choose four reference sequences per query and one outgroup for the whole dataset. The framework applied to every query is in [section 5.7](#57-choosing-reference-sequences) and the outgroup justification is in [section 5.8](#58-outgroup-selection). The accessions used were:
+Download the 20 references chosen in Step 2 and the outgroup. The framework applied to every query and the outgroup justification are in [section 5.4](#54-reference-and-outgroup-selection). The accessions used were:
  
 ```
 # Reference sequence accessions (20)
@@ -235,7 +235,7 @@ To fetch all 20 references in one go, paste the accessions (comma-separated, wit
   <img src="figures/05_reference_search.png" width="80%"/>
 </p>
 
-***Fig 3.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
+***Fig 4.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
  
 #### Step 5: Resume the pipeline
  
@@ -270,23 +270,27 @@ figures/
 
 ### 5.1 Running everything locally 
 
-Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3 minutes on a laptop. Eliminating HPC use means that, for replication, this pipeline: does not require a HPC login, eliminates queue and file upload times, and the need for a second terminal environment. 
+Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes under 2.5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids queue and file upload times.
 
 ### 5.2 Sequence clustering
 
-DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple subsititions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
+DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple substitutions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
 
-The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes and 2 showed three distinct groupings, with one found only in outets 01 and 02. Axes 3 and 4, however, split the largest group into 3, so k-means was run on all ten axes rather than the first 2. 
+The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes 1 and 2 showed three distinct groupings, with one found only in outlets 01 and 02. Axes 3 and 4, however, split the largest group into three, so k-means was run on all ten axes rather than the first 2. 
 
 <p float="left"> <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> </p>
 
-_PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4._
+*Fig 5. PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
-NOTE - NEED CLUSTER PCoA FIGURE AS WELL 
+<p float="left">
+  <img src="figures/03_pcoa_cluster.png" width="49%" />
+</p>
+
+***Fig 6.** PCoA axes 1 and 2 coloured by k-means cluster (k = 5). Clusters 3, 4 and 5 overlap here because they separate on axes 3 and 4, not 1 and 2.*
 
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
-To produce this result, one representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the other members of a cluster, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
+One representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the other members of a cluster, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
 
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
@@ -298,32 +302,54 @@ To produce this result, one representative per cluster was taken to the next sta
 
 ### 5.3 Identifying the protein and corresponding species
 
-The University of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the coed cut off the first ~8% of every protein because all 5 genes start with GTG or TTG. `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
+The University of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the code cut off the first ~8% of every protein because all 5 genes start with GTG or TTG. `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
 
-Subsequently, BLASTP was used rather than BLASTN because protein sequences, on an evolutionary time-scale, change much slower. All five sequences produced hits of RpoB, which is a $\beta$ subunit of RNA polymerase, and a single copy "housekeeping" gene widely used for bacterial identification ([Bivand _et al._, 2024](https://doi.org/10.1128/jcm.00266-24)). The database searched on BLASTP was `refseq_select`, because it contains proteins from NCBI's reference and representative genomes, usually one per species, so the hit list produces less redundant hits. The default BLASTP parameters were used, because every top hit produced: e-value = 0.0, 100% query cover, and at least 99.5% identity. 
+Subsequently, BLASTP was used rather than BLASTN because protein sequences, on an evolutionary time-scale, change much slower. All five sequences produced hits of RpoB, which is the $\beta$ subunit of RNA polymerase, and a single copy "housekeeping" gene widely used for bacterial identification ([Bivand *et al.*, 2024](https://doi.org/10.1128/jcm.00266-24)). The database searched on BLASTP was `refseq_select`, because it contains proteins from NCBI's reference and representative genomes, usually one per species, so the hit list is less redundant. The default BLASTP parameters were used, because every top hit produced: e-value = 0.0, 100% query cover, and at least 99.5% identity. 
 
-The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidobacterium longum*** directly (100%). However, the other three produced top hits that were `MULTISPECIES` - one protein that is shared between several species. Thus, the corresponding species were taken from the **Top Organisms** panel in the NCBI **Identical Protein Groups** (IPG) search. This came back with ***Lactiplantibacillus plantarum*** (488 of 492 hits), ***Micrococcus luteus*** (110 of 112), and ***Brachybacterium alimentarium*** (47 of 49). BLASTP is a constantly expanding database (REFERENCE), so results will drift as `refseq_select` grows. Thus, the search date, query description and hit table CSVs, and IPG tables (`results/05_blast/`) are all included in the repository.
+The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidobacterium longum*** directly (100%). However, the other three produced top hits that were `MULTISPECIES` - one protein that is shared between several species. Thus, the corresponding species were taken from the **Top Organisms** panel in the NCBI **Identical Protein Groups** (IPG) search. This came back with ***Lactiplantibacillus plantarum*** (488 of 492 hits), ***Micrococcus luteus*** (110 of 112), and ***Brachybacterium alimentarium*** (47 of 49). RefSeq is constantly expanding ([O'Leary *et al.*, 2016](https://doi.org/10.1093/nar/gkv1189)), so results will drift as it grows. Thus, the search date, query description and hit table CSVs, and IPG tables (`results/05_blast/`) are all included in the repository.
 
 ### 5.4 Reference and outgroup selection
 
-Four references were chosen per query, the broad framework involved: the 2 closest named species in the same genus at species level, and the best hit from each of the first two other genera to illustrate that the query falls inside of its genus. `MULTISPECIES` ([5.3](#53-identifying-the-protein-and-corresponding-species)) records were excluded because they cannot be named on a phylogenetic tree. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang _et al._, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision had no real effect on the results.
+Four references were chosen per query: the 2 closest named species in the same genus at species level, and the best hit from each of the first two other genera to illustrate that the query falls inside its genus. `MULTISPECIES` ([5.3](#53-identifying-the-protein-and-corresponding-species)) records were excluded because they cannot be named on a phylogenetic tree. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang *et al.*, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision had no real effect on the results.
 
-*E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman _et al._, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein was identified in all bacteria, it still aligns along its full length. However, the presence of a long branch in this phylogeny may have caused long-branch attraction (REFERENCE), but the root falls between the two ingroup phyla, and both came out with 100% bootstrap support. 
+*E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman *et al.*, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein is present in all bacteria, it still aligns along its full length. The cost is a long outgroup branch, which can cause long-branch attraction (Bergsten, 2005), but there is no sign of it here: the root falls between the two ingroup phyla, and both have 100% bootstrap support.
 
 ### 5.5 Building the phylogenetic tree
 
-The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a reference point for a maximum-likelihood search.
+The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
 
-Using the Akaike Information Criteria (AIC) (REFERENCE), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity (REFERENCE), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result.
+Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. The cost is a long outgroup branch, which can cause long-branch attraction ([Bergsten, 2005](https://doi.org/10.1111/j.1096-0031.2005.00059.x)), but there is no sign of it here because the root falls between the two ingroup phyla, and both have 100% bootstrap support.
 
 <p float="left"> <img src="figures/08_phylogeny.png"/> </p>
 
-*Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
+***Fig 7.** Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
 
 ## References
 
+Akaike, H. (1974) 'A new look at the statistical model identification', *IEEE Transactions on Automatic Control*, 19(6), pp. 716–723. Available at: https://doi.org/10.1109/TAC.1974.1100705.
+ 
+Battistuzzi, F.U. and Hedges, S.B. (2009) 'A major clade of prokaryotes with ancient adaptations to life on land', *Molecular Biology and Evolution*, 26(2), pp. 335–343. Available at: https://doi.org/10.1093/molbev/msn247.
+ 
+Bergsten, J. (2005) 'A review of long-branch attraction', *Cladistics*, 21(2), pp. 163–193. Available at: https://doi.org/10.1111/j.1096-0031.2005.00059.x.
+ 
+Bivand, J.M. *et al.* (2024) 'Broad-range amplification and sequencing of the *rpoB* gene: a novel assay for bacterial identification in clinical microbiology', *Journal of Clinical Microbiology*, 62(7), e00266-24. Available at: https://doi.org/10.1128/jcm.00266-24.
+ 
+Coleman, G.A. *et al.* (2021) 'A rooted phylogeny resolves early bacterial evolution', *Science*, 372(6542), eabe0511. Available at: https://doi.org/10.1126/science.abe0511.
+ 
 Jukes, T.H. and Cantor, C.R. (1969) 'Evolution of protein molecules', in Munro, H.N. (ed.) *Mammalian Protein Metabolism*. New York: Academic Press, pp. 21–132. Available at: https://doi.org/10.1016/B978-1-4832-3211-9.50009-7.
-
+ 
+Le, S.Q. and Gascuel, O. (2008) 'An improved general amino acid replacement matrix', *Molecular Biology and Evolution*, 25(7), pp. 1307–1320. Available at: https://doi.org/10.1093/molbev/msn067.
+ 
+O'Leary, N.A. *et al.* (2016) 'Reference sequence (RefSeq) database at NCBI: current status, taxonomic expansion, and functional annotation', *Nucleic Acids Research*, 44(D1), pp. D733–D745. Available at: https://doi.org/10.1093/nar/gkv1189.
+ 
 Rousseeuw, P.J. (1987) 'Silhouettes: a graphical aid to the interpretation and validation of cluster analysis', *Journal of Computational and Applied Mathematics*, 20, pp. 53–65. Available at: https://doi.org/10.1016/0377-0427(87)90125-7.
-
+ 
+Schliep, K.P. (2011) 'phangorn: phylogenetic analysis in R', *Bioinformatics*, 27(4), pp. 592–593. Available at: https://doi.org/10.1093/bioinformatics/btq706.
+ 
 Sievers, F. *et al.* (2011) 'Fast, scalable generation of high-quality protein multiple sequence alignments using Clustal Omega', *Molecular Systems Biology*, 7, 539. Available at: https://doi.org/10.1038/msb.2011.75.
+ 
+Whelan, S. and Goldman, N. (2001) 'A general empirical model of protein evolution derived from multiple protein families using a maximum-likelihood approach', *Molecular Biology and Evolution*, 18(5), pp. 691–699. Available at: https://doi.org/10.1093/oxfordjournals.molbev.a003851.
+ 
+Yang, Z. (1994) 'Maximum likelihood phylogenetic estimation from DNA sequences with variable rates over sites: approximate methods', *Journal of Molecular Evolution*, 39(3), pp. 306–314. Available at: https://doi.org/10.1007/BF00160154.
+ 
+Zhang, G. *et al.* (2016) 'Phylogenomic analyses and comparative studies on genomes of the Bifidobacteriales: identification of molecular signatures specific for the order Bifidobacteriales and its different subclades', *Frontiers in Microbiology*, 7, 978. Available at: https://doi.org/10.3389/fmicb.2016.00978.
