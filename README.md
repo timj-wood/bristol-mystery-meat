@@ -192,9 +192,20 @@ Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLAS
 
 ***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
-#### Step 2: Identifying suitable references
+#### Step 2: Identify suitable references
 
-....
+Once BLASTP has finished, choose **four references** per query. Switch between queries with the drop-down next to *Results for*. Using the *Scientific Name*, *Per. Ident* and *Accession* columns of the Descriptions table, pick:
+
+1. the two named species in the same genus with the highest identity, and
+2. the best named hit from each of the first two other genera in the list.
+
+Skip `MULTISPECIES` records, because they cannot be given a species name on the tree. The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
+
+<p float="left">
+  <img src="figures/05_blastp_queries.png" width="80%"/>
+</p>
+
+***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) and* S. argenteus *(WP_000918683.1) are the two same-genus references.*
 
 #### Step 3: Resolve `MULTISPECIES` top hits
  
