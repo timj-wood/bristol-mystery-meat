@@ -2,11 +2,21 @@
 
 **Assignment for the MSc Bioinformatics programme at the University of Bristol**
 
+This is an analysis of a food poisoning outbreak in Bristol. Bacteria were isolated from eight fictional food outlets, where one unannotated protein coding sequence was isolated from each isolate (100 DNA sequences). The repository contains the code, sequence data, and all intermediate results required to group the sequences, identify the protein, identidy the bacterial strain in each group, and produce a phylogenetic tree. 
+
+>[!NOTE]
+All scripts have been designed to run from the repository root, so please operate from there.
+
 ## OS & Hardware compatibility
 
 - MacOS (26.5.1), verified on Macbook Air (M2), 16gb RAM
 - Linux Mint (22.3), verified on Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM
 - Windows, untested
+
+## Setup & Running 
+
+### Requirements
+
 
 Script run:
 
