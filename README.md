@@ -133,7 +133,7 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | 5 | `05_blastp_instructions.sh` | Prints instructions for the web BLASTP search and reference selection; committed results are used if present |
 | 6 | `06_build_protein_set.sh` | Cleans the reference headers and joins queries, references and outgroup into one file of 26 proteins |
 | 7 | `07_align_proteins.sh` | Clustal Omega alignment of the 26 proteins |
-| 8 | `08_phylogeny.r` | NJ starting tree, ML with WAG vs LG chosen by AIC, 100 bootstraps, rooted on *E. coli* and plotted |
+| 8 | `08_phylogeny.r` | NJ starting tree; WAG, LG and WAG+Γ compared by AIC; ML tree under WAG+Γ with 100 bootstraps, rooted on E. coli and plotted |
 | 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
  
 
@@ -199,7 +199,7 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 1. the two named species in the same genus with the highest identity, and
 2. the best named hit from each of the first two other genera in the list.
 
-If the top hit is a MULTISPECIES record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
+If the top hit is a `MULTISPECIES` record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
 <p float="left">
   <img src="figures/05_blastp_queries.png" width="80%"/>
@@ -280,7 +280,7 @@ The distances were then converted to coordinates by PCoA, with the first 10 axes
 
 <p float="left"> <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> </p>
 
-*Fig 5. PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
+***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
 <p float="left">
   <img src="figures/03_pcoa_cluster.png" width="49%" />
@@ -312,13 +312,13 @@ The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidob
 
 Four references were chosen per query: the 2 closest named species in the same genus at species level, and the best hit from each of the first two other genera to illustrate that the query falls inside its genus. `MULTISPECIES` ([5.3](#53-identifying-the-protein-and-corresponding-species)) records were excluded because they cannot be named on a phylogenetic tree. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang *et al.*, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision had no real effect on the results.
 
-*E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman *et al.*, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein is present in all bacteria, it still aligns along its full length. The cost is a long outgroup branch, which can cause long-branch attraction (Bergsten, 2005), but there is no sign of it here: the root falls between the two ingroup phyla, and both have 100% bootstrap support.
+*E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman *et al.*, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein is present in all bacteria, it still aligns along its full length. The cost is a long outgroup branch, which can cause long-branch attraction ([Bergsten, 2005](https://doi.org/10.1111/j.1096-0031.2005.00059.x)), but there is no sign of it here because the root falls between the two ingroup phyla, and both have 100% bootstrap support.
 
 ### 5.5 Building the phylogenetic tree
 
 The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
 
-Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. The cost is a long outgroup branch, which can cause long-branch attraction ([Bergsten, 2005](https://doi.org/10.1111/j.1096-0031.2005.00059.x)), but there is no sign of it here because the root falls between the two ingroup phyla, and both have 100% bootstrap support.
+Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. 
 
 <p float="left"> <img src="figures/08_phylogeny.png"/> </p>
 
