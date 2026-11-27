@@ -139,7 +139,7 @@ Rscript scripts/03_cluster_analysis.r
 
 ### 3.3 Manual step: BLASTP and reference selection
  
-If you do not wish to carry out BLASTP yourself, skip to [section 4](#4-viewing-results). The reference files are committed, so a fresh clone runs every step without this section. To do the BLASTP step yourself, remove the committed references and rerun the pipeline, which stops at step 5 and prints what to do next:
+All reference files used are committed, so a fresh clone runs every step without this section. If you want to skip this manual step, head to [section 4](#4-viewing-results). To do the BLASTP step yourself, remove the committed references and rerun the pipeline, which stops at step 5 and prints what to do next:
  
 ```bash
 rm data/references/references.fasta data/references/outgroup.fasta
