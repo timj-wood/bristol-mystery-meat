@@ -162,7 +162,7 @@ Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLAS
 
 ***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
-### Step 2: Identifying suitable references
+#### Step 2: Identifying suitable references
 
 ....
 
@@ -257,8 +257,9 @@ To produce this result, one representative per cluster was taken to the next sta
 
 The university of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the coed cut off the first ~8% of every protein because all 5 genes start with GTG or TTG. `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
 
-Subsequently, BLASTP was used rather than BLASTN because protein sequences, on an evolutionary time-scale, change much slower. All five sequences produced hits of RpoB, which is a $\beta$ subunit of RNA polymerase, and a single copy "housekeeping" gene widely used for bacterial identification ([Bivand _et al._, 2024](https://doi.org/10.1128/jcm.00266-24)). The database searched on BLASTP was `reseq_select`, because it contains proteins from NCBI's reference and representative genomes, usually one per species, so the hit list produces less redundant hits. The default BLASTP parameters were used, because every top hit produced: e-value = 0.0, 100% query cover, and at least 99.5% identity. 
+Subsequently, BLASTP was used rather than BLASTN because protein sequences, on an evolutionary time-scale, change much slower. All five sequences produced hits of RpoB, which is a $\beta$ subunit of RNA polymerase, and a single copy "housekeeping" gene widely used for bacterial identification ([Bivand _et al._, 2024](https://doi.org/10.1128/jcm.00266-24)). The database searched on BLASTP was `refseq_select`, because it contains proteins from NCBI's reference and representative genomes, usually one per species, so the hit list produces less redundant hits. The default BLASTP parameters were used, because every top hit produced: e-value = 0.0, 100% query cover, and at least 99.5% identity. 
 
+The samples seq077 and seq047 matched *Staphylococcus aureus* and *Bifidobacterium longum* directly (100%). However, the other three produced top hits that were `MULTISPECIES` - one protein that is shared between several species. Thus, the corresponding species were taken from the **Top Organisms** panel in the NCBI **Identical Protein Groups** (IPG) search. This came back with *Lactiplantibacillus plantarum* (488 of 492 hits), *Micrococcus luteus* (110 of 112) and *Brachybacterium alimentarium* (47 of 49). BLASTP is constantly expanding database (REFERENCE), results will change as `refseq_select` grows. Thus, the search date, query description and hit table CSVs, and IPG tables (`results/05_blast/`) are all included in the repository.
 
 
 
