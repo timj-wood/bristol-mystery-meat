@@ -137,4 +137,76 @@ python scripts/04_orf_predict.py
 Rscript scripts/03_cluster_analysis.r
 ```
 
-### 3.3 Manual BLASTP 
+### 3.3 Manual step: BLASTP and reference selection
+ 
+If you do not wish to carry out BLASTP yourself, skip to [section 4](#4-viewing-results). The reference files are committed, so a fresh clone runs every step without this section. To do the BLASTP step yourself, remove the committed references and rerun the pipeline, which stops at step 5 and prints what to do next:
+ 
+```bash
+rm data/references/references.fasta data/references/ecoli_rpob.fasta
+bash scripts/main.sh
+```
+ 
+Then carry out steps 1–4 below. To restore the committed references at any point:
+ 
+```bash
+git checkout -- data/references/
+```
+ 
+#### Step 1: Run BLASTP
+ 
+Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp) against *RefSeq Select proteins (refseq_select_prot)*, with *Exclude: uncultured/environmental sample sequences* ticked. All other parameters were left at their defaults (max 100 targets, expect threshold 0.05, word size 5, BLOSUM62, gap costs 11/1, conditional compositional adjustment, no low-complexity filter). Searches were run in November 2026; the results at that time are kept in `results/05_blast/` for reference.
+ 
+<p float="left">
+  <img src="figures/05_blastp_suite.png" width="80%"/>
+</p>
+*BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
+ 
+#### Step 2: Resolve `MULTISPECIES` top hits
+ 
+If the top hit for a query is a `MULTISPECIES` record (seq022, seq069 and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.6](#56-blastp-against-refseq-select).
+ 
+<p float="left">
+  <img src="figures/05_blastp_identical.png" width="80%"/>
+</p>
+*Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in section 5.6.*
+ 
+#### Step 3: Choose and download references
+ 
+Choose four reference sequences per query and one outgroup for the whole dataset. The framework applied to every query is in [section 5.7](#57-choosing-reference-sequences) and the outgroup justification is in [section 5.8](#58-outgroup-selection). The accessions used were:
+ 
+```
+# outlet_01_seq022 (Lactiplantibacillus)
+WP_033609627.1, WP_318766831.1, WP_081919915.1, WP_061776005.1
+ 
+# outlet_02_seq077 (Staphylococcus)
+YP_499096.2, WP_000918683.1, WP_095089756.1, WP_086043516.1
+ 
+# outlet_01_seq069 (Micrococcus)
+WP_184169854.1, WP_248124470.1, WP_413543980.1, WP_481737786.1
+ 
+# outlet_02_seq065 (Brachybacterium)
+WP_193116781.1, WP_096798595.1, WP_058235310.1, WP_065247378.1
+ 
+# outlet_06_seq047 (Bifidobacterium)
+WP_013582405.1, WP_214375740.1, WP_033524361.1, WP_479691714.1
+ 
+# outgroup (E. coli K-12 MG1655 RpoB)
+NP_418414.1
+```
+ 
+To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/ecoli_rpob.fasta`; script 06 renames its header to `>Escherichia_coli_RpoB_outgroup`.
+ 
+<p float="left">
+  <img src="figures/05_reference_search.png" width="80%"/>
+</p>
+*NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
+ 
+#### Step 4: Resume the pipeline
+ 
+```bash
+bash scripts/main.sh 6
+```
+
+
+
+## 4. Viewing results
