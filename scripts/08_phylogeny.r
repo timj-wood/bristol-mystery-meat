@@ -27,7 +27,8 @@ cat("Alignment columns:", sum(attr(pdat, "weight")), "\n")
 # =====================
 # 2. Neighbour joining
 # =====================
-# dist.dna() only works on DNA, so use a protein distance (LG model)
+
+# dist.dna() only works on DNA, so must use a protein distance (LG model)
 prot_dist <- dist.ml(pdat, model = "LG")
 nj_tree <- nj(prot_dist)
 
@@ -37,6 +38,7 @@ plot(nj_tree, cex = 0.6, no.margin = TRUE, type = "unrooted", lab4ut = "axial")
 # ============================
 # 3. Rooting with an outgroup
 # ============================
+
 OG <- "Escherichia_coli_RpoB_outgroup"
 rooted_NJtree <- root(nj_tree, outgroup = OG, resolve.root = TRUE)
 
@@ -60,15 +62,34 @@ cat("Log-likelihood  WAG:", round(logLik(fitWAG), 2), " LG:", round(logLik(fitLG
 # 5. Model selection with AIC
 # ============================
 
-cat("Log-likelihood  WAG:", round(logLik(fitWAG), 2), " LG:", round(logLik(fitLG), 2), "\n")
+# WAG and LG have the same number of parameters, so AIC and log-likelihood rank them the same way
+AIC(fitWAG)
+AIC(fitLG)
+AIC(fitWAG) - AIC(fitLG)   # positive means LG is preferred
 
-# =======================================
-# 6. Pick the model with the lower AIC 
-# =======================================
+# Pick the model with the lower AIC
 best_fit <- if (AIC(fitWAG) <= AIC(fitLG)) fitWAG else fitLG
 best_model <- best_fit$model
 cat("Model with the lower AIC:", best_model, "\n")
 
+# ============================================
+# 6. Accounting for rate heterogeneity (+G)
+# ============================================
+
+# Allow sites to evolve at different rates (gamma, 4 classes). One extra parameter,
+# tested with AIC - this is similar to JC69 -> HKY in the phylogenetics practical
+fit  <- pml(nj_tree, data = pdat, model = best_model, k = 4)
+fitG <- optim.pml(fit, rearrangement = "NNI", model = best_model, optGamma = TRUE)
+
+cat("AIC", best_model, ":", round(AIC(best_fit), 1), "\n")
+cat("AIC", paste0(best_model, "+G(4)"), ":", round(AIC(fitG), 1), "\n")
+cat("AIC difference:", round(AIC(best_fit) - AIC(fitG), 1), "(positive means +G is preferred)\n")
+
+# Keep +G only if it lowers the AIC
+if (AIC(fitG) < AIC(best_fit)) best_fit <- fitG
+best_label <- paste0(best_model, if (best_fit$k > 1) "+G(4)" else "")
+cat("Model used for the bootstrap:", best_label, "\n")
+cat("Producing phylogenetic tree...")
 
 # ========================================
 # 7. Bootstrap support (preferred model)
@@ -109,7 +130,7 @@ tree_plot <- function() {
   nodelabels(support, frame = "none", cex = 0.55, adj = c(1.2, -0.5))
   add.scale.bar()
 }
-tree_plot()   # on screen (RStudio)
+tree_plot() # produces on screen plot in RStudio
 
 png("figures/08_phylogeny.png", width = 2400, height = 2200, res = 300)
 tree_plot()
