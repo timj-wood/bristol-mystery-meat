@@ -2,6 +2,12 @@
 
 **Assignment for the MSc Bioinformatics programme at the University of Bristol**
 
+## OS & Hardware compatibility
+
+- MacOS, verified (Macbook Air M4, 16gb RAM)
+- Linux Mint, verified (Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM)
+- Windows, untested
+
 Script run:
 
 ```
