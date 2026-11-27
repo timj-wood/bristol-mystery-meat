@@ -23,7 +23,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   ├── 09_summary.r               # summary table: species, clusters and outlets
 │   └── main.sh                    # runs the whole pipeline end to end
 ├── results/                       # output of every step, prefixed with the step number
-│   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (November 2026)
+│   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (Nov 2026)
 └── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
 ```
 
@@ -39,7 +39,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | `ggplot2` | 4.0.2 | PCoA plots |
 | Python (conda env `mystery-meat`) | 3.12.16 | script 04 |
 | Biopython | 1.88 | FASTA parsing, translation |
-| NCBI BLASTP (web) | refseq_select_prot, November 2026 | manual step (script 05) |
+| NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step (script 05) |
 
 Tested on:
 
@@ -48,6 +48,9 @@ Tested on:
 - Windows: untested
 
 ## 3. Running the analysis
+
+>[!IMPORTANT]
+> Scripts are designed to be run from the repository root, so please do so
 
 ### 3.1 Setup
 
@@ -70,6 +73,13 @@ In the R console or RStudio:
 ```r
 install.packages(c("cluster", "ggplot2", "remotes"))
 remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn, phytools; requires GitHub login
+```
+
+>[!NOTE]
+> Scripts must be executable:
+
+``bash
+chmod 755 scripts/*
 ```
 
 ### 3.2 Running the pipeline
