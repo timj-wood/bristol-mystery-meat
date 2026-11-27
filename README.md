@@ -45,7 +45,39 @@ install.packages(c("cluster", "ggplot2", "remotes"))
 remotes::install_github("evo-palaeo/treesurgeon") # requires GitHub login
 ```
 
-### Requirements
+## Running it
+
+The entire pipeline is executable via `main.sh`:
+
+```bash
+bash scripts/main.sh`
+```
+
+If you wish to start at a certain step, it can be specified:
+
+```bash
+bash scripts/main.sh <#>
+```
+
+Scripts can also be individually through terminal or a code environment (e.g., VScode). 
+
+For bash scripts:
+
+```bash
+bash scripts/01_data_prep.sh 
+
+Files copied:      100
+Sequences combined: 100
+```
+
+For Python / R scripts:
+
+```bash
+Python scripts/04_orf_predict.py
+
+Rscript scripts/03_cluster_analysis.r
+```
+
 
 
 Script run:
