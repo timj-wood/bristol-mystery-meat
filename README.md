@@ -186,9 +186,9 @@ git checkout -- data/references/
  
 Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp) against *RefSeq Select proteins (refseq_select_prot)*, with *Exclude: uncultured/environmental sample sequences* ticked. All other parameters were left at their defaults (max 100 targets, expect threshold 0.05, word size 5, BLOSUM62, gap costs 11/1, conditional compositional adjustment, no low-complexity filter). Searches were run in November 2026; the results at that time are kept in `results/05_blast/` for reference.
  
-<p float="left">
-  <img src="figures/05_blastp_suite.png" width="80%"/>
-</p>
+  <p float="left">
+    <img src="figures/05_blastp_suite.png" width="80%"/>
+  </p>
 
 ***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
@@ -201,9 +201,9 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 
 If the top hit is a `MULTISPECIES` record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
-<p float="left">
-  <img src="figures/05_blastp_queries.png" width="80%"/>
-</p>
+  <p float="left">
+    <img src="figures/05_blastp_queries.png" width="80%"/>
+  </p>
 
 ***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) and* S. argenteus *(WP_000918683.1) are the two same-genus references.*
 
@@ -211,9 +211,9 @@ If the top hit is a `MULTISPECIES` record, it cannot be given a species name on 
  
 If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.3](#53-identifying-the-protein-and-corresponding-species).
  
-<p float="left">
-  <img src="figures/05_blastp_identical.png" width="80%"/>
-</p>
+  <p float="left">
+    <img src="figures/05_blastp_identical.png" width="80%"/>
+  </p>
 
 ***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in [section 5.3](#53-identifying-the-protein-and-corresponding-species).*
  
@@ -231,9 +231,9 @@ NP_418414.1
  
 To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
  
-<p float="left">
-  <img src="figures/05_reference_search.png" width="80%"/>
-</p>
+  <p float="left">
+    <img src="figures/05_reference_search.png" width="80%"/>
+  </p>
 
 ***Fig 4.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
  
@@ -278,13 +278,15 @@ DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Siever
 
 The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes 1 and 2 showed three distinct groupings, with one found only in outlets 01 and 02. Axes 3 and 4, however, split the largest group into three, so k-means was run on all ten axes rather than the first 2. 
 
-<p float="left"> <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> </p>
+  <p float="left"> 
+    <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> 
+  </p>
 
 ***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
-<p float="left">
-  <img src="figures/03_pcoa_cluster.png" width="49%" />
-</p>
+  <p align="center">
+    <img src="figures/08_phylogeny.png" width="80%"/>
+  </p>
 
 ***Fig 6.** PCoA axes 1 and 2 coloured by k-means cluster (k = 5). Clusters 3, 4 and 5 overlap here because they separate on axes 3 and 4, not 1 and 2.*
 
@@ -320,7 +322,9 @@ The phylogenetic tree was constructed using protein data rather than DNA data be
 
 Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. 
 
-<p float="left"> <img src="figures/08_phylogeny.png"/> </p>
+  <p float="left"> 
+    <img src="figures/08_phylogeny.png"/> 
+  </p>
 
 ***Fig 7.** Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
 
