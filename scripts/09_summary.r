@@ -6,11 +6,11 @@ options(width = 120)
 counts <- read.csv("results/03_cluster_by_outlet.csv", row.names = 1)  # clusters x outlets
 
 # Species per cluster, from the BLASTP top hit of its representative (README section 5.6)
-species <- c("Lactiplantibacillus plantarum",   # 1: outlet_01_seq022
-             "Staphylococcus aureus",           # 2: outlet_02_seq077
-             "Micrococcus luteus",              # 3: outlet_01_seq069
-             "Brachybacterium alimentarium",    # 4: outlet_02_seq065
-             "Bifidobacterium longum")          # 5: outlet_06_seq047
+species <- c("Lactiplantibacillus plantarum",   # Cluster 1 - outlet_01_seq022
+             "Staphylococcus aureus",           # Cluster 2 - outlet_02_seq077
+             "Micrococcus luteus",              # Cluster 3 - outlet_01_seq069
+             "Brachybacterium alimentarium",    # Cluster 4 - outlet_02_seq065
+             "Bifidobacterium longum")          # Cluster 5 - outlet_06_seq047
 
 present <- counts > 0
 

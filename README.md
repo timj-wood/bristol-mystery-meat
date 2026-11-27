@@ -234,3 +234,17 @@ figures/
 ```
 
 ## 5. Reflection on the methods used
+
+### 5.1 Sequence clustering
+
+DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple subsititions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
+
+The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes and 2 showed three distinct groupings, with one found only in outets 01 and 02. Axes 3 and 4, however, split the largest group into 3, so k-means was run on all ten axes rather than the first 2. 
+
+<p float="left"> <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> </p>
+
+_PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4._
+
+The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
+
+To produce this result, one representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the cluster centre, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
