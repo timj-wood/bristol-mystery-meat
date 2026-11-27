@@ -217,7 +217,7 @@ If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq0
     <img src="figures/05_blastp_identical.png" width="80%"/>
   </p>
 
-***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in [section 5.3](#53-identifying-the-protein-and-corresponding-species).*
+***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown explained in [section 5.3](#53-identifying-the-protein-and-corresponding-species).*
  
 #### Step 4: Choose and download references
  
