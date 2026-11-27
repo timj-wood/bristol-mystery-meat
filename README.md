@@ -49,7 +49,6 @@ remotes::install_github("evo-palaeo/treesurgeon") # requires GitHub login
 
 The entire pipeline is executable via `main.sh`. For example: 
 
-```
 Example script run:
 
 ```
@@ -96,8 +95,6 @@ Time elapsed: 1 min 20 sec
    \|_________|
  
 ===========================================================================
-```
-
 ```
 
 If you wish to start at a certain step, it can be specified. For example:
