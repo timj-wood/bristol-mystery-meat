@@ -264,6 +264,15 @@ The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidob
 ### 5.3 Reference and outgroup selection
 
 
+### 5.4 Building the phylogenetic tree
+
+The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega, as in step 2. The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a reference point for a maximum-likelihood search.
+
+Using the Akaike Information Criteria (AIC) (REFERENCE), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity (REFERENCE), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result.
+
+<p float="left"> <img src="figures/08_phylogeny.png"/> </p>
+
+*Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
 
 
 ## References
