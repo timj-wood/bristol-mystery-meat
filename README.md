@@ -1,121 +1,106 @@
-# Bristol Bacteria Mystery Meat 
+# Bristol Bacteria Meat Mystery
 
-**Assignment for the MSc Bioinformatics programme at the University of Bristol**
+**MSc Bioinformatics, BIOLM0052 – University of Bristol**
 
-This is an analysis of a food poisoning outbreak in Bristol. Bacteria were isolated from eight fictional food outlets, where one unannotated protein coding sequence was isolated from each isolate (100 DNA sequences). The repository contains the code, sequence data, and all intermediate results required to group the sequences, identify the protein, identidy the bacterial strain in each group, and produce a phylogenetic tree. 
+Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogeny. The scripts run in numbered order from the repository root ([section 3](#3-running-the-analysis)).
 
->[!NOTE]
-All scripts have been designed to run from the repository root, so please operate from there.
+## 1. Repository structure
 
-## OS & Hardware compatibility
+```
+├── environment.yml                # conda environment: Python, Biopython, Clustal Omega
+├── data/
+│   ├── sequences_by_outlet/       # the 100 FASTA files provided, one folder per outlet
+│   └── references/                # 20 reference RpoB proteins and the E. coli outgroup
+├── scripts/
+│   ├── 01_data_prep.sh            # copy FASTA files, add outlet names to headers
+│   ├── 02_align_dna.sh            # Clustal Omega alignment of the 100 DNA sequences
+│   ├── 03_cluster_analysis.r      # distances, PCoA, k-means, silhouette, representatives
+│   ├── 04_orf_predict.py          # ORF prediction and translation
+│   ├── 05_blastp_instructions.sh  # instructions for the manual BLASTP step
+│   ├── 06_build_protein_set.sh    # combine queries, references and outgroup
+│   ├── 07_align_proteins.sh       # Clustal Omega alignment of the 26 proteins
+│   ├── 08_phylogeny.r             # NJ, ML (WAG vs LG by AIC), bootstraps, rooted tree
+│   ├── 09_summary.r               # summary table: species, clusters and outlets
+│   └── main.sh                    # runs the whole pipeline end to end
+├── results/                       # output of every step, prefixed with the step number
+│   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (November 2026)
+└── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
+```
 
-- MacOS (26.5.1), verified on Macbook Air (M2), 16gb RAM
-  - Time elapsed: 2 min 12 sec
-- Linux Mint (22.3), verified on Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM
-  - Time elapsed: VERIFY
-- Windows, untested
+## 2. Software used
 
-## Prerequisites
+| Software | Version used | Used for |
+|---|---|---|
+| bash, `sed` | macOS defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
+| Clustal Omega (`clustalo`) | 1.2.4 | scripts 02 and 07 (in conda environment) |
+| R (`Rscript`) | 4.4.1 | scripts 03, 08 and 09 |
+| `treesurgeon` (loads `ape`, `phangorn`, `phytools`) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
+| `cluster` (≥ 2.1.5 for `medoids()`) | 2.1.8.2 | silhouette widths, medoids |
+| `ggplot2` | 4.0.2 | PCoA plots |
+| Python (conda env `mystery-meat`) | 3.12.16 | script 04 |
+| Biopython | 1.88 | FASTA parsing, translation |
+| NCBI BLASTP (web) | refseq_select_prot, November 2026 | manual step (script 05) |
 
-Clone into the repo:
+Tested on:
+
+- macOS 26.5.1, MacBook Air (M2, 16 GB RAM): 2 min 12 sec
+- Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
+- Windows: untested
+
+## 3. Running the analysis
+
+### 3.1 Setup
+
+In terminal:
 
 ```bash
 git clone https://github.com/timj-wood/bristol-mystery-meat.git
 cd bristol-mystery-meat
 ```
 
->[!Important]
-Ensure all scripts are executable 
-
-```bash
-chmod 755 scripts/*
-```
-
-Produce and activate the conda environment:
+The conda environment provides Python, Biopython and Clustal Omega:
 
 ```bash
 conda env create -f environment.yml
 conda activate mystery-meat
 ```
 
-Ensure R packages are installed: 
+In the R console or RStudio:
 
-```R
-install.packages(c("cluster", "ggplot2", "remotes")) 
-remotes::install_github("evo-palaeo/treesurgeon") # requires GitHub login
+```r
+install.packages(c("cluster", "ggplot2", "remotes"))
+remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn, phytools; requires GitHub login
 ```
 
-## Running it
+### 3.2 Running the pipeline
 
-The entire pipeline is executable via `main.sh`. For example: 
+All steps run from the repository root through `scripts/main.sh`, which calls the numbered scripts in order:
 
-Example script run:
+```bash
+bash scripts/main.sh     # all steps
+bash scripts/main.sh 6   # start from step 6 (after redoing the BLASTP step)
+bash scripts/main.sh 8   # rerun only the phylogeny and summary
+```
+
+The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step.
+
+The final lines of a full run should read:
 
 ```
-bash scripts/main.sh
-
-==================================================================================================
- 
-    ___    _   _____    ____  _______ _________    ____  ________  ________    _____   ________
-   /   |  / | / /   |  / /\ \/ / ___//  _/ ___/   / __ \/  _/ __ \/ ____/ /   /  _/ | / / ____/
-  / /| | /  |/ / /| | / /  \  /\__ \ / / \__ \   / /_/ // // /_/ / __/ / /    / //  |/ / __/   
- / ___ |/ /|  / ___ |/ /___/ /___/ // / ___/ /  / ____// // ____/ /___/ /____/ // /|  / /___   
-/_/  |_/_/ |_/_/  |_/_____/_//____/___//____/  /_/   /___/_/   /_____/_____/___/_/ |_/_____/   
-                                                                                                
-==================================================================================================
-[1] Copying FASTA files and tagging headers with outlet...
-Files copied:      100
-Sequences combined: 100
-
-[2] Aligning DNA sequences with Clustal Omega...
-Loading...
-
-...
-
-[9] Final table: species per cluster and number of outlets...
-
 Aligned proteins: 26
 Tree file: results/08_rpoB_ML_tree.nwk
 Tree figure: figures/08_phylogeny.png
 Final table: results/09_final_table.csv
 
 Pipeline complete.
-Time elapsed: 2 min 19 sec
-=====================================================
-
-   __________  __  _______  __    __________________
-  / ____/ __ \/  |/  / __ \/ /   / ____/_  __/ ____/
- / /   / / / / /|_/ / /_/ / /   / __/   / / / __/   
-/ /___/ /_/ / /  / / ____/ /___/ /___  / / / /___   
-\____/\____/_/  /_/_/   /_____/_____/ /_/ /_____/   
-
-=====================================================
 ```
 
-If you wish to start at a certain step, it can be specified. For example:
+Scripts can also be run individually:
 
 ```bash
-bash scripts/main.sh 8 # starts from phylogeny step (step 8)
-```
-
-Scripts can also be individually through terminal or a code environment (e.g., VScode / RStudio). 
-
-For bash scripts:
-
-```bash
-bash scripts/01_data_prep.sh 
-
-Files copied:      100
-Sequences combined: 100
-```
-
-For Python / R scripts:
-
-```bash
-Python scripts/04_orf_predict.py
-
+bash scripts/01_data_prep.sh
+python scripts/04_orf_predict.py
 Rscript scripts/03_cluster_analysis.r
 ```
 
-
-
+### 3.3 Manual BLASTP 
