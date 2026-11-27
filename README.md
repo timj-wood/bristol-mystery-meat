@@ -27,6 +27,8 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
 - [References](#references)
 
+---
+
 ## 1. Repository structure
 
 ```
@@ -268,7 +270,7 @@ NOTE - NEED CLUSTER PCoA FIGURE AS WELL
 
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
-To produce this result, one representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the cluster centre, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
+To produce this result, one representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the other members of a cluster, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
 
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
