@@ -2,9 +2,8 @@
 
 **MSc Bioinformatics, BIOLM0052 – University of Bristol**
 
-Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogeny.
-
 ## Table of Contents
+- [Overview](#overview)
 - [1. Repository structure](#1-repository-structure)
 - [2. Software and hardware used](#2-software--hardware-used)
   - [Software overview](#21-software-overview)
@@ -25,7 +24,11 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [5.3 Identifying the protein and corresponding species](#53-identifying-the-protein-and-corresponding-species)
   - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
   - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
-- [6. References](#6-references)
+- [References](#references)
+
+## Overview
+
+Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogeny.
 
 ## 1. Repository structure
 
