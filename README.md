@@ -324,7 +324,7 @@ The phylogenetic tree was constructed using protein data rather than DNA data be
 
 Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. 
 
-  <p align="left"> 
+  <p align="center"> 
     <img src="figures/08_phylogeny.png" width="80%"/> 
   </p>
 
