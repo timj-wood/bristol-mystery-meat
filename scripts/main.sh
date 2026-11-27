@@ -67,7 +67,7 @@ fi
 # Step 02 DNA alignment
 if [ "$start" -le 2 ]; then
   echo "[2] Aligning DNA sequences with Clustal Omega..."
-  echo "Computing..."
+  echo "Aligning sequences, please wait..."
   bash scripts/02_dna_alignment.sh
   echo
 fi

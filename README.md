@@ -4,6 +4,23 @@
 
 Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogeny. To get into running the analyses head to [section 3](#3-running-the-analysis) and to [section 5](#5-reflection-on-the-methods-used) for the methods reflection and justifications 
 
+## Table of Contents
+- [1. Repository structure](#1-repository-structure)
+- [2. Software and hardware used](#2-software--hardware-used)
+  - [Software overview](#21-software-overview)
+  - [OS and hardware compatability](#22-os-and-hardware-compatability)
+- [3. Running the analysis](#3-running-the-analysis)
+  - [3.1 Setup](#31-setup)
+  - [3.2 Running the pipeline](#32-running-the-pipeline)
+  - [3.3 Manual BLASTP step](#33-manual-step-blastp-and-reference-selection)
+- [4. Viewing results](#4-viewing-results)
+- [5. Reflection on methods used]
+  - [5.1 Running everything locally](#51-running-everything-locally)
+  - [5.2 Sequence clustering](#52-sequence-clustering)
+  - [5.3 Identifying the protein and corresponding species](#53-identifying-the-protein-and-corresponding-species)
+  - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
+  - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
+  
 ## 1. Repository structure
 
 ```
@@ -27,7 +44,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 └── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
 ```
 
-## 2. Software & Hardware used
+## 2. Software & hardware used
 
 ### 2.1 Software overview
 
@@ -43,7 +60,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | Biopython (Python) | 1.88 | FASTA parsing, translation (conda env) |
 | NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step ([Section 3.3](#33-manual-step-blastp-and-reference-selection)) |
 
-### 2.2 Tested on
+### 2.2 OS and hardware compatability
 
 - macOS 26.5.1, MacBook Air (M2, 16 GB RAM): 2 min 12 sec
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
