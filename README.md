@@ -1,6 +1,6 @@
 # Bristol Bacteria Meat Mystery
 
-**MSc Bioinformatics, BIOLM0052 – University of Bristol**
+This repository is attributed to the "Bristol Bacteria Mystery Meat" assignment on the MSc Bioinformatics programme, university of Bristol.
 
 ## Table of Contents
 - [Overview](#overview)
