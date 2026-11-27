@@ -104,8 +104,6 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | `08_phylogeny.r` | Tree building | NJ starting tree, ML with WAG vs LG chosen by AIC, 100 bootstraps, rooted on *E. coli* and plotted |
 | `09_summary.r` | Summary | Final table of species per cluster and the outlets each is found in |
  
-The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step.
-
 
 The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step.
 
