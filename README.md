@@ -96,15 +96,15 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 
 | Step | Script | Description |
 |---|---|---|
-| 1 Data prep | `01_data_prep.sh` | Copies the 100 FASTA files into one folder, tags each header with its outlet and combines them into one file |
-| 2 DNA alignment | `02_align_dna.sh`| Clustal Omega alignment of the 100 DNA sequences |
-| 3 Clustering | `03_cluster_analysis.r` | JC69 distances, PCoA, k-means and silhouette analysis; picks one medoid per cluster as its representative |
-| 4 ORF prediction | `04_orf_predict.py` | Finds the longest ORF in each representative and translates it (Biopython) |
-| 5 BLASTP (manual) | `05_blastp_instructions.sh` | Prints instructions for the web BLASTP search and reference selection; committed results are used if present |
-| 6 Protein set | `06_build_protein_set.sh` | Cleans the reference headers and joins queries, references and outgroup into one file of 26 proteins |
-| 7 Protein alignment | `07_align_proteins.sh` | Clustal Omega alignment of the 26 proteins |
-| 8 Tree building | `08_phylogeny.r` | NJ starting tree, ML with WAG vs LG chosen by AIC, 100 bootstraps, rooted on *E. coli* and plotted |
-| 9 Summary | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
+| 1 | `01_data_prep.sh` | Copies the 100 FASTA files into one folder, tags each header with its outlet and combines them into one file |
+| 2 | `02_align_dna.sh`| Clustal Omega alignment of the 100 DNA sequences |
+| 3 | `03_cluster_analysis.r` | JC69 distances, PCoA, k-means and silhouette analysis; picks one medoid per cluster as its representative |
+| 4 | `04_orf_predict.py` | Finds the longest ORF in each representative and translates it (Biopython) |
+| 5 | `05_blastp_instructions.sh` | Prints instructions for the web BLASTP search and reference selection; committed results are used if present |
+| 6 | `06_build_protein_set.sh` | Cleans the reference headers and joins queries, references and outgroup into one file of 26 proteins |
+| 7 | `07_align_proteins.sh` | Clustal Omega alignment of the 26 proteins |
+| 8 | `08_phylogeny.r` | NJ starting tree, ML with WAG vs LG chosen by AIC, 100 bootstraps, rooted on *E. coli* and plotted |
+| 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
  
 
 The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step.
