@@ -76,10 +76,10 @@ remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn,
 ```
 
 >[!NOTE]
-> Scripts must be executable:
+> Ensure that the scripts in the clone are executable:
 
 ```bash
-chmod 755 scripts/*
+chmod 755 scripts/*  
 ```
 
 ### 3.2 Running the pipeline
