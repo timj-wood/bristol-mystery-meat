@@ -159,7 +159,8 @@ Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLAS
 <p float="left">
   <img src="figures/05_blastp_suite.png" width="80%"/>
 </p>
-BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.
+
+***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
 #### Step 2: Resolve `MULTISPECIES` top hits
  
@@ -168,7 +169,8 @@ If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq0
 <p float="left">
   <img src="figures/05_blastp_identical.png" width="80%"/>
 </p>
-Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in section 5.6.
+
+***Fig 2.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in section 5.6.*
  
 #### Step 3: Choose and download references
  
@@ -199,7 +201,8 @@ To fetch all 20 references in one go, paste the accessions (comma-separated, wit
 <p float="left">
   <img src="figures/05_reference_search.png" width="80%"/>
 </p>
-NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.
+
+***Fig 3.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
  
 #### Step 4: Resume the pipeline
  
