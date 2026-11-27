@@ -146,7 +146,7 @@ rm data/references/references.fasta data/references/outgroup.fasta
 bash scripts/main.sh
 ```
  
-Then carry out steps 1–4 below. To restore the committed references at any point:
+Then carry out steps 1–5 below. To restore the committed references at any point:
  
 ```bash
 git checkout -- data/references/
@@ -162,7 +162,11 @@ Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLAS
 
 ***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
-#### Step 2: Resolve `MULTISPECIES` top hits
+### Step 2: Identifying suitable references
+
+....
+
+#### Step 3: Resolve `MULTISPECIES` top hits
  
 If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.6](#56-blastp-against-refseq-select).
  
@@ -172,7 +176,7 @@ If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq0
 
 ***Fig 2.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown used in section 5.6.*
  
-#### Step 3: Choose and download references
+#### Step 4: Choose and download references
  
 Choose four reference sequences per query and one outgroup for the whole dataset. The framework applied to every query is in [section 5.7](#57-choosing-reference-sequences) and the outgroup justification is in [section 5.8](#58-outgroup-selection). The accessions used were:
  
@@ -192,7 +196,7 @@ To fetch all 20 references in one go, paste the accessions (comma-separated, wit
 
 ***Fig 3.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
  
-#### Step 4: Resume the pipeline
+#### Step 5: Resume the pipeline
  
 ```bash
 bash scripts/main.sh 6
