@@ -101,7 +101,6 @@ Aligned proteins: 26
 Tree file: results/08_rpoB_ML_tree.nwk
 Tree figure: figures/08_phylogeny.png
 Final table: results/09_final_table.csv
-
 =====================================================
 
    __________  __  _______  __    __________________
@@ -112,6 +111,7 @@ Final table: results/09_final_table.csv
 
 =====================================================
 Time elapsed: X min X sec
+
 ```
 
 Scripts can also be run individually:
