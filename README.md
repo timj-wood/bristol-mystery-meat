@@ -102,7 +102,16 @@ Tree file: results/08_rpoB_ML_tree.nwk
 Tree figure: figures/08_phylogeny.png
 Final table: results/09_final_table.csv
 
-Pipeline complete.
+=====================================================
+
+   __________  __  _______  __    __________________
+  / ____/ __ \/  |/  / __ \/ /   / ____/_  __/ ____/
+ / /   / / / / /|_/ / /_/ / /   / __/   / / / __/   
+/ /___/ /_/ / /  / / ____/ /___/ /___  / / / /___   
+\____/\____/_/  /_/_/   /_____/_____/ /_/ /_____/   
+
+=====================================================
+Time elapsed: 0 min 1 sec
 ```
 
 Scripts can also be run individually:
