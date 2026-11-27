@@ -41,7 +41,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | ggplot2 (R) | 4.0.2 | PCoA plots |
 | Python (conda env `mystery-meat`) | 3.12.16 | script 04 |
 | Biopython (Py) | 1.88 | FASTA parsing, translation |
-| NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step (script 05) |
+| NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step ([Section 3.3](#33-manual-step-blastp-and-reference-selection)) |
 
 ### 2.2 Tested on
 
