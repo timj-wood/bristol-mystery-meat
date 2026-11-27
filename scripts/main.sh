@@ -36,6 +36,7 @@ cat <<'EOF'
 ==================================================================================================
 EOF
 
+echo ""
 sleep 1
 
 # Step to start from: first argument, or 1 if none given
@@ -134,7 +135,6 @@ echo "Aligned proteins: $(grep -c '^>' results/07_aligned_proteins.fasta)" # exp
 echo "Tree file: results/08_rpoB_ML_tree.nwk"
 echo "Tree figure: figures/08_phylogeny.png"
 echo "Final table: results/09_final_table.csv"
-echo ""
 
 cat <<'EOF'
 =====================================================
@@ -147,4 +147,6 @@ cat <<'EOF'
 
 =====================================================
 EOF
+
 echo "Time elapsed: $((SECONDS / 60)) min $((SECONDS % 60)) sec"
+echo ""
