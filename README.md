@@ -261,6 +261,9 @@ Subsequently, BLASTP was used rather than BLASTN because protein sequences, on a
 
 The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidobacterium longum*** directly (100%). However, the other three produced top hits that were `MULTISPECIES` - one protein that is shared between several species. Thus, the corresponding species were taken from the **Top Organisms** panel in the NCBI **Identical Protein Groups** (IPG) search. This came back with ***Lactiplantibacillus plantarum*** (488 of 492 hits), ***Micrococcus luteus*** (110 of 112), and ***Brachybacterium alimentarium*** (47 of 49). BLASTP is a constantly expanding database (REFERENCE), so results will drift as `refseq_select` grows. Thus, the search date, query description and hit table CSVs, and IPG tables (`results/05_blast/`) are all included in the repository.
 
+### 5.3 Reference and outgroup selection
+
+
 
 
 ## References
