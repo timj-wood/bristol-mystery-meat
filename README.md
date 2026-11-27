@@ -235,7 +235,7 @@ bash scripts/main.sh 6
 
 ## 4. Viewing results
 
-The files below are key outputs within the analysis, which are mentioned in [section 5](#5-reflection-on-methods). Everything else in `results/` is intermediate to the analysis.
+The files below are key outputs within the analysis, which are mentioned in [section 5](#5-reflection-on-the-methods-used). Everything else in `results/` is intermediate to the analysis.
 
 ```
 results/
