@@ -76,8 +76,8 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 ## 3. Running the analysis
 
->[!IMPORTANT]
-> Scripts are designed to be run from the repository root, so please do so
+>[!NOTE]
+> Scripts are designed to be run from the repository root
 
 ### 3.1 Setup
 
@@ -102,7 +102,7 @@ install.packages(c("cluster", "ggplot2", "remotes"))
 remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn, phytools; requires GitHub login
 ```
 
->[!NOTE]
+>[!IMPORTANT]
 > Ensure that the scripts in the clone are executable:
 
 ```bash
@@ -137,7 +137,8 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
  
 
-The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step.
+>[!NOTE]
+>The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step. 
 
 The final lines of a full run should read:
 
