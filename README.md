@@ -27,7 +27,9 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 └── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
 ```
 
-## 2. Software used
+## 2. Software & Hardware used
+
+### 2.1 Software overview
 
 | Software | Version used | Used for |
 |---|---|---|
@@ -41,7 +43,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | Biopython (Py) | 1.88 | FASTA parsing, translation |
 | NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step (script 05) |
 
-Tested on:
+### 2.2 Tested on
 
 - macOS 26.5.1, MacBook Air (M2, 16 GB RAM): 2 min 12 sec
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
