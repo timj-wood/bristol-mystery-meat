@@ -10,7 +10,9 @@ All scripts have been designed to run from the repository root, so please operat
 ## OS & Hardware compatibility
 
 - MacOS (26.5.1), verified on Macbook Air (M2), 16gb RAM
+  - Time elapsed: 2 min 12 sec
 - Linux Mint (22.3), verified on Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM
+  - Time elapsed: VERIFY
 - Windows, untested
 
 ## Setup & Running 
