@@ -4,8 +4,8 @@
 
 ## OS & Hardware compatibility
 
-- MacOS, verified (Macbook Air M4, 16gb RAM)
-- Linux Mint, verified (Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM)
+- MacOS (26.5.1), verified on Macbook Air (M2), 16gb RAM
+- Linux Mint (22.3), verified on Lenovo Thinkpad T14 i5 1135G7, 16 gb RAM
 - Windows, untested
 
 Script run:
