@@ -285,7 +285,7 @@ The distances were then converted to coordinates by PCoA, with the first 10 axes
 ***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
   <p align="center">
-    <img src="figures/06_pcoa_cluster.png" width="80%"/>
+    <img src="figures/03_pcoa_cluster.png" width="80%"/>
   </p>
 
 ***Fig 6.** PCoA axes 1 and 2 coloured by k-means cluster (k = 5). Clusters 3, 4 and 5 overlap here because they separate on axes 3 and 4, not 1 and 2.*
