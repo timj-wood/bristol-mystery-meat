@@ -114,7 +114,12 @@ chmod 755 scripts/*
 All steps run from the repository root through `scripts/main.sh`, which calls the numbered scripts in order:
 
 ```bash
-bash scripts/main.sh     # all steps
+bash scripts/main.sh  
+```
+
+If you wish to start the pipeline from a certain step, this can be specified: 
+
+```bash
 bash scripts/main.sh 6   # start from step 6 (after redoing the BLASTP step)
 bash scripts/main.sh 8   # rerun only the phylogeny and summary
 ```
