@@ -261,10 +261,10 @@ Subsequently, BLASTP was used rather than BLASTN because protein sequences, on a
 
 The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidobacterium longum*** directly (100%). However, the other three produced top hits that were `MULTISPECIES` - one protein that is shared between several species. Thus, the corresponding species were taken from the **Top Organisms** panel in the NCBI **Identical Protein Groups** (IPG) search. This came back with ***Lactiplantibacillus plantarum*** (488 of 492 hits), ***Micrococcus luteus*** (110 of 112), and ***Brachybacterium alimentarium*** (47 of 49). BLASTP is a constantly expanding database (REFERENCE), so results will drift as `refseq_select` grows. Thus, the search date, query description and hit table CSVs, and IPG tables (`results/05_blast/`) are all included in the repository.
 
-### 5.3 Reference and outgroup selection
+### 5.4 Reference and outgroup selection
 
 
-### 5.4 Building the phylogenetic tree
+### 5.5 Building the phylogenetic tree
 
 The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega, as in step 2. The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a reference point for a maximum-likelihood search.
 
