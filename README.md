@@ -34,13 +34,13 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | Software | Version used | Used for |
 |---|---|---|
 | bash | macOS defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
-| Clustal Omega | 1.2.4 | scripts 02 and 07 (in conda environment) |
+| Clustal Omega | 1.2.4 | scripts 02 and 07 (conda env) |
 | R | 4.4.1 | scripts 03, 08 and 09 |
 | Treesurgeon (R) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
 | Cluster (R) | 2.1.8.2 | silhouette widths, medoids |
 | ggplot2 (R) | 4.0.2 | PCoA plots |
-| Python (conda env `mystery-meat`) | 3.12.16 | script 04 |
-| Biopython (Py) | 1.88 | FASTA parsing, translation |
+| Python | 3.12.16 | script 04 (conda env) |
+| Biopython | 1.88 | FASTA parsing, translation (conda env) |
 | NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step ([Section 3.3](#33-manual-step-blastp-and-reference-selection)) |
 
 ### 2.2 Tested on
