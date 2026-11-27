@@ -177,22 +177,10 @@ If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq0
 Choose four reference sequences per query and one outgroup for the whole dataset. The framework applied to every query is in [section 5.7](#57-choosing-reference-sequences) and the outgroup justification is in [section 5.8](#58-outgroup-selection). The accessions used were:
  
 ```
-# outlet_01_seq022 (Lactiplantibacillus)
-WP_033609627.1, WP_318766831.1, WP_081919915.1, WP_061776005.1
+# Reference sequence accessions (20)
+WP_033609627.1, WP_318766831.1, WP_081919915.1, WP_061776005.1, YP_499096.2, WP_000918683.1, WP_095089756.1, WP_086043516.1, WP_184169854.1, WP_248124470.1, WP_413543980.1, WP_481737786.1, WP_193116781.1, WP_096798595.1, WP_058235310.1, WP_065247378.1, WP_013582405.1, WP_214375740.1, WP_033524361.1, WP_479691714.1
  
-# outlet_02_seq077 (Staphylococcus)
-YP_499096.2, WP_000918683.1, WP_095089756.1, WP_086043516.1
- 
-# outlet_01_seq069 (Micrococcus)
-WP_184169854.1, WP_248124470.1, WP_413543980.1, WP_481737786.1
- 
-# outlet_02_seq065 (Brachybacterium)
-WP_193116781.1, WP_096798595.1, WP_058235310.1, WP_065247378.1
- 
-# outlet_06_seq047 (Bifidobacterium)
-WP_013582405.1, WP_214375740.1, WP_033524361.1, WP_479691714.1
- 
-# outgroup (E. coli K-12 MG1655 RpoB)
+# Outgroup sequence (E. coli) accession
 NP_418414.1
 ```
  
