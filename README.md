@@ -228,13 +228,13 @@ WP_033609627.1, WP_318766831.1, WP_081919915.1, WP_061776005.1, YP_499096.2, WP_
 NP_418414.1
 ```
  
-To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
+To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* > *File* > Format *FASTA* > *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
  
   <p align="center">
     <img src="figures/05_reference_search.png" width="80%"/>
   </p>
 
-***Fig 4.** NCBI Protein results for the 20 reference accessions, with the Send to → File → FASTA menu open.*
+***Fig 4.** NCBI Protein results for the 20 reference accessions, with the Send to > File > FASTA menu open.*
  
 #### Step 5: Resume the pipeline
  
