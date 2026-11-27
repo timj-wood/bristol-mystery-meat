@@ -7,8 +7,8 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 ## Table of Contents
 - [1. Repository structure](#1-repository-structure)
 - [2. Software and hardware used](#2-software--hardware-used)
-  - [Software overview](#21-software-overview)
-  - [OS and hardware compatibility](#22-os-and-hardware-compatibility)
+  - [2.1 Software overview](#21-software-overview)
+  - [2.2 OS and hardware compatibility](#22-os-and-hardware-compatibility)
 - [3. Running the analysis](#3-running-the-analysis)
   - [3.1 Setup](#31-setup)
   - [3.2 Running the pipeline](#32-running-the-pipeline)
