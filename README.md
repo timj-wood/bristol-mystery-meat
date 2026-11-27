@@ -142,7 +142,7 @@ Rscript scripts/03_cluster_analysis.r
 If you do not wish to carry out BLASTP yourself, skip to [section 4](#4-viewing-results). The reference files are committed, so a fresh clone runs every step without this section. To do the BLASTP step yourself, remove the committed references and rerun the pipeline, which stops at step 5 and prints what to do next:
  
 ```bash
-rm data/references/references.fasta data/references/ecoli_rpob.fasta
+rm data/references/references.fasta data/references/outgroup.fasta
 bash scripts/main.sh
 ```
  
@@ -163,7 +163,7 @@ Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLAS
  
 #### Step 2: Resolve `MULTISPECIES` top hits
  
-If the top hit for a query is a `MULTISPECIES` record (seq022, seq069 and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.6](#56-blastp-against-refseq-select).
+If the top hit for a query is a `MULTISPECIES` record (The case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.6](#56-blastp-against-refseq-select).
  
 <p float="left">
   <img src="figures/05_blastp_identical.png" width="80%"/>
@@ -194,7 +194,7 @@ WP_013582405.1, WP_214375740.1, WP_033524361.1, WP_479691714.1
 NP_418414.1
 ```
  
-To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/ecoli_rpob.fasta`; script 06 renames its header to `>Escherichia_coli_RpoB_outgroup`.
+To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
  
 <p float="left">
   <img src="figures/05_reference_search.png" width="80%"/>
@@ -207,6 +207,27 @@ To fetch all 20 references in one go, paste the accessions (comma-separated, wit
 bash scripts/main.sh 6
 ```
 
-
-
 ## 4. Viewing results
+
+The files below are key outputs within the analysis, which are mentioned in [section 5](#5-reflection-on-methods). Everything else in `results/` is intermediate to the analysis.
+
+```
+results/
+├── 02_aligned_dna.fasta         # Clustal Omega alignment of the 100 DNA sequences (3,897 columns)
+├── 03_cluster_by_outlet.csv     # cluster × outlet counts (k = 5)
+├── 03_cluster_summary.csv       # one row per cluster: size, representative, outlets present
+├── 03_representatives.fasta     # the five medoid sequences, one per cluster
+├── 04_translated.fasta          # the five predicted RpoB proteins submitted to BLASTP
+├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query (November 2026)
+├── 06_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
+└── 08_rpoB_ML_tree.nwk          # rooted ML tree, bootstrap proportions as node labels
+figures/
+├── 03_pcoa_1v2_outlet.png       # PCoA axes 1 and 2, coloured by outlet
+├── 03_pcoa_3v4_outlet.png       # PCoA axes 3 and 4, coloured by outlet
+├── 03_silhouette.png            # mean silhouette width for k = 2 to 10
+├── 03_pcoa_cluster.png          # PCoA axes 1 and 2, coloured by k-means cluster
+├── 08_phylogeny.png             # rooted ML tree with bootstrap percentages
+└── 09_final_table.csv           # summarises identified species to their corresponding clusters + outlets
+```
+
+## 5. Reflection on the methods used
