@@ -290,10 +290,13 @@ The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidob
 
 ### 5.4 Reference and outgroup selection
 
+Four references were chosen per query, the broad framework involved: the 2 closest named species in the same genus at species level, and the best hit from each of the first two other genera to illustrate that the query falls inside of its genus. `MULTISPECIES` ([5.3](#53-identifying-the-protein-and-corresponding-species)) records were excluded because they cannot be named on a phylogenetic tree. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang _et al._, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision had no real effect on the results.
+
+*E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman _et al._, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein was identified in all bacteria, it still aligns along its full length. However, the presence of a long branch in this phylogeny may have caused long-branch attraction (REFERENCE), but the root falls between the two ingroup phyla, and both came out with 100% bootstrap support. 
 
 ### 5.5 Building the phylogenetic tree
 
-The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega, as in step 2. The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a reference point for a maximum-likelihood search.
+The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a reference point for a maximum-likelihood search.
 
 Using the Akaike Information Criteria (AIC) (REFERENCE), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity (REFERENCE), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result.
 
@@ -301,8 +304,7 @@ Using the Akaike Information Criteria (AIC) (REFERENCE), the WAG model ([Whelan 
 
 *Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
 
-
-## 6. References
+## References
 
 Jukes, T.H. and Cantor, C.R. (1969) 'Evolution of protein molecules', in Munro, H.N. (ed.) *Mammalian Protein Metabolism*. New York: Academic Press, pp. 21–132. Available at: https://doi.org/10.1016/B978-1-4832-3211-9.50009-7.
 
