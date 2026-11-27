@@ -1,6 +1,6 @@
 # Bristol Bacteria Meat Mystery
 
-**MSc Bioinformatics, BIOLM0052 - University of Bristol**
+***This work was undertaken as part of an assignmnet from the University of Bristol's MSc Bioinformatics programme (BIOLM0052)***
 
 Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogenetic tree.
 
