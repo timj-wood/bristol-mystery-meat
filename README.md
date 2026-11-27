@@ -31,14 +31,14 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 | Software | Version used | Used for |
 |---|---|---|
-| bash, `sed` | macOS defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
-| Clustal Omega (`clustalo`) | 1.2.4 | scripts 02 and 07 (in conda environment) |
-| R (`Rscript`) | 4.4.1 | scripts 03, 08 and 09 |
-| `treesurgeon` (loads `ape`, `phangorn`, `phytools`) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
-| `cluster` (≥ 2.1.5 for `medoids()`) | 2.1.8.2 | silhouette widths, medoids |
-| `ggplot2` | 4.0.2 | PCoA plots |
+| bash | macOS defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
+| Clustal Omega | 1.2.4 | scripts 02 and 07 (in conda environment) |
+| R | 4.4.1 | scripts 03, 08 and 09 |
+| Treesurgeon (R) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
+| Cluster (R) | 2.1.8.2 | silhouette widths, medoids |
+| ggplot2 (R) | 4.0.2 | PCoA plots |
 | Python (conda env `mystery-meat`) | 3.12.16 | script 04 |
-| Biopython | 1.88 | FASTA parsing, translation |
+| Biopython (Py) | 1.88 | FASTA parsing, translation |
 | NCBI BLASTP (web) | refseq_select_prot (Nov 2026) | manual step (script 05) |
 
 Tested on:
