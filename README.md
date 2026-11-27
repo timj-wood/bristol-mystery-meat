@@ -1,4 +1,4 @@
-# Bristol Bacteria Mystery Meant 
+# Bristol Bacteria Mystery Meat 
 
 **Assignment for the MSc Bioinformatics programme at the University of Bristol**
 
