@@ -25,7 +25,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [5.3 Identifying the protein and corresponding species](#53-identifying-the-protein-and-corresponding-species)
   - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
   - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
-- [References](#references)
+- [6. References](#6-references)
 
 ## 1. Repository structure
 
@@ -300,7 +300,7 @@ Using the Akaike Information Criteria (AIC) (REFERENCE), the WAG model ([Whelan 
 *Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
 
 
-## References
+## 6. References
 
 Jukes, T.H. and Cantor, C.R. (1969) 'Evolution of protein molecules', in Munro, H.N. (ed.) *Mammalian Protein Metabolism*. New York: Academic Press, pp. 21–132. Available at: https://doi.org/10.1016/B978-1-4832-3211-9.50009-7.
 
