@@ -185,7 +185,7 @@ git checkout -- data/references/
  
 Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp) against *RefSeq Select proteins (refseq_select_prot)*, with *Exclude: uncultured/environmental sample sequences* ticked. All other parameters were left at their defaults (max 100 targets, expect threshold 0.05, word size 5, BLOSUM62, gap costs 11/1, conditional compositional adjustment, no low-complexity filter). Searches were run in November 2026; the results at that time are kept in `results/05_blast/` for reference.
  
-  <p align="left">
+  <p align="center">
     <img src="figures/05_blastp_suite.png" width="80%"/>
   </p>
 
@@ -200,7 +200,7 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 
 If the top hit is a `MULTISPECIES` record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
-  <p align="left">
+  <p align="center">
     <img src="figures/05_blastp_queries.png" width="80%"/>
   </p>
 
@@ -210,7 +210,7 @@ If the top hit is a `MULTISPECIES` record, it cannot be given a species name on 
  
 If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.3](#53-identifying-the-protein-and-corresponding-species).
  
-  <p align="left">
+  <p align="center">
     <img src="figures/05_blastp_identical.png" width="80%"/>
   </p>
 
@@ -230,7 +230,7 @@ NP_418414.1
  
 To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
  
-  <p align="left">
+  <p align="center">
     <img src="figures/05_reference_search.png" width="80%"/>
   </p>
 
