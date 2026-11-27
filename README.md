@@ -15,7 +15,35 @@ All scripts have been designed to run from the repository root, so please operat
   - Time elapsed: VERIFY
 - Windows, untested
 
-## Setup & Running 
+## Prerequisites
+
+Clone into the repo:
+
+```bash
+git clone https://github.com/timj-wood/bristol-mystery-meat.git
+cd bristol-mystery-meat
+```
+
+>[!Important]
+Ensure all scripts are executable 
+
+```bash
+chmod 755 scripts/*
+```
+
+Produce and activate the conda environment:
+
+```bash
+conda env create -f environment.yml
+conda activate mystery-meat
+```
+
+Ensure R packages are installed: 
+
+```R
+install.packages(c("cluster", "ggplot2", "remotes")) 
+remotes::install_github("evo-palaeo/treesurgeon") # requires GitHub login
+```
 
 ### Requirements
 
