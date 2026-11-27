@@ -235,7 +235,11 @@ figures/
 
 ## 5. Reflection on the methods used
 
-### 5.1 Sequence clustering
+### 5.1 Running everything locally 
+
+Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3 minutes on a laptop. Eliminating HPC use means that, for replication, this pipeline: does not require a HPC login, eliminates queue and file upload times, and the need for a second terminal environment. 
+
+### 5.2 Sequence clustering
 
 DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple subsititions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
 
@@ -257,7 +261,7 @@ To produce this result, one representative per cluster was taken to the next sta
 |4|22|outlet_02_seq065|_Brachybacterium alimentarium_|all eight|
 |5|17|outlet_06_seq047|_Bifidobacterium longum_|all except 01 and 03|
 
-### 5.2 Identifying the protein and corresponding species
+### 5.3 Identifying the protein and corresponding species
 
 The university of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the coed cut off the first ~8% of every protein because all 5 genes start with GTG or TTG. `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
 
