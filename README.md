@@ -248,3 +248,13 @@ _PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
 To produce this result, one representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the cluster centre, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
+
+|Cluster|n|Representative|Species|Outlets|
+|---|---|---|---|---|
+|1|22|outlet_01_seq022|_Lactiplantibacillus plantarum_|all eight|
+|2|17|outlet_02_seq077|_Staphylococcus aureus_|01 and 02 only|
+|3|22|outlet_01_seq069|_Micrococcus luteus_|all except 07|
+|4|22|outlet_02_seq065|_Brachybacterium alimentarium_|all eight|
+|5|17|outlet_06_seq047|_Bifidobacterium longum_|all except 01 and 03|
+
+### 5.2 Identifying the protein and corresponding species
