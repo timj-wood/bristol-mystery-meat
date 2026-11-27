@@ -52,7 +52,7 @@ The entire pipeline is executable via `main.sh`. For example:
 Example script run:
 
 ```
-scripts/main.sh
+bash scripts/main.sh
 
 =========================================================================================
 
@@ -83,7 +83,7 @@ Tree figure: figures/08_phylogeny.png
 Final table: results/09_final_table.csv
 
 Pipeline complete.
-Time elapsed: 1 min 20 sec
+Time elapsed: 2 min 19 sec
 ===========================================================================
  ________  ________  ___       ___      ___ _______   ________
 |\   ____\|\   __  \|\  \     |\  \    /  /|\  ___ \ |\   ___ \
