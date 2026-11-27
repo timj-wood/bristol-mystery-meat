@@ -12,7 +12,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 - [3. Running the analysis](#3-running-the-analysis)
   - [3.1 Setup](#31-setup)
   - [3.2 Running the pipeline](#32-running-the-pipeline)
-  - [3.3 Manual BLASTP step](#33-manual-step-blastp-and-reference-selection)
+  - [3.3 Manual step: BLASTP and reference selection](#33-manual-step-blastp-and-reference-selection)
     - [Step 1: Run BLASTP](#step-1-run-blastp)
     - [Step 2: Identifying suitable references](#step-2-identify-suitable-references)
     - [Step 3: Resolving MULTISPECIES top hit](#step-3-resolve-multispecies-top-hits)
