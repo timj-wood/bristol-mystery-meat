@@ -78,7 +78,7 @@ remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn,
 >[!NOTE]
 > Scripts must be executable:
 
-``bash
+```bash
 chmod 755 scripts/*
 ```
 
