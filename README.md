@@ -135,7 +135,7 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | 5 | `05_blastp_instructions.sh` | Prints instructions for the web BLASTP search and reference selection; committed results are used if present |
 | 6 | `06_build_protein_set.sh` | Cleans the reference headers and joins queries, references and outgroup into one file of 26 proteins |
 | 7 | `07_align_proteins.sh` | Clustal Omega alignment of the 26 proteins |
-| 8 | `08_phylogeny.r` | NJ starting tree; WAG, LG and WAG+Γ compared by AIC; ML tree under WAG+Γ with 100 bootstraps, rooted on E. coli and plotted |
+| 8 | `08_phylogeny.r` | NJ starting tree; WAG, LG and WAG+Γ compared by AIC; ML tree under WAG+Γ with 100 bootstraps, rooted on *E. coli* and plotted |
 | 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
  
 
@@ -188,7 +188,7 @@ git checkout -- data/references/
  
 Submit each of the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastp) against *RefSeq Select proteins (refseq_select_prot)*, with *Exclude: uncultured/environmental sample sequences* ticked. All other parameters were left at their defaults (max 100 targets, expect threshold 0.05, word size 5, BLOSUM62, gap costs 11/1, conditional compositional adjustment, no low-complexity filter). Searches were run in November 2026; the results at that time are kept in `results/05_blast/` for reference.
  
-  <p float="left">
+  <p align="left">
     <img src="figures/05_blastp_suite.png" width="80%"/>
   </p>
 
@@ -203,7 +203,7 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 
 If the top hit is a `MULTISPECIES` record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
-  <p float="left">
+  <p align="left">
     <img src="figures/05_blastp_queries.png" width="80%"/>
   </p>
 
@@ -213,7 +213,7 @@ If the top hit is a `MULTISPECIES` record, it cannot be given a species name on 
  
 If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.3](#53-identifying-the-protein-and-corresponding-species).
  
-  <p float="left">
+  <p align="left">
     <img src="figures/05_blastp_identical.png" width="80%"/>
   </p>
 
@@ -233,7 +233,7 @@ NP_418414.1
  
 To fetch all 20 references in one go, paste the accessions (comma-separated, without the comment lines) into the [NCBI Protein](https://www.ncbi.nlm.nih.gov/protein/) search box, then *Send to* → *File* → Format *FASTA* → *Create File*. Save the result as `data/references/references.fasta` with the NCBI headers unchanged. Fetch `NP_418414.1` the same way and save it as `data/references/outgroup.fasta`, and script 06 will change its header to `>Escherichia_coli_RpoB_outgroup`.
  
-  <p float="left">
+  <p align="left">
     <img src="figures/05_reference_search.png" width="80%"/>
   </p>
 
@@ -276,11 +276,11 @@ Earlier versions of this pipeline ran the alignments on the University of Bristo
 
 ### 5.2 Sequence clustering
 
-DNA sequences, from the outlet samples, were aligned with Clustal Omega ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple substitutions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
+DNA sequences, from the outlet samples, were aligned with Clustal Omega on default settings ([Sievers _et al._, 2011](https://doi.org/10.1038/msb.2011.75)). This step was required because `dist.dna()` compares sequences by position, and the reads all vary in length. The JC69 model was used, as opposed to raw p-distances, because the most distant pair differed at 48% of sites ([Jukes and Cantor, 1969](https://doi.org/10.1016/B978-1-4832-3211-9.50009-7)). This means that multiple substitutions at a single site must be considered; JC69 corrected 0.48 to ~0.77, so raw distances compress the deeper splits. Pairwise deletion was also carried out to keep the sites shared between a pair, because 7-20% of each aligned row consisted of gaps. 
 
 The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes 1 and 2 showed three distinct groupings, with one found only in outlets 01 and 02. Axes 3 and 4, however, split the largest group into three, so k-means was run on all ten axes rather than the first 2. 
 
-  <p float="left"> 
+  <p align="left"> 
     <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> 
   </p>
 
@@ -294,7 +294,7 @@ The distances were then converted to coordinates by PCoA, with the first 10 axes
 
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
-One representative per cluster was taken to the next stage of analysis. The medoid, the sample with the smallest total distance to the other members of a cluster, for each cluster was used. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
+One representative per cluster was taken forward: the medoid, the sequence with the smallest total distance to the other members of its cluster. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
 
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
@@ -324,7 +324,7 @@ The phylogenetic tree was constructed using protein data rather than DNA data be
 
 Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. 
 
-  <p float="left"> 
+  <p align="left"> 
     <img src="figures/08_phylogeny.png"/> 
   </p>
 
