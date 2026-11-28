@@ -1,0 +1,6 @@
+"Cluster","Representative","Size","Rep_length_bp","Truncated_members","Max_within_dist","AA_diffs_from_rep"
+1,"outlet_01_seq022",22,3615,3,0.084,0
+2,"outlet_02_seq077",17,3552,3,0.087,0
+3,"outlet_01_seq069",22,3507,7,0.088,0
+4,"outlet_02_seq065",22,3489,7,0.086,0
+5,"outlet_06_seq047",17,3564,3,0.089,0

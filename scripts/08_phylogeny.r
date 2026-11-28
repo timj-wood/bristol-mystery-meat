@@ -8,7 +8,7 @@ if (!interactive()) pdf(NULL)
 # ======================
 
 # Protein data, so read as amino acids (the practical used DNA)
-# Run from the top folder of the repository: Rscript scripts/07_phylogeny.r
+# Run from the top folder of the repository: Rscript scripts/08_phylogeny.r
 protein_alignment <- read.FASTA("results/07_aligned_proteins.fasta", type = "AA")
 
 # Drop the RefSeq accession from the reference names so the tree labels are
@@ -45,61 +45,53 @@ rooted_NJtree <- root(nj_tree, outgroup = OG, resolve.root = TRUE)
 plot(rooted_NJtree, cex = 0.6, no.margin = TRUE)
 
 
-# ======================
-# 4. Maximum likelihood
-# ======================
-# Protein substitution models instead of JC/HKY: compare WAG and LG
-fit <- pml(nj_tree, data = pdat, model = "WAG")
-fitWAG <- optim.pml(fit, rearrangement = "NNI", model = "WAG",  control = pml.control(trace = 0))
+# ================================================
+# 4. Maximum likelihood under four protein models
+# ================================================
+# Protein substitution models instead of JC/HKY: WAG and LG, each with and without
+# gamma-distributed rate variation across sites (+G, 4 rate classes).
+# All four are fitted, because adding +G can change which matrix fits best.
+fits <- list()
+for (m in c("WAG", "LG")) {
+  fit <- pml(nj_tree, data = pdat, model = m)
+  fits[[m]] <- optim.pml(fit, rearrangement = "NNI", model = m,
+                         control = pml.control(trace = 0))
 
-fit <- pml(nj_tree, data = pdat, model = "LG")
-fitLG <- optim.pml(fit, rearrangement = "NNI", model = "LG",  control = pml.control(trace = 0))
-
-cat("Log-likelihood  WAG:", round(logLik(fitWAG), 2), " LG:", round(logLik(fitLG), 2), "\n")
+  fit <- pml(nj_tree, data = pdat, model = m, k = 4)
+  fits[[paste0(m, "+G")]] <- optim.pml(fit, rearrangement = "NNI", model = m, optGamma = TRUE,
+                                        control = pml.control(trace = 0))
+}
 
 
 # ============================
 # 5. Model selection with AIC
 # ============================
 
-# WAG and LG have the same number of parameters, so AIC and log-likelihood rank them the same way
-AIC(fitWAG)
-AIC(fitLG)
-AIC(fitWAG) - AIC(fitLG)   # positive means LG is preferred
+# Lowest AIC is preferred; +G costs one extra parameter (the gamma shape)
+aic <- sort(sapply(fits, AIC))
+print(round(aic, 1))
 
-# Pick the model with the lower AIC
-best_fit <- if (AIC(fitWAG) <= AIC(fitLG)) fitWAG else fitLG
-best_model <- best_fit$model
-cat("Model with the lower AIC:", best_model, "\n")
+write.csv(data.frame(Model = names(aic), AIC = round(aic, 1)),
+          "results/08_model_comparison.csv", row.names = FALSE)
 
-# ============================================
-# 6. Accounting for rate heterogeneity (+G)
-# ============================================
+best_label <- names(aic)[1]
+best_fit <- fits[[best_label]]
 
-# Allow sites to evolve at different rates (gamma, 4 classes). One extra parameter,
-# tested with AIC - this is similar to JC69 -> HKY in the phylogenetics practical
-fit  <- pml(nj_tree, data = pdat, model = best_model, k = 4)
-fitG <- optim.pml(fit, rearrangement = "NNI", model = best_model, optGamma = TRUE)
-
-cat("AIC", best_model, ":", round(AIC(best_fit), 1), "\n")
-cat("AIC", paste0(best_model, "+G(4)"), ":", round(AIC(fitG), 1), "\n")
-cat("AIC difference:", round(AIC(best_fit) - AIC(fitG), 1), "(positive means +G is preferred)\n")
-
-# Keep +G only if it lowers the AIC
-if (AIC(fitG) < AIC(best_fit)) best_fit <- fitG
-best_label <- paste0(best_model, if (best_fit$k > 1) "+G(4)" else "")
 cat("Model used for the bootstrap:", best_label, "\n")
 cat("Producing phylogenetic tree...")
 
 # ========================================
-# 7. Bootstrap support (preferred model)
+# 6. Bootstrap support (preferred model)
 # ========================================
 rooted_MLtree <- root(best_fit$tree, outgroup = OG, resolve.root = TRUE)
 
+# The replicates run in parallel, and set.seed() alone does not make parallel runs repeatable.
+# The L'Ecuyer-CMRG generator with a fixed number of cores gives the same supports on every run.
+RNGkind("L'Ecuyer-CMRG")
 set.seed(1)
 bs_ML <- bootstrap.pml(
   best_fit, bs = 100,
-  multicore = TRUE, optNni = TRUE,
+  multicore = TRUE, mc.cores = 2, optNni = TRUE,
   control = pml.control(trace = 0)
 )
 
@@ -109,7 +101,7 @@ rooted_MLtree <- clade_support(trees = bs_ML, con = rooted_MLtree, digits = 2)
 write.tree(rooted_MLtree, "results/08_rpoB_ML_tree.nwk")
 
 # ================
-# 8. Final figure
+# 7. Final figure
 # ================
 
 support <- round(as.numeric(rooted_MLtree$node.label) * 100)
@@ -121,7 +113,18 @@ support[is.na(support)] <- ""
 
 is_query <- grepl("outlet", rooted_MLtree$tip.label)
 
-rooted_MLtree$tip.label <- sub("RpoB_outgroup", "(outgroup)", rooted_MLtree$tip.label)
+# Tip labels for the figure only (the Newick file above keeps the plain names):
+#  - representatives are labelled with their cluster number, from step 3
+#  - an asterisk marks MULTISPECIES RefSeq records named from their Identical Protein Group (step 6)
+cluster_summary <- read.csv("results/03_cluster_summary.csv")
+tip_labels <- rooted_MLtree$tip.label
+tip_labels[match(cluster_summary$Representative, tip_labels)] <-
+  paste0("Cluster_", cluster_summary$Cluster, "_(", cluster_summary$Representative, ")")
+
+ipg_named <- c("Lactiplantibacillus_plantarum", "Micrococcus_luteus", "Brachybacterium_alimentarium")
+tip_labels[tip_labels %in% ipg_named] <- paste0(tip_labels[tip_labels %in% ipg_named], "*")
+
+rooted_MLtree$tip.label <- sub("RpoB_outgroup", "(outgroup)", tip_labels)
 
 tree_plot <- function() {
   plot(rooted_MLtree, cex = 0.7, no.margin = TRUE, label.offset = 0.01,
