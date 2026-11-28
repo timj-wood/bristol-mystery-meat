@@ -22,6 +22,6 @@ AI tools - Claude (Anthropic) and Copilot (Microsoft) - were used for:
 * Talking through the rationale for each pipeline step before writing the justification section (README)
 * Providing a rough structure and suggested word count for the final report (report)
 * Learning how to place two PCoA panels side by side with (A)/(B) labels using `subfigure` and `\renewcommand{\thesubfigure}{\Alph{subfigure}}` (report)
-* Learning how to hold figures in place with `[H]` from the `float` package, and fit a `booktabs` table to the page with `\resizebox` (report)
+* Learning how to hold figures in place in LaTeX with `[H]` from the `float` package, and fit a `booktabs` table to the page with `\resizebox` (report)
 
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/

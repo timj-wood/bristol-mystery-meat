@@ -2,7 +2,7 @@
 
 ***This work was undertaken as part of an assignment from the University of Bristol's MSc Bioinformatics programme (BIOLM0052)***
 
-**Analysis of a simulated food-poisoning outbreak.** Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogenetic tree.
+Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogenetic tree.
 
 ## Table of Contents
 - [1. Repository structure](#1-repository-structure)
@@ -38,13 +38,13 @@
 │   └── references/                # 20 reference RpoB proteins and the E. coli outgroup
 ├── scripts/
 │   ├── 01_data_prep.sh            # copy FASTA files, add outlet names to headers
-│   ├── 02_align_dna.sh            # Clustal Omega alignment of the 100 DNA sequences
+│   ├── 02_dna_alignment.sh        # Clustal Omega alignment of the 100 DNA sequences
 │   ├── 03_cluster_analysis.r      # distances, PCoA, k-means, silhouette, representatives
 │   ├── 04_orf_predict.py          # ORF prediction and translation
 │   ├── 05_blastp_instructions.sh  # instructions for the manual BLASTP step
 │   ├── 06_build_protein_set.sh    # combine queries, references and outgroup
 │   ├── 07_align_proteins.sh       # Clustal Omega alignment of the 26 proteins
-│   ├── 08_phylogeny.r             # NJ, ML (WAG+Γ chosen by AIC), bootstraps, rooted tree
+│   ├── 08_phylogeny.r             # NJ, ML (WAG/LG ± Γ compared by AIC), bootstraps, rooted tree
 │   ├── 09_summary.r               # summary table: species, clusters and outlets
 │   └── main.sh                    # runs the whole pipeline end to end
 ├── results/                       # output of every step, prefixed with the step number
@@ -71,9 +71,9 @@
 ### 2.2 OS and hardware compatibility
 
 - macOS 26.5.1, MacBook Air (M2, 16 GB RAM)
-  - Time elapsed: 2 min 24 sec
+  - Time elapsed: [FILL: macOS run time]
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
-  - Time elapsed: VERIFY
+  - Time elapsed: [FILL: Linux run time]
 - Windows: untested
 
 ## 3. Running the analysis
@@ -126,14 +126,14 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | Step | Script | Description |
 |---|---|---|
 | 1 | `01_data_prep.sh` | Copies the 100 FASTA files into one folder, tags each header with its outlet and combines them into one file |
-| 2 | `02_align_dna.sh`| Clustal Omega alignment of the 100 DNA sequences |
-| 3 | `03_cluster_analysis.r` | JC69 distances, PCoA, k-means and silhouette analysis; picks one medoid per cluster as its representative |
+| 2 | `02_dna_alignment.sh`| Clustal Omega alignment of the 100 DNA sequences |
+| 3 | `03_cluster_analysis.r` | JC69 distances, PCoA, k-means and silhouette analysis; picks one medoid per cluster as its representative; cross-checks the clusters and the representatives |
 | 4 | `04_orf_predict.py` | Finds the longest ORF in each representative and translates it (Biopython) |
 | 5 | `05_blastp_instructions.sh` | Prints instructions for the web BLASTP search and reference selection; committed results are used if present |
 | 6 | `06_build_protein_set.sh` | Cleans the reference headers and joins queries, references and outgroup into one file of 26 proteins |
 | 7 | `07_align_proteins.sh` | Clustal Omega alignment of the 26 proteins |
-| 8 | `08_phylogeny.r` | NJ starting tree; WAG, LG and WAG+Γ compared by AIC; ML tree under WAG+Γ with 100 bootstraps, rooted on *E. coli* and plotted |
-| 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in |
+| 8 | `08_phylogeny.r` | NJ starting tree; WAG and LG, each with and without +Γ, compared by AIC; ML tree under LG+Γ with 100 bootstraps (two cores), rooted on *E. coli* and plotted |
+| 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in; outlet sampling table |
  
 
 >[!NOTE]
@@ -155,7 +155,7 @@ Final table: results/09_final_table.csv
 \____/\____/_/  /_/_/   /_____/_____/ /_/ /_____/   
 
 =====================================================
-Time elapsed: 2 min 24 sec
+Time elapsed: 2 min 55 sec
 ```
 
 Scripts can also be run individually:
@@ -254,15 +254,18 @@ results/
 ├── 03_representatives.fasta     # the five medoid sequences, one per cluster
 ├── 04_translated.fasta          # the five predicted RpoB proteins submitted to BLASTP
 ├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query (November 2026)
-├── 06_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
-└── 08_rpoB_ML_tree.nwk          # rooted ML tree, bootstrap proportions as node labels
+├── 07_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
+├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
+├── 08_rpoB_ML_tree.nwk          # rooted ML tree, bootstrap proportions as node labels
+├── 09_final_table.csv           # summarises identified species to their corresponding clusters + outlets
+└── 09_outlet_sampling.csv       # outlet sampling table
 figures/
 ├── 03_pcoa_1v2_outlet.png       # PCoA axes 1 and 2, coloured by outlet
 ├── 03_pcoa_3v4_outlet.png       # PCoA axes 3 and 4, coloured by outlet
 ├── 03_silhouette.png            # mean silhouette width for k = 2 to 10
 ├── 03_pcoa_cluster.png          # PCoA axes 1 and 2, coloured by k-means cluster
-├── 08_phylogeny.png             # rooted ML tree with bootstrap percentages
-└── 09_final_table.csv           # summarises identified species to their corresponding clusters + outlets
+├── 03_pcoa_3v4_cluster.png      # PCoA axes 3 and 4, coloured by k-means cluster
+└── 08_phylogeny.png             # rooted ML tree with bootstrap percentages
 ```
 
 ## 5. Reflection on the methods used
@@ -283,15 +286,18 @@ The distances were then converted to coordinates by PCoA, with the first 10 axes
 
 ***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
-  <p align="center">
-    <img src="figures/03_pcoa_cluster.png" width="49%"/>
+  <p align="left">
+    <img src="figures/03_pcoa_cluster.png" width="49%"/> <img src="figures/03_pcoa_3v4_cluster.png" width="49%"/>
   </p>
 
-***Fig 6.** PCoA axes 1 and 2 coloured by k-means cluster (k = 5). Clusters 3, 4 and 5 overlap here because they separate on axes 3 and 4, not 1 and 2.*
+***Fig 6.** PCoA coloured by k-means cluster (k = 5). Left: axes 1 and 2, where clusters 3, 4 and 5 overlap. Right: axes 3 and 4, where they separate.*
 
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
-One representative per cluster was taken forward: the medoid, the sequence with the smallest total distance to the other members of its cluster. All five medoids were found to be near-full length sequences (3,489–3,615 bp).
+As a cross-check that does not depend on PCoA or k-means, the JC69 distance matrix was also clustered hierarchically with average linkage (`hclust(method = "average")`). Cut at five groups (`cutree(k = 5)`), it assigned all 100 sequences to exactly the same five clusters as k-means (22, 17, 22, 22 and 17). The groups are also well separated on the JC69 distances themselves: within-cluster distances ranged from 0.040 to 0.095 (mean 0.067), against 0.270 to 0.769 (mean 0.565) between clusters.
+ 
+One representative per cluster was used in the next stage using the medoid, the sequence with the smallest total distance to the other members of its cluster. Two further checks were run on the representatives. First, each sequence's ungapped length was compared with the longest in its cluster. 23 of the 100 sequences are shorter than that (3, 3, 7, 7 and 3 in clusters 1 to 5), but none of the medoids is, so all five are full-length sequences (3,489–3,615 bp); the script stops if a medoid is ever truncated. Second, every member of each cluster was translated in its medoid's reading frame and compared with the medoid's protein. There were no amino-acid differences in any of the five clusters, so all within-cluster nucleotide differences are synonymous and each medoid's protein stands for its whole cluster.
+
 
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
@@ -319,13 +325,13 @@ Four references were chosen per query: the 2 closest named species in the same g
 
 The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
 
-Using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)), the WAG model ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) beat the LG model ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)) by 48 units (38,254 against 38,302 respectively). Accounting for rate heterogeneity ([Yang, 1994](https://doi.org/10.1007/BF00160154)), known as gamma rate variation (WAG+Γ), further improved model fit (36,689, a difference of 1,565). Consequently, WAG+Γ was the selected model for the final tree using 100 bootstraps. Whilst LG+Γ was not tested, every query sits in its genus clade with at least 98% support, so it is unlikely to change the result. 
+Four substitution models were compared using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)): WAG ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) and LG ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)), each with and without gamma rate variation across sites (+Γ, four categories; [Yang, 1994](https://doi.org/10.1007/BF00160154)). Without +Γ, WAG fitted slightly better than LG (38,254 against 38,302), but adding +Γ improved both by over 1,500 units, and LG+Γ had the lowest AIC overall (36,506 against 36,689 for WAG+Γ; `results/08_model_comparison.csv`). LG+Γ was therefore used for the final tree, with 100 bootstraps. The bootstraps run on two cores and are repeatable, so rerunning the pipeline gives the same support values.
 
   <p align="center"> 
     <img src="figures/08_phylogeny.png" width="80%"/> 
   </p>
 
-***Fig 7.** Rooted ML tree (WAG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. The only node under 90% (64%) is the branching order of genera within Lactobacillaceae and does not affect any query.*
+***Fig 7.** Rooted ML tree (LG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Two nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *within Lactobacillaceae (65%), and of* Gardnerella kenyensis *with* B. pseudocatenulatum *(89%). Neither affects the placement of any query.*
 
 ## References
 
