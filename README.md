@@ -106,7 +106,7 @@ Install the R packages (safe to rerun):
 Rscript scripts/00_install_r_packages.r
 ```
 
-> [!INFO] Note for Linux (Debian/Ubuntu/Mint) users:
+> [!info] Note for Linux (Debian/Ubuntu/Mint) users:
 > R packages are compiled from source, which needs compilers and libuv. Install these first:
 > ```bash
 > sudo apt install r-base-dev libuv1-dev
