@@ -106,8 +106,8 @@ Install the R packages (safe to rerun):
 Rscript scripts/00_install_r_packages.r
 ```
 
-> [!info] Note for Linux (Debian/Ubuntu/Mint) users:
-> R packages are compiled from source, which needs compilers and libuv. Install these first:
+> [!NOTE]
+> **Linux (Debian/Ubuntu/Mint) users:** R packages are compiled from source, which needs compilers and libuv. Install these first:
 > ```bash
 > sudo apt install r-base-dev libuv1-dev
 > ```
@@ -141,8 +141,8 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
 | 9 | `09_summary.r` | Final table of species per cluster and the outlets each is found in; outlet sampling table |
  
 
->[!NOTE]
->The BLASTP results and reference files are committed, so a fresh clone runs every step without the manual BLASTP step. 
+>[!TIP]
+>The BLASTP results and reference files are committed, so a fresh clone runs every step without the [manual BLASTP step](#33-manual-step-blastp-and-reference-selection). 
 
 The final lines of a full run should read:
 
