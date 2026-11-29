@@ -70,7 +70,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 ### 2.2 OS and hardware compatibility
 
-- macOS 26.5.1, MacBook Air (M2, 16 GB RAM)
+- macOS 26.5.1, MacBook Air (M4, 16 GB RAM)
   - Time elapsed: 2 min 24 sec
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
   - Time elapsed: 5 min 6 sec
