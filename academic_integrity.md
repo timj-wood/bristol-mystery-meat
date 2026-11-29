@@ -429,5 +429,39 @@ Please explain how the commands work with a short generic example.
 ```
 
 
+```
+I'm writing an R script that installs the packages my pipeline needs,
+to be run once from the terminal with `Rscript`. It works when I run
+the same commands in the RStudio console, but I'm having trouble
+getting it to work with `Rscript` on Linux. Questions:
+
+1. `install.packages()` stops with an error about no CRAN mirror being
+   set. Why does this happen under `Rscript` and not in RStudio, and
+   how do I set a mirror inside the script?
+
+2. On Linux I get an error that the library is not writable. Why is
+   that, and what does the R console do about it interactively that
+   `Rscript` can't? How do `.libPaths()`, `R_LIBS_USER` and
+   `file.access()` relate to setting up a personal library?
+
+3. Installs on Linux are much slower than on my own machine. Why, and
+   is there an option that speeds up compiling from source?
+
+4. When a package fails to install, the script carries on. Does
+   `install.packages()` raise an error or only a warning, and how can
+   I check afterwards that a package is really available?
+   What does `requireNamespace()` do compared with `library()`?
+
+5. How can I skip packages that are already installed, so the script
+   is safe to rerun?
+
+6. One package is only on GitHub. How does
+   `remotes::install_github()` work, and what does its `upgrade`
+   argument control?
+
+Please explain how each of these behaves so I can write the script
+myself, rather than writing it for me.
+```
+
 
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/
