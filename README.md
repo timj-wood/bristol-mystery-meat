@@ -58,7 +58,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 | Software | Version used | Used for |
 |---|---|---|
-| bash | macOS defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
+| bash | macOS & Linux defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
 | Clustal Omega | 1.2.4 | scripts 02 and 07 (conda env) |
 | R | 4.4.1 | scripts 03, 08 and 09 |
 | Treesurgeon (R) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
