@@ -71,9 +71,9 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 ### 2.2 OS and hardware compatibility
 
 - macOS 26.5.1, MacBook Air (M2, 16 GB RAM)
-  - Time elapsed: [FILL: macOS run time]
+  - Time elapsed: 2 min 24 sec
 - Linux Mint 22.3, Lenovo ThinkPad T14 (i5-1135G7, 16 GB RAM)
-  - Time elapsed: [FILL: Linux run time]
+  - Time elapsed: 5 min 6 sec
 - Windows: untested
 
 ## 3. Running the analysis
@@ -94,12 +94,18 @@ conda env create -f environment.yml
 conda activate mystery-meat
 ```
 
-In the R console or RStudio:
+Install the R packages (safe to rerun):
 
-```r
-install.packages(c("cluster", "ggplot2", "remotes"))
-remotes::install_github("evo-palaeo/treesurgeon") # also installs ape, phangorn, phytools; requires GitHub login
+```bash
+Rscript scripts/00_install_r_packages.r
 ```
+
+> [!NOTE]
+> **Linux (Debian/Ubuntu/Mint):** R packages are compiled from source, which needs compilers and libuv. Install these first:
+> ```bash
+> sudo apt install r-base-dev libuv1-dev
+> ```
+> The first run builds around 80 packages, so it takes a while.
 
 >[!IMPORTANT]
 > Ensure that the scripts in the clone are executable:
@@ -195,20 +201,21 @@ Submit the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](http
 
 Once BLASTP has finished, choose **four references** per query. Switch between queries with the drop-down next to *Results for*. Using the *Scientific Name*, *Per. Ident* and *Accession* columns of the Descriptions table, pick:
 
-1. the two named species in the same genus with the highest identity, and
-2. the best named hit from each of the first two other genera in the list.
+1. the top hit, even if it is a `MULTISPECIES` record,
+2. the named species in the same genus with the highest identity, and
+3. the best named hit from each of the first two other genera in the list.
 
-If the top hit is a `MULTISPECIES` record, it cannot be given a species name on the tree, so see [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
+A `MULTISPECIES` top hit has no species name of its own, so name it using [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([section 5.4](#54-reference-and-outgroup-selection)).
 
   <p align="center">
     <img src="figures/05_blastp_queries.png" width="80%"/>
   </p>
 
-***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) and* S. argenteus *(WP_000918683.1) are the two same-genus references.*
+***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) is the top hit and* S. argenteus *(WP_000918683.1) the next named species in the same genus.*
 
 #### Step 3: Resolve `MULTISPECIES` top hits
  
-If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records, and that was taken as the species. The results are in [section 5.3](#53-identifying-the-protein-and-corresponding-species).
+If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records. That species was used both to identify the query ([section 5.3](#53-identifying-the-protein-and-corresponding-species)) and to label the `MULTISPECIES` reference on the tree, where it is marked with an asterisk (Fig 7).
  
   <p align="center">
     <img src="figures/05_blastp_identical.png" width="80%"/>
@@ -317,7 +324,7 @@ The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidob
 
 ### 5.4 Reference and outgroup selection
 
-Four references were chosen per query: the 2 closest named species in the same genus at species level, and the best hit from each of the first two other genera to illustrate that the query falls inside its genus. `MULTISPECIES` ([5.3](#53-identifying-the-protein-and-corresponding-species)) records were excluded because they cannot be named on a phylogenetic tree. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang *et al.*, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision likely had no substantial effect on the results.
+Four references were chosen per query: the top hit, the closest named species in the same genus, and the best hit from each of the first two other genera to illustrate that the query falls inside its genus. Where the top hit was a `MULTISPECIES` record (seq022, seq069 and seq065), it was kept, because it is the closest sequence to the query in the database, and labelled on the tree with its majority IPG species ([5.3](#53-identifying-the-protein-and-corresponding-species)), marked with an asterisk. The one exception was seq047, where the only other genus in the hit list was *Gardnerella* so a third *Bifidobacterium* (*B. pseudocatenulatum*) was used instead. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang *et al.*, 2016](https://doi.org/10.3389/fmicb.2016.00978)), so this decision likely had no substantial effect on the results.
 
 *E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman *et al.*, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein is present in all bacteria, it still aligns along its full length. The cost is a long outgroup branch, which can cause long-branch attraction ([Bergsten, 2005](https://doi.org/10.1111/j.1096-0031.2005.00059.x)), but there is no sign of it here because the root falls between the two ingroup phyla, and both have 100% bootstrap support.
 
@@ -325,13 +332,13 @@ Four references were chosen per query: the 2 closest named species in the same g
 
 The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
 
-Four substitution models were compared using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)): WAG ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) and LG ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)), each with and without gamma rate variation across sites (+Γ, four categories; [Yang, 1994](https://doi.org/10.1007/BF00160154)). Without +Γ, WAG fitted slightly better than LG (38,254 against 38,302), but adding +Γ improved both by over 1,500 units, and LG+Γ had the lowest AIC overall (36,506 against 36,689 for WAG+Γ; `results/08_model_comparison.csv`). LG+Γ was therefore used for the final tree, with 100 bootstraps. The bootstraps run on two cores and are repeatable, so rerunning the pipeline gives the same support values.
+Four substitution models were compared using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)): WAG ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) and LG ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)), each with and without gamma rate variation across sites (+Γ, four categories; [Yang, 1994](https://doi.org/10.1007/BF00160154)). Without +Γ, WAG fitted slightly better than LG (36,977 against 37,029), but adding +Γ improved both by over 1,400 units, and LG+Γ had the lowest AIC overall (35,392 against 35,566 for WAG+Γ; `results/08_model_comparison.csv`). LG+Γ was therefore used for the final tree, with 100 bootstraps. The bootstraps run on two cores and are repeatable, so rerunning the pipeline gives the same support values.
 
   <p align="center"> 
     <img src="figures/08_phylogeny.png" width="80%"/> 
   </p>
 
-***Fig 7.** Rooted ML tree (LG+Γ) of the five representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Two nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *within Lactobacillaceae (65%), and of* Gardnerella kenyensis *with* B. pseudocatenulatum *(89%). Neither affects the placement of any query.*
+***Fig 7.** Rooted ML tree (LG+Γ) of the five cluster representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Asterisks mark `MULTISPECIES` references, labelled with their majority IPG species. Four nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *(66%),* Gardnerella kenyensis *with* B. pseudocatenulatum *(85%),* Dermabacter *with* Brachybacterium *(89%), and the cluster 1 representative with* L. plantarum\* *(88%). The first three do not affect any query; the last concerns only which of two near-identical* Lactiplantibacillus *sequences cluster 1 sits closest to, inside a genus clade with 100% support.*
 
 ## References
 
