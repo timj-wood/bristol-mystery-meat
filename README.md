@@ -278,7 +278,7 @@ figures/
 
 ### 5.1 Running everything locally 
 
-Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3-5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids queue and file upload times.
+Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3-5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids the effort of queue and file upload making this pipeline more autonomous.
 
 ### 5.2 Sequence clustering
 
