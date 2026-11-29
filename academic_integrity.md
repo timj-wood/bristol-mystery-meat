@@ -467,3 +467,5 @@ myself, rather than writing it for me.
 
 
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/
+
+All code and text in this repository and the accompanying report are my own work. AI was used only to explain concepts and syntax, suggest a report structure, and check my reasoning. 
