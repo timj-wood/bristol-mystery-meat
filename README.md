@@ -109,10 +109,9 @@ Rscript scripts/00_install_r_packages.r
 
 >[!IMPORTANT]
 > Ensure that the scripts in the clone are executable:
-
-```bash
-chmod 755 scripts/*  
-```
+>```bash
+>chmod 755 scripts/*  
+>```
 
 ### 3.2 Running the pipeline
 
