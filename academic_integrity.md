@@ -173,7 +173,8 @@ this, so I can fix it myself, rather than rewriting the loop.
 ```
 
 ```
-Two questions about this ORF selection script (attached), which picks the longest stop-free stretch across six reading frames:
+Two questions about this ORF selection script (attached), which picks 
+the longest stop-free stretch across six reading frames:
 
 1. Bacteria can use alternative start codons such as GTG and TTG,
    which are read as Met at initiation but translate as Val or Leu
