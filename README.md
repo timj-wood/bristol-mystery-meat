@@ -110,7 +110,7 @@ Rscript scripts/00_install_r_packages.r
 >[!IMPORTANT]
 > Ensure that the scripts in the clone are executable:
 >```bash
->chmod 755 scripts/*  
+>chmod 755 scripts/*
 >```
 
 ### 3.2 Running the pipeline
@@ -118,7 +118,7 @@ Rscript scripts/00_install_r_packages.r
 All steps run from the repository root through `scripts/main.sh`, which calls the numbered scripts in order:
 
 ```bash
-bash scripts/main.sh  
+bash scripts/main.sh
 ```
 
 If you wish to start the pipeline from a certain step, this can be specified: 
