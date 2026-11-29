@@ -267,7 +267,8 @@ script myself, rather than rewriting it for me.
 ```
 
 ```
-In my R tree-plotting script (attached), the tip labels contain accession and subspecies text, which I don't want.
+In my R tree-plotting script (attached), the tip labels contain accession 
+and subspecies text, which I don't want.
 
 I want to tidy them for the figure by removing the accession numbers
 and the subspecies/strain text, leaving just the species name (and the
