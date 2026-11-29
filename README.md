@@ -87,6 +87,12 @@ git clone https://github.com/timj-wood/bristol-mystery-meat.git
 cd bristol-mystery-meat
 ```
 
+>[!IMPORTANT]
+> Ensure that the scripts in the clone are executable:
+>```bash
+>chmod 755 scripts/*
+>```
+
 The conda environment provides Python, Biopython and Clustal Omega:
 
 ```bash
@@ -100,18 +106,12 @@ Install the R packages (safe to rerun):
 Rscript scripts/00_install_r_packages.r
 ```
 
-> [!NOTE]
+> [!IMPORTANT]
 > **Linux (Debian/Ubuntu/Mint):** R packages are compiled from source, which needs compilers and libuv. Install these first:
 > ```bash
 > sudo apt install r-base-dev libuv1-dev
 > ```
 > The first run builds around 80 packages, so it takes a while.
-
->[!IMPORTANT]
-> Ensure that the scripts in the clone are executable:
->```bash
->chmod 755 scripts/*
->```
 
 ### 3.2 Running the pipeline
 
