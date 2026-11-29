@@ -465,6 +465,18 @@ Please explain how each of these behaves so I can write the script
 myself, rather than writing it for me.
 ```
 
+```
+I've pasted the text of my GitHub README below. Please check it for
+spelling, grammar and punctuation errors only.
+
+List each error with the original text and the suggested correction,
+so I can make the changes myself. Please don't rewrite or rephrase
+sentences, change the content or structure, or alter any code, file
+names or commands.
+
+[README text pasted here]
+```
+
 
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/
 
