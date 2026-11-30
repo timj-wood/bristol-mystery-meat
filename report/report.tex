@@ -14,6 +14,16 @@
 \usepackage[hidelinks]{hyperref}
 
 
+\usepackage{titling}
+\setlength{\droptitle}{-1.5cm}   % moves the title up; adjust or delete
+\pretitle{\begin{flushleft}\LARGE\bfseries}
+\posttitle{\end{flushleft}}
+\preauthor{\begin{flushleft}\large}
+\postauthor{\end{flushleft}}
+\predate{\begin{flushleft}\large}
+\postdate{\end{flushleft}}
+
+
 \setstretch{1.4}
 \captionsetup{font={normalsize,stretch=1.4},labelfont=bf}
 
@@ -24,8 +34,8 @@
 \captionsetup[subfigure]{font=normalsize,singlelinecheck=on}
 \renewcommand{\thesubfigure}{\Alph{subfigure}}
 
-\title{\LARGE{\textbf{Identifying bacterial species isolated from meat at fictional food outlets during a simulated food-poisoning outbreak}}}
-\author{School of Biological Sciences, MSc Bioinformatics\\Student Number: 2257649}
+\title{Identifying bacterial species isolated from meat at fictional food outlets during a simulated food-poisoning outbreak}
+\author{School of Biological Sciences, MSc Bioinformatics (BIOLM0052)\\Student Number: 2257649}
 \date{Word count:}
 
 \begin{document}
@@ -42,7 +52,12 @@ Do last
 Brief overview of public health concerns. Any statistics for food poisoning? Any recent outbreaks attributed to \textit{S. aureus}? How does this occur?
 
 Then list aims of the report.
-
+\begin{itemize}
+    \item{How many distinct bacterial sequence groups are represented in the samples, and at which outlets is each group found?}
+    \item{What protein is encoded by the sequences?}
+    \item{Which bacterial taxa are represented by the different sequence groups?}
+    \item{How does the available sequence and phylogenetic evidence support your interpretation of the likely pathogen and the outlets potentially implicated?}
+\end{itemize}
 \section*{Methods} % Currently 370 words
 
 \subsection*{Sequence grouping}
@@ -55,10 +70,11 @@ Open reading frames (ORFs) were predicted in Python with Biopython \citep{cock_b
 
 \subsection*{References and phylogeny}
 
-Four references were chosen per representative, which consisted of the top hit (including MULTISPECIES records), the next closest named species in its genus, and the best named hit from each of two other genera (Table~\ref{tab:groups}). \textit{Escherichia coli} K-12 RpoB (NP\_418414.1) was selected as the outgroup because \textit{E. coli} belongs to the phylum Pseudomonadota (Gracilicutes), which lies outside the clade containing Bacillota and Actinomycetota (Terrabacteria) \citep{coleman_rooted_2021}. The 26 proteins were aligned with Clustal Omega. Proteins were used in place of DNA because third codon positions saturate across phyla. Maximum-likelihood trees were estimated in phangorn from a neighbour-joining starting tree \citep{schliep_phangorn_2011}. WAG \citep{whelan_general_2001} and LG \citep{le_improved_2008}, each with and without gamma rate variation (+$\Gamma$) \citep{yang_maximum_1994}, were compared by AIC. The best-fitting tree was assessed with 100 bootstrap replicates \citep{felsenstein_confidence_1985} and rooted on the outgroup.
+Four references were chosen per representative, which consisted of the top hit (including MULTISPECIES records), the next closest named species in its genus, and the highest-identity named hit from each of two other genera (Table~\ref{tab:refs}, will be Appendix table). The cluster 5 hit-list included only one other genus, so a third \textit{Bifidobacterium} species was used in place of a second.\textit{Escherichia coli} K-12 RpoB (NP\_418414.1) was selected as the outgroup because \textit{E. coli} belongs to the phylum Pseudomonadota (Gracilicutes), which lies outside the clade containing Bacillota and Actinomycetota (Terrabacteria) \citep{coleman_rooted_2021}. The 26 proteins were aligned with Clustal Omega. Proteins were used in place of DNA because third codon positions saturate across phyla. Maximum-likelihood trees were estimated in phangorn from a neighbour-joining starting tree \citep{schliep_phangorn_2011}. WAG \citep{whelan_general_2001} and LG \citep{le_improved_2008}, each with and without gamma rate variation (+$\Gamma$) \citep{yang_maximum_1994}, were compared by AIC. The best-fitting tree was assessed with 100 bootstrap replicates \citep{felsenstein_confidence_1985} and rooted on the outgroup.
 
 \section*{Results}
 
+PCoA axes 1-4 explained approximately 95\% of the data's variance. Axes 1 and 2 separated three groups (Figure~\ref{fig:pcoa-outlet}A). Axes 3 and 4 split the largest of these into three distinct groups (Figure~\ref{fig:pcoa-outlet}B). Mean silhouette width peaked at $k = 5$ (0.81), with the next best being $k = 3$, at 0.71 (Link to silhouette graph, probably in appendix). \textbf{\textit{Find a reference for 0.7 being strong structure value (it's on the wikipedia but not referenced).}}
 
 \begin{figure}[H]
   \centering
