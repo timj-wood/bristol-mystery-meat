@@ -273,7 +273,7 @@ figures/
 ├── 03_pcoa_3v4_cluster.png      # PCoA axes 3 and 4, coloured by k-means cluster
 └── 08_phylogeny.png             # Rooted ML tree with bootstrap percentages
 ```
-Figures 1 and 2 of the report are the axes 1–2 and axes 3–4 panels above, combined and cropped by hand with A/B labels added. Figure 3 is `08_phylogeny.png` and Figure A1 is `03_silhouette.png` with its title cropped.
+Figures 1 and 2 of the report are the axes 1–2 and axes 3–4 panels above, combined, and manually cropped with A/B labels added. Figure 3 is `08_phylogeny.png` and Figure A1 is `03_silhouette.png` with its title cropped.
 
 ## 5. Reflection on the methods used
 
