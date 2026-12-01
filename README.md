@@ -277,4 +277,4 @@ Methodological rationale and reflection can be found in [`docs/methods_reflectio
 
 ## 6. AI Use 
 
-AI was used during the course of this assignment, adhering to the University of Bristol's generative AI category 3. All prompts used can be found in `academic_integrity.md`.
+AI was used during the course of this assignment, adhering to the University of Bristol's generative AI category 3. All prompts used can be found in [`academic_integrity.md`](docs/academic_integrity.md).
