@@ -4,33 +4,6 @@
 
 Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from meat at eight ***fictional*** food outlets, and one unannotated protein-coding region was sequenced from each isolate (100 DNA sequences). This repository holds the code and every intermediate result needed to group the sequences, identify the protein, identify the bacteria in each group, and build a phylogenetic tree.
 
-## Table of Contents
-- [1. Repository structure](#1-repository-structure)
-- [2. Software and hardware used](#2-software--hardware-used)
-  - [2.1 Software overview](#21-software-overview)
-  - [2.2 OS and hardware compatibility](#22-os-and-hardware-compatibility)
-  - [2.3 Parameters used](#23-parameters-used)
-- [3. Running the analysis](#3-running-the-analysis)
-  - [3.1 Setup](#31-setup)
-  - [3.2 Running the pipeline](#32-running-the-pipeline)
-  - [3.3 Manual step: BLASTP and reference selection](#33-manual-step-blastp-and-reference-selection)
-    - [Step 1: Run BLASTP](#step-1-run-blastp)
-    - [Step 2: Identifying suitable references](#step-2-identify-suitable-references)
-    - [Step 3: Resolving MULTISPECIES top hit](#step-3-resolve-multispecies-top-hits)
-    - [Step 4: Choosing and downloading references](#step-4-choose-and-download-references)
-    - [Step 5: Resuming pipeline](#step-5-resume-the-pipeline)
-- [4. Viewing results](#4-viewing-results)
-- [5. Reflection on methods used](#5-reflection-on-the-methods-used)
-  - [5.1 Running everything locally](#51-running-everything-locally)
-  - [5.2 Sequence clustering](#52-sequence-clustering)
-  - [5.3 Identifying the protein and corresponding species](#53-identifying-the-protein-and-corresponding-species)
-  - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
-  - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
-- [References](#references)
-- [AI Use](#ai-use)
-
----
-
 ## 1. Repository structure
 
 ```
