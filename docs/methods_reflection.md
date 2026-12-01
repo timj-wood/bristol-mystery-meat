@@ -1,5 +1,7 @@
 # Reflection on the methods used
 
+This document accompanies the [README](../README.md), which explains how to run the pipeline.
+
 ## Running everything locally 
 
 Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3-5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids the effort of queue and file upload, making this pipeline more autonomous.
@@ -14,13 +16,13 @@ The distances were then converted to coordinates by PCoA, with the first 10 axes
     <img src="../figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="../figures/03_pcoa_3v4_outlet.png" width="49%" /> 
   </p>
 
-***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
+***Fig 1.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
   <p align="left">
     <img src="../figures/03_pcoa_cluster.png" width="49%"/> <img src="../figures/03_pcoa_3v4_cluster.png" width="49%"/>
   </p>
 
-***Fig 6.** PCoA coloured by k-means cluster (k = 5). Left: axes 1 and 2, where clusters 3, 4 and 5 overlap. Right: axes 3 and 4, where they separate.*
+***Fig 2.** PCoA coloured by k-means cluster (k = 5). Left: axes 1 and 2, where clusters 3, 4 and 5 overlap. Right: axes 3 and 4, where they separate.*
 
 The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.org/10.1016/0377-0427\(87\)90125-7)), where k = 5 produced the largest mean (0.81, next highest was k = 3 at 0.71). `nstart = 25` and `set.seed(123)` were added to make the result reproducible. Silhouette widths use Euclidean distances on the PCoA axes, rather than the JC69 matrix, but since ~95% of variance in the data is accounted for in axes 1-4, the two should be in close agreement. This was supported by results from later in the pipeline, with each cluster representing a different genus, thus supporting the decision of k = 5.
 
@@ -29,6 +31,7 @@ As a cross-check that does not depend on PCoA or k-means, the JC69 distance matr
 One representative per cluster was used in the next stage using the medoid, the sequence with the smallest total Euclidean distance on the ten PCoA axes to the other members of its cluster. Two further checks were run on the representatives. First, each sequence's ungapped length was compared with the longest in its cluster. 23 of the 100 sequences are shorter than that (3, 3, 7, 7 and 3 in clusters 1 to 5), but none of the medoids is, so all five are full-length sequences (3,489–3,615 bp); the script stops if a medoid is ever truncated. Second, every member of each cluster was translated in its medoid's reading frame and compared with the medoid's protein. There were no amino-acid differences in any of the five clusters, so all within-cluster nucleotide differences are synonymous and each medoid's protein stands for its whole cluster.
 
 
+*Table 1. The species assigned to the medoid representative for each of the five clusters, along with the number of samples in each cluster (n) and how many outlets the samples in each cluster are present in.*
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
 |1|22|outlet_01_seq022|*Lactiplantibacillus plantarum*|all eight|
@@ -47,13 +50,13 @@ The samples seq077 and seq047 matched ***Staphylococcus aureus*** and ***Bifidob
 
 ## Reference and outgroup selection
 
-Four references were chosen per query: the top hit, the next closest species match in its genus (a named, single-species record), and the closest species match from each of the first two other genera that had one. This set shows whether the query falls inside its genus. Where the top hit was a `MULTISPECIES` record (seq022, seq069 and seq065), it was kept, as the closest sequence to the query in the database. It is labelled on the tree with its majority IPG species ([5.3](#53-identifying-the-protein-and-corresponding-species)) and marked with an asterisk. Lower ranked `MULTISPECIES` records were skipped so that every other reference carried a single species name. Only top hits were resolved through their IPG, however, for seq022 (WP_003644088.1, 99.92%) and seq047 (WP_003828436.1, 98.82%) a species closer than those on the tree cannot be excluded. The one exception to this framework was seq047, where the only other genus in the hit list was *Gardnerella*, so a third *Bifidobacterium* was added instead. *B. pseudocatenulatum* (92.65%) was selected manually as a more divergent congener than *B. colobi* (98.32%); no rule picks it out, as 17 other named species rank between the two. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang et al., 2016](https://doi.org/10.3389/fmicb.2016.00978)), and the results here are consistent with that because 32 *Bifidobacterium* hits ranked below the best *Gardnerella* hit, and *G. kenyensis* grouped with *B. pseudocatenulatum* inside *Bifidobacterium* on the tree (85% bootstrap; Fig 7). This substitution therefore likely had no substantial effect on the results.
+Four references were chosen per query: the top hit, the next closest species match in its genus (a named, single-species record), and the closest species match from each of the first two other genera that had one. This set shows whether the query falls inside its genus. Where the top hit was a `MULTISPECIES` record (seq022, seq069 and seq065), it was kept, as the closest sequence to the query in the database. It is labelled on the tree with its majority IPG species ([above](#identifying-the-protein-and-corresponding-species)) and marked with an asterisk. Lower-ranked `MULTISPECIES` records were skipped so that every other reference carried a single species name. Only top hits were resolved through their IPG, so for seq022 (WP_003644088.1, 99.92%) and seq047 (WP_003828436.1, 98.82%) a species closer than those on the tree cannot be excluded. The one exception to this framework was seq047, where the only other genus in the hit list was *Gardnerella*, so a third *Bifidobacterium* was added instead. *B. pseudocatenulatum* (92.65%) was selected manually as a more divergent congener than *B. colobi* (98.32%); no rule picks it out, as 17 other named species rank between the two. *Gardnerella* branches amongst *Bifidobacterium* species ([Zhang *et al.*, 2016](https://doi.org/10.3389/fmicb.2016.00978)), and the results here are consistent with that because 32 *Bifidobacterium* hits ranked below the best *Gardnerella* hit, and *G. kenyensis* grouped with *B. pseudocatenulatum* inside *Bifidobacterium* on the tree (85% bootstrap; Fig 3). This substitution therefore likely had no substantial effect on the results.
 
 *E. coli* K-12 MG1655 RpoB (NP_418414.1) was selected as the appropriate outgroup. All five species identified fell into *Bacillota* or *Actinomycetota*, which both belong to the Terrabacteria clade ([Battistuzzi and Hedges, 2009](https://doi.org/10.1093/molbev/msn247)). *E. coli* belongs to the Gracilicutes clade, and the root of the bacterial tree lies between these two clades ([Coleman *et al.*, 2021](https://doi.org/10.1126/science.abe0511)), so *E. coli* can be confidently used as an outgroup, as it lies outside the ingroup. Because the RpoB protein is present in all bacteria, it still aligns along its full length. The cost is a long outgroup branch, which can cause long-branch attraction ([Bergsten, 2005](https://doi.org/10.1111/j.1096-0031.2005.00059.x)), but there is no sign of it here because the root falls between the two ingroup phyla, and both have 100% bootstrap support.
 
 ## Building the phylogenetic tree
 
-The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([5.2](#52-sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
+The phylogenetic tree was constructed using protein data rather than DNA data because it spans across three phyla, where third codon positions are saturated and GC content varies widely (38-66%). The 26 proteins were aligned with Clustal Omega ([Sequence clustering](#sequence-clustering)). The `phangorn` package ([Schliep, 2011](https://doi.org/10.1093/bioinformatics/btq706)) produced a neighbour-joining tree - used as a starting tree for a maximum-likelihood search.
 
 Four substitution models were compared using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)): WAG ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) and LG ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)), each with and without gamma rate variation across sites (+Γ, four categories; [Yang, 1994](https://doi.org/10.1007/BF00160154)). Without +Γ, WAG fitted slightly better than LG (36,977 against 37,029), but adding +Γ improved both by over 1,400 units, and LG+Γ had the lowest AIC overall (35,392 against 35,566 for WAG+Γ; `results/08_model_comparison.csv`). LG+Γ was therefore used for the final tree, with 100 bootstraps. The bootstraps run on two cores and are repeatable, so rerunning the pipeline gives the same support values.
 
@@ -61,7 +64,7 @@ Four substitution models were compared using the Akaike Information Criterion (A
     <img src="../figures/08_phylogeny.png" width="80%"/> 
   </p>
 
-***Fig 7.** Rooted ML tree (LG+Γ) of the five cluster representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Asterisks mark `MULTISPECIES` references, labelled with their majority IPG species. Four nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *(66%),* Gardnerella kenyensis *with* B. pseudocatenulatum *(85%),* Dermabacter *with* Brachybacterium *(89%), and the cluster 1 representative with* L. plantarum\* *(88%). The first three do not affect any query; the last concerns only which of two near-identical* Lactiplantibacillus *sequences cluster 1 sits closest to, inside a genus clade with 100% support.*
+***Fig 3.** Rooted ML tree (LG+Γ) of the five cluster representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Asterisks mark `MULTISPECIES` references, labelled with their majority IPG species. Four nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *(66%),* Gardnerella kenyensis *with* B. pseudocatenulatum *(85%),* Dermabacter *with* Brachybacterium *(89%), and the cluster 1 representative with* L. plantarum\* *(88%). The first three do not affect any query; the last concerns only which of two near-identical* Lactiplantibacillus *sequences cluster 1 sits closest to, inside a genus clade with 100% support.*
 
 ## References
 
