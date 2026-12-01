@@ -279,7 +279,7 @@ Figures 1 and 2 of the report are the axes 1–2 and axes 3–4 panels above, co
 
 The full reflection, with figures and references, is in [`docs/methods_reflection.md`](docs/methods_reflection.md). In summary:
 
-- **Local run:** the pipeline takes 3–5 minutes on a laptop, so no HPC login is needed to reproduce it.
+- **Local run:** the pipeline takes 3–5 minutes on a laptop, so a HPC login is not required to reproduce it.
 - **Alignment first:** the sequences differ in length and `dist.dna()` compares by position.
 - **JC69 rather than raw distances:** the most distant pair differs at 48% of sites, so multiple substitutions must be corrected for.
 - **k-means on ten PCoA axes:** axes 3 and 4 split the largest group, so two axes were not enough.
