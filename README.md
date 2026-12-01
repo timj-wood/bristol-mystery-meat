@@ -27,6 +27,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - [5.4 Reference and outgroup selection](#54-reference-and-outgroup-selection)
   - [5.5 Building the phylogenetic tree](#55-building-the-phylogenetic-tree)
 - [References](#references)
+- [AI Use](#ai-use)
 
 ---
 
