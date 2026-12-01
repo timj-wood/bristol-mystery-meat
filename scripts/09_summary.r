@@ -1,5 +1,6 @@
 # Final table: each cluster named by its BLASTP species (step 5), with the outlets it was found in.
-# Run from the top folder of the repository: Rscript scripts/09_summary.r
+# Run through the pipeline script: bash scripts/main.sh 9
+# OR from the top folder of the repository: Rscript scripts/09_summary.r
 
 options(width = 120)
 
@@ -25,8 +26,10 @@ final_table <- data.frame(
 
 write.csv(final_table, "results/09_final_table.csv", row.names = FALSE)
 
-# Sampling depth per outlet. "Not found" depends on how many isolates were sequenced: if a taxon made up a fraction p of an outlet's isolates, the chance of missing it in n isolates is (1 - p)^n. Solving (1 - p)^n = 0.05 gives the largest share a taxon could
-# have and still be missed 5% of the time (isolates treated as independent draws).isolates <- colSums(counts)
+# Sampling depth per outlet. "Not found" depends on how many isolates were sequenced: if a taxon made up a fraction p of an outlet's isolates, 
+# the chance of missing it in n isolates is (1 - p)^n. Solving (1 - p)^n = 0.05 gives the largest share a taxon could
+# have and still be missed 5% of the time (isolates treated as independent draws)
+
 isolates <- colSums(counts)
 s_aureus <- as.numeric(counts[which(species == "Staphylococcus aureus"), ])
 
