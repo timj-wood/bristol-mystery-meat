@@ -76,6 +76,28 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
   - Time elapsed: 5 min 6 sec
 - Windows: untested
 
+### 2.3 Parameters used
+
+| Step | Tool or function | Parameters |
+|---|---|---|
+| 1 | bash `sed` | outlet name prefixed to each FASTA header |
+| 2 | Clustal Omega | defaults; `--outfmt=fasta --force` |
+| 3 | `dist.dna()` | `model = "JC69"`, `pairwise.deletion = TRUE` |
+| 3 | `cmdscale()` | `k = 10`, `eig = TRUE` |
+| 3 | `kmeans()` | `centers` 2 to 10 tested, 5 chosen; `nstart = 25`; `set.seed(123)` |
+| 3 | `silhouette()` | Euclidean distances on the ten PCoA axes |
+| 3 | `hclust()`, `cutree()` | `method = "average"`, `k = 5` |
+| 3 | `medoids()` | Euclidean distances on the ten PCoA axes |
+| 3 | `trans()` | `code = 1`, each member read in its medoid's frame |
+| 4 | Biopython `translate()` | six frames; `table = 11`; longest stop-free stretch; first codon ATG, GTG or TTG read as Met |
+| 5 | NCBI BLASTP (web) | database `refseq_select`; uncultured/environmental sequences excluded; max target sequences 100; expect threshold 0.05; word size 5; BLOSUM62; gap costs 11/1; conditional compositional adjustment; no low-complexity filter; November 2026 |
+| 7 | Clustal Omega | defaults; `--outfmt=fasta --force` |
+| 8 | `dist.ml()`, `nj()` | `model = "LG"`, starting tree |
+| 8 | `pml()`, `optim.pml()` | WAG, LG, WAG+Γ, LG+Γ compared by AIC; `k = 4` and `optGamma = TRUE` for +Γ; `rearrangement = "NNI"` |
+| 8 | `bootstrap.pml()` | `bs = 100`, `optNni = TRUE`, `mc.cores = 2`; `RNGkind("L'Ecuyer-CMRG")`, `set.seed(1)` |
+| 8 | `root()` | `outgroup = "Escherichia_coli_RpoB_outgroup"`, `resolve.root = TRUE` |
+| 9 | `09_summary.r` | largest share missed at 95% = `1 - 0.05^(1/n)` |
+
 ## 3. Running the analysis
 
 ### 3.1 Setup
@@ -302,7 +324,7 @@ The k value was chosen via mean silhouette width ([Rousseeuw, 1987](https://doi.
 
 As a cross-check that does not depend on PCoA or k-means, the JC69 distance matrix was also clustered hierarchically with average linkage (`hclust(method = "average")`). Cut at five groups (`cutree(k = 5)`), it assigned all 100 sequences to exactly the same five clusters as k-means (22, 17, 22, 22 and 17). The groups are also well separated on the JC69 distances themselves: within-cluster distances ranged from 0.040 to 0.095 (mean 0.067), against 0.270 to 0.769 (mean 0.565) between clusters.
  
-One representative per cluster was used in the next stage using the medoid, the sequence with the smallest total distance to the other members of its cluster. Two further checks were run on the representatives. First, each sequence's ungapped length was compared with the longest in its cluster. 23 of the 100 sequences are shorter than that (3, 3, 7, 7 and 3 in clusters 1 to 5), but none of the medoids is, so all five are full-length sequences (3,489–3,615 bp); the script stops if a medoid is ever truncated. Second, every member of each cluster was translated in its medoid's reading frame and compared with the medoid's protein. There were no amino-acid differences in any of the five clusters, so all within-cluster nucleotide differences are synonymous and each medoid's protein stands for its whole cluster.
+One representative per cluster was used in the next stage using the medoid, the sequence with the smallest total Euclidean distance on the ten PCoA axes to the other members of its cluster. Two further checks were run on the representatives. First, each sequence's ungapped length was compared with the longest in its cluster. 23 of the 100 sequences are shorter than that (3, 3, 7, 7 and 3 in clusters 1 to 5), but none of the medoids is, so all five are full-length sequences (3,489–3,615 bp); the script stops if a medoid is ever truncated. Second, every member of each cluster was translated in its medoid's reading frame and compared with the medoid's protein. There were no amino-acid differences in any of the five clusters, so all within-cluster nucleotide differences are synonymous and each medoid's protein stands for its whole cluster.
 
 
 |Cluster|n|Representative|Species|Outlets|
