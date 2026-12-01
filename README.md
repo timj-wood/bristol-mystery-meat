@@ -12,9 +12,10 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   ├── sequences_by_outlet/       # The 100 FASTA files provided, one folder per outlet
 │   └── references/                # 20 reference RpoB proteins and the E. coli outgroup
 ├── docs/
-│   └── methods_reflection.md      # Reflection on the tools, approaches and key decisions
+│   ├── methods_reflection.md      # Reflection on the tools, approaches and key decisions
+│   └── academic_integrity.md      # AI use statement and prompts
 ├── scripts/
-│   ├── 01_data_prep.sh            # Copy FASTA files, add outlet names to headers
+│   ├── 00_install_r_packages.r    # Install the R packages (run once)
 │   ├── 02_dna_alignment.sh        # Clustal Omega alignment of the 100 DNA sequences
 │   ├── 03_cluster_analysis.r      # Distances, PCoA, k-means, silhouette, representatives
 │   ├── 04_orf_predict.py          # ORF prediction and translation
@@ -26,7 +27,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   └── main.sh                    # Runs the whole pipeline end to end
 ├── results/                       # Output of every step, prefixed with the step number
 │   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (Nov 2026)
-└── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
+└── figures/                       # # PCoA and silhouette plots (03_), BLASTP screenshots (05_), phylogeny (08_)
 ```
 
 ## 2. Software & hardware used
@@ -38,7 +39,9 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | bash | macOS & Linux defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
 | Clustal Omega | 1.2.4 | scripts 02 and 07 (conda env) |
 | R | 4.4.1 | scripts 03, 08 and 09 |
-| Treesurgeon (R) | 0.1.0 | distances, trees, `root()`, `clade_support()` |
+| ape (R) | 5.8.1 | DNA distances, translation check, NJ tree, rooting, tree plotting |
+| phangorn (R) | 2.12.1 | protein distances, ML trees, model comparison, bootstraps |
+| Treesurgeon (R) | 0.1.0 | loads ape and phangorn; `clade_support()` |
 | Cluster (R) | 2.1.8.2 | silhouette widths, medoids |
 | ggplot2 (R) | 4.0.2 | PCoA plots |
 | Python | 3.12.16 | script 04 (conda env) |
@@ -270,10 +273,23 @@ figures/
 ├── 03_pcoa_3v4_cluster.png      # PCoA axes 3 and 4, coloured by k-means cluster
 └── 08_phylogeny.png             # Rooted ML tree with bootstrap percentages
 ```
+Figures 1 and 2 of the report are the axes 1–2 and axes 3–4 panels above, combined and cropped by hand with A/B labels added. Figure 3 is `08_phylogeny.png` and Figure A1 is `03_silhouette.png` with its title cropped.
 
 ## 5. Reflection on the methods used
 
-Methodological rationale and reflection can be found in [`docs/methods_reflection.md`](docs/methods_reflection.md).
+The full reflection, with figures and references, is in [`docs/methods_reflection.md`](docs/methods_reflection.md). In summary:
+
+- **Local run:** the pipeline takes 3–5 minutes on a laptop, so no HPC login is needed to reproduce it.
+- **Alignment first:** the sequences differ in length and `dist.dna()` compares by position.
+- **JC69 rather than raw distances:** the most distant pair differs at 48% of sites, so multiple substitutions must be corrected for.
+- **k-means on ten PCoA axes:** axes 3 and 4 split the largest group, so two axes were not enough.
+- **k = 5:** highest mean silhouette width (0.81), confirmed by hierarchical clustering of the JC69 distances.
+- **Medoid as representative:** checked to be full length and to encode the same protein as its whole cluster.
+- **Longest stop-free stretch rather than an ATG search:** all five genes start with GTG or TTG.
+- **BLASTP against RefSeq Select:** proteins change more slowly than DNA, and the database is less redundant.
+- **MULTISPECIES top hits:** named from the majority species of their Identical Protein Group.
+- **References and outgroup:** top hit, next closest species in the genus and two other genera per query; *E. coli* lies outside both ingroup phyla.
+- **Protein tree under LG+Γ:** third codon positions are saturated across phyla, and LG+Γ had the lowest AIC of the four models.
 
 ## 6. AI Use 
 
