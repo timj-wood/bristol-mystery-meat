@@ -163,8 +163,11 @@ I want to tidy them for the figure by removing the accession numbers and the sub
 What `sub()` patterns would do this? Please explain each part of the regex, including:
 
 1. How `sub()` differs from `gsub()`, and when I'd need each.
+
 2. How to match an accession such as WP_000000000.1, including the optional version number.
+
 3. How to match everything after the species name (e.g. "subsp. ..." or "strain ...") to the end of the string.
+
 4. How to make sure the patterns don't alter my own sequences' labels.
 ```
 
