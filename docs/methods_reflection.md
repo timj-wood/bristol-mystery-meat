@@ -66,6 +66,10 @@ Four substitution models were compared using the Akaike Information Criterion (A
 
 ***Fig 3.** Rooted ML tree (LG+Γ) of the five cluster representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Asterisks mark `MULTISPECIES` references, labelled with their majority IPG species. Four nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *(66%),* Gardnerella kenyensis *with* B. pseudocatenulatum *(85%),* Dermabacter *with* Brachybacterium *(89%), and the cluster 1 representative with* L. plantarum\* *(88%). The first three do not affect any query; the last concerns only which of two near-identical* Lactiplantibacillus *sequences cluster 1 sits closest to, inside a genus clade with 100% support.*
 
+## Sampling depth per outlet
+
+Only 8 to 15 isolates were sequenced per outlet, so a group with no isolates at an outlet is not necessarily absent from it. `09_summary.r` therefore reports the largest share missed: the 95% upper bound on the share of an outlet's isolates that a group could hold while having none among the *n* sequenced, 1 − 0.05^(1/*n*). This ranges from 18% (*n* = 15) to 31% (*n* = 8) and is written to `results/09_outlet_sampling.csv`. It assumes the isolates are a random sample of the outlet's culturable bacteria, which cannot be checked from the data, so the true limits may be wider.
+
 ## References
 
 Akaike, H. (1974) 'A new look at the statistical model identification', *IEEE Transactions on Automatic Control*, 19(6), pp. 716–723. Available at: https://doi.org/10.1109/TAC.1974.1100705.

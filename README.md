@@ -72,6 +72,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | `pml()`, `optim.pml()` | WAG, LG, WAG+Γ, LG+Γ compared by AIC; `k = 4` and `optGamma = TRUE` for +Γ; `rearrangement = "NNI"` |
 | `bootstrap.pml()` | `bs = 100`, `optNni = TRUE`, `mc.cores = 2`; `RNGkind("L'Ecuyer-CMRG")`, `set.seed(1)` |
 | `root()` | `outgroup = "Escherichia_coli_RpoB_outgroup"`, `resolve.root = TRUE` |
+| 1 - 0.05^(1/n) | 95% upper bound on a group's share when 0 of n isolates carry it |
 
 ## 3. Running the analysis
 
@@ -261,7 +262,7 @@ results/
 ├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
 ├── 08_rpoB_ML_tree.nwk          # Rooted ML tree, bootstrap proportions as node labels
 ├── 09_final_table.csv           # Summarises identified species to their corresponding clusters + outlets
-└── 09_outlet_sampling.csv       # Outlet sampling table
+└── 09_outlet_sampling.csv       # Isolates per outlet, S. aureus share, largest share missed
 figures/
 ├── 03_pcoa_1v2_outlet.png       # PCoA axes 1 and 2, coloured by outlet
 ├── 03_pcoa_3v4_outlet.png       # PCoA axes 3 and 4, coloured by outlet
