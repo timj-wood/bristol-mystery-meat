@@ -11,6 +11,8 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 ├── data/
 │   ├── sequences_by_outlet/       # The 100 FASTA files provided, one folder per outlet
 │   └── references/                # 20 reference RpoB proteins and the E. coli outgroup
+├── docs/
+│   └── methods_reflection.md      # Reflection on the tools, approaches and key decisions
 ├── scripts/
 │   ├── 01_data_prep.sh            # Copy FASTA files, add outlet names to headers
 │   ├── 02_dna_alignment.sh        # Clustal Omega alignment of the 100 DNA sequences
@@ -197,29 +199,29 @@ Once BLASTP has finished, choose **four references** per query. Switch between q
 
 1. the top hit, even if it is a `MULTISPECIES` record,
 2. the next closest species match in the same genus (the highest-identity named, single-species record), and
-3. the closest species match from each of the first other two genera that have one. 
+3. the closest species match from each of the first two other genera that have one.
 
-A `MULTISPECIES` top hit has no species name of its own, so name it using [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 (`docs/methods_reflection.md`).
+A `MULTISPECIES` top hit has no species name of its own, so name it using [step 3](#step-3-resolve-multispecies-top-hits). The one exception to this framework was seq047 ([methods reflection](docs/methods_reflection.md#reference-and-outgroup-selection)).
 
   <p align="center">
     <img src="figures/05_blastp_queries.png" width="80%"/>
   </p>
 
-***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) is the top hit and* S. argenteus *(WP_000918683.1) the next named species in the same genus.*
+***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) is the top hit and* S. argenteus *(WP_000918683.1) the next closest species match in the same genus.*
 
 #### Step 3: Resolve `MULTISPECIES` top hits
  
-If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records. That species was used both to identify the query (`docs/methods_reflection.md`) and to label the `MULTISPECIES` reference on the tree, where it is marked with an asterisk (Fig 7).
+If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq069, and seq065 in November 2026), click its accession number, then *Identical Proteins*, and look at the *Top Organisms* panel on the right. In each case one organism held most of the records. That species was used both to identify the query ([methods reflection](docs/methods_reflection.md#identifying-the-protein-and-corresponding-species)) and to label the `MULTISPECIES` reference on the tree, where it is marked with an asterisk (Fig 3 of the methods reflection).
  
   <p align="center">
     <img src="figures/05_blastp_identical.png" width="80%"/>
   </p>
 
-***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown explained in `docs/methods_reflection.md`.*
+***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown explained in the [methods reflection](docs/methods_reflection.md#identifying-the-protein-and-corresponding-species).*
  
 #### Step 4: Choose and download references
  
-Download the 20 references chosen in Step 2 and the outgroup. The framework applied to every query and the outgroup justification are in `docs/methods_reflection.md`. The accessions used were:
+Download the 20 references chosen in Step 2 and the outgroup. The framework applied to every query and the outgroup justification are in the [methods reflection](docs/methods_reflection.md#reference-and-outgroup-selection). The accessions used were:
  
 ```
 # Reference sequence accessions (20)
@@ -245,7 +247,7 @@ bash scripts/main.sh 6
 
 ## 4. Viewing results
 
-The files below are key outputs within the analysis, which are mentioned in `docs/methods_reflection.md`. Everything else in `results/` is intermediate to the analysis.
+The files below are key outputs within the analysis, which are mentioned in the [methods reflection](docs/methods_reflection.md). Everything else in `results/` is intermediate to the analysis.
 
 ```
 results/
@@ -269,9 +271,9 @@ figures/
 └── 08_phylogeny.png             # Rooted ML tree with bootstrap percentages
 ```
 
-## 5. Reflection on methods useed
+## 5. Reflection on the methods used
 
-Methodological rationale and reflection can be found at `docs/methods_reflection.md`.
+Methodological rationale and reflection can be found in [`docs/methods_reflection.md`](docs/methods_reflection.md).
 
 ## 6. AI Use 
 
