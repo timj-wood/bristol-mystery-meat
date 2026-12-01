@@ -9,6 +9,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 - [2. Software and hardware used](#2-software--hardware-used)
   - [2.1 Software overview](#21-software-overview)
   - [2.2 OS and hardware compatibility](#22-os-and-hardware-compatibility)
+  - [2.3 Parameters used](#23-parameters-used)
 - [3. Running the analysis](#3-running-the-analysis)
   - [3.1 Setup](#31-setup)
   - [3.2 Running the pipeline](#32-running-the-pipeline)
@@ -335,7 +336,7 @@ One representative per cluster was used in the next stage using the medoid, the 
 
 ### 5.3 Identifying the protein and corresponding species
 
-The University of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the code cut off the first ~8% of every protein because all 5 genes start with GTG or TTG. `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
+The University of Bristol's MSc Bioinformatics biopython practical, "Python for Bioinformaticians", provided ORF code that only searched for ATG starts. When applied to this dataset, the code cut off the start of every protein because all 5 genes start with GTG or TTG (as in `03_representatives.fasta`). `04_orf_predict.py` instead takes the longest stop codon-free stretch, on either strand, and translates it with the bacterial code (`sub.translate(table=11)`). Each covers the full sequence (100% coverage), and the second longest stretch, for all sequences, was much shorter (89-526 aa) than the longest (1,162-1,204 aa).
 
 Subsequently, BLASTP was used rather than BLASTN because protein sequences, on an evolutionary time-scale, change much slower. All five sequences produced hits of RpoB, which is the $\beta$ subunit of RNA polymerase, and a single copy "housekeeping" gene widely used for bacterial identification ([Bivand *et al.*, 2024](https://doi.org/10.1128/jcm.00266-24)). The database searched on BLASTP was `refseq_select`, because it contains proteins from NCBI's reference and representative genomes, usually one per species, so the hit list is less redundant. The default BLASTP parameters were used, apart from excluding uncultured/environmental sequences, because every top hit produced: e-value = 0.0, 100% query cover, and at least 99.49% identity. 
 
