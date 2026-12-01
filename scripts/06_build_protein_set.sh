@@ -11,7 +11,7 @@ queries="results/04_translated.fasta"
 # MULTISPECIES records only carry a genus in the brackets, e.g.
 # ">WP_003641246.1 MULTISPECIES: DNA-directed ... [Lactiplantibacillus]", so the second sed gives the
 # three MULTISPECIES top hits the majority species of their Identical Protein Group
-# (README section 5.3; tables in results/05_blast/*_ipg.csv). It does nothing if they are absent.
+# (README section 3.3; tables in results/05_blast/*_ipg.csv). It does nothing if they are absent.
 sed -E 's/^>([^ ]+) .*\[(.*)\]$/>\2_\1/; /^>/ s/ /_/g' "$refs" \
   | sed -e 's/^>Lactiplantibacillus_WP_003641246\.1$/>Lactiplantibacillus_plantarum_WP_003641246.1/' \
         -e 's/^>Micrococcus_WP_180535984\.1$/>Micrococcus_luteus_WP_180535984.1/' \

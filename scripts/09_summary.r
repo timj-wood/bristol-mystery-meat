@@ -6,7 +6,7 @@ options(width = 120)
 
 counts <- read.csv("results/03_cluster_by_outlet.csv", row.names = 1)  # clusters x outlets
 
-# Species per cluster, from the BLASTP top hit of its representative (README section 5.3)
+# Species per cluster, from the BLASTP top hit of its representative (README section 3.3)
 species <- c("Lactiplantibacillus plantarum",   # Cluster 1 - outlet_01_seq022
              "Staphylococcus aureus",           # Cluster 2 - outlet_02_seq077
              "Micrococcus luteus",              # Cluster 3 - outlet_01_seq069
@@ -28,7 +28,7 @@ write.csv(final_table, "results/09_final_table.csv", row.names = FALSE)
 
 # Sampling depth per outlet. "Not found" depends on how many isolates were sequenced: if a taxon made up a fraction p of an outlet's isolates, 
 # the chance of missing it in n isolates is (1 - p)^n. Solving (1 - p)^n = 0.05 gives the largest share a taxon could
-# have and still be missed 5% of the time (isolates treated as independent draws)
+# have and still be missed 5% of the time (isolates treated as independent draws).
 
 isolates <- colSums(counts)
 s_aureus <- as.numeric(counts[which(species == "Staphylococcus aureus"), ])
