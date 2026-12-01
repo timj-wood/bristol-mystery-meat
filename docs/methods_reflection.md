@@ -11,13 +11,13 @@ DNA sequences, from the outlet samples, were aligned with Clustal Omega on defau
 The distances were then converted to coordinates by PCoA, with the first 10 axes kept: axes 1-4 explained ~95% of the variance in the data. Axes 1 and 2 showed three distinct groupings, with one found only in outlets 01 and 02. Axes 3 and 4, however, split the largest group into three, so k-means was run on all ten axes rather than the first 2. 
 
   <p align="left"> 
-    <img src="figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="figures/03_pcoa_3v4_outlet.png" width="49%" /> 
+    <img src="../figures/03_pcoa_1v2_outlet.png" width="49%" /> <img src="../figures/03_pcoa_3v4_outlet.png" width="49%" /> 
   </p>
 
 ***Fig 5.** PCoA of the 100 sequences coloured by outlet. Left: axes 1 and 2. Right: axes 3 and 4.*
 
   <p align="left">
-    <img src="figures/03_pcoa_cluster.png" width="49%"/> <img src="figures/03_pcoa_3v4_cluster.png" width="49%"/>
+    <img src="../figures/03_pcoa_cluster.png" width="49%"/> <img src="../figures/03_pcoa_3v4_cluster.png" width="49%"/>
   </p>
 
 ***Fig 6.** PCoA coloured by k-means cluster (k = 5). Left: axes 1 and 2, where clusters 3, 4 and 5 overlap. Right: axes 3 and 4, where they separate.*
@@ -58,7 +58,7 @@ The phylogenetic tree was constructed using protein data rather than DNA data be
 Four substitution models were compared using the Akaike Information Criterion (AIC) ([Akaike, 1974](https://doi.org/10.1109/TAC.1974.1100705)): WAG ([Whelan and Goldman, 2001](https://doi.org/10.1093/oxfordjournals.molbev.a003851)) and LG ([Le and Gascuel, 2008](https://doi.org/10.1093/molbev/msn067)), each with and without gamma rate variation across sites (+Γ, four categories; [Yang, 1994](https://doi.org/10.1007/BF00160154)). Without +Γ, WAG fitted slightly better than LG (36,977 against 37,029), but adding +Γ improved both by over 1,400 units, and LG+Γ had the lowest AIC overall (35,392 against 35,566 for WAG+Γ; `results/08_model_comparison.csv`). LG+Γ was therefore used for the final tree, with 100 bootstraps. The bootstraps run on two cores and are repeatable, so rerunning the pipeline gives the same support values.
 
   <p align="center"> 
-    <img src="figures/08_phylogeny.png" width="80%"/> 
+    <img src="../figures/08_phylogeny.png" width="80%"/> 
   </p>
 
 ***Fig 7.** Rooted ML tree (LG+Γ) of the five cluster representatives (red), 20 references and the outgroup, with bootstrap percentages from 100 replicates. Asterisks mark `MULTISPECIES` references, labelled with their majority IPG species. Four nodes fall under 90%: the grouping of* Levilactobacillus *and* Secundilactobacillus *(66%),* Gardnerella kenyensis *with* B. pseudocatenulatum *(85%),* Dermabacter *with* Brachybacterium *(89%), and the cluster 1 representative with* L. plantarum\* *(88%). The first three do not affect any query; the last concerns only which of two near-identical* Lactiplantibacillus *sequences cluster 1 sits closest to, inside a genus clade with 100% support.*
