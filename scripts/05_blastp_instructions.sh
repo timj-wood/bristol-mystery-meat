@@ -1,13 +1,13 @@
 #!/bin/bash
 #
-# 05_blastp_check.sh - this script essentially acts as the "gate" for the manual BLASTP step (README section 3.3)
+# 05_blastp_instructions.sh - this script essentially acts as the "gate" for the manual BLASTP step (README section 3.3)
 #
 # Step 5 is carried out manually on the NCBI website, so this script only checks that its inputs exist and its outputs are in place before the pipeline carries on to step 6.
 # Exit codes:
 #   0 = references and outgroup present, the pipeline can continue
 #   1 = step 4 output missing (run steps 1-4 first)
 #   2 = step 5 not done yet (instructions printed)
-# If this is not run through main.sh, be sure to run through the repository root: bash scripts/05_blastp_check.sh
+# If this is not run through main.sh, be sure to run through the repository root: bash scripts/05_blastp_instructions.sh
 
 # Paths
 queries="results/04_translated.fasta"
@@ -37,7 +37,7 @@ if [ ! -f "$refs" ] || [ ! -f "$outgroup" ]; then
   echo "     - For MULTISPECIES top hits, consult the accession's Identical Protein Groups (IPG) page"
   echo "     - Identify the most common taxonomic group, use the top accession"
   echo "  - Save the outgroup to $outgroup"
-  echo "  - Then run: bash scripts/run.sh 6"
+  echo "  - Then run: bash scripts/main.sh 6"
   exit 2
 fi
 

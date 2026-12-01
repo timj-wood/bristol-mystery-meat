@@ -6,7 +6,7 @@
 #   2. align the 100 DNA sequences with Clustal Omega (bash)
 #   3. distances, PCoA, k-means, silhouette, representatives (R)
 #   4. ORF prediction and translation (Python)
-#   5. MANUAL: BLASTP, choose references and outgroup (README section 3.3), the script 05_blastp_check.sh checks the results are in place via bash etc.
+#   5. MANUAL: BLASTP, choose references and outgroup (README section 3.3), the script 05_blastp_instructions.sh checks the results are in place via bash etc.
 #   6. combine queries, references and outgroup (bash)
 #   7. align the proteins with Clustal Omega (bash)
 #   8. NJ and ML trees, bootstraps, rooted tree plot (R)
@@ -14,11 +14,11 @@
 #
 #   Be sure to run from the top folder of the repository, with the conda env active (conda activate mystery-meat):
 #
-#   bash scripts/run.sh    >  runs from step 1. Stops at step 5 for the manual BLASTP step, unless the reference
+#   bash scripts/main.sh    >  runs from step 1. Stops at step 5 for the manual BLASTP step, unless the reference
 #                             files are already in data/references/ (they are committed, so a fresh clone runs all 9 steps)
 #
-#   bash scripts/run.sh 6  >  starts from step 6, e.g. after redoing BLASTP
-#   bash scripts/run.sh 8  >  reruns only the phylogeny
+#   bash scripts/main.sh 6  >  starts from step 6, e.g. after redoing BLASTP
+#   bash scripts/main.sh 8  >  reruns only the phylogeny
 
 
 # Exit pipeline upon error or failure
@@ -42,7 +42,7 @@ sleep 1
 # Step to start from: first argument, or 1 if none given
 start=${1:-1}
 if [ "$start" -lt 1 ] || [ "$start" -gt 9 ]; then
-  echo "Usage: bash scripts/run.sh [step 1-9]"; exit 1
+  echo "Usage: bash scripts/main.sh [step 1-9]"; exit 1
 fi
 
 # Start fresh: step 1 copies files into this folder, so clear out any stale ones.
@@ -89,7 +89,7 @@ if [ "$start" -le 4 ]; then
 fi
 
 
-# Step 05 Manual BLASTP step - 05_blastp_check.sh checks that the references and outgroup are in place (exit 2 = not yet; it prints what to do and the pipeline stops cleanly)
+# Step 05 Manual BLASTP step - 05_blastp_instructions.sh checks that the references and outgroup are in place (exit 2 = not yet; it prints what to do and the pipeline stops cleanly)
 echo "[5] Checking the manual BLASTP step (references and outgroup)..."
 bash scripts/05_blastp_instructions.sh && status=0 || status=$?
 if [ "$status" -eq 2 ]; then exit 0; fi # manual step still to do, instructions will be printed
