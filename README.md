@@ -33,22 +33,22 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 ## 1. Repository structure
 
 ```
-├── environment.yml                # conda environment: Python, Biopython, Clustal Omega
+├── environment.yml                # Conda environment: Python, Biopython, Clustal Omega
 ├── data/
-│   ├── sequences_by_outlet/       # the 100 FASTA files provided, one folder per outlet
+│   ├── sequences_by_outlet/       # The 100 FASTA files provided, one folder per outlet
 │   └── references/                # 20 reference RpoB proteins and the E. coli outgroup
 ├── scripts/
-│   ├── 01_data_prep.sh            # copy FASTA files, add outlet names to headers
+│   ├── 01_data_prep.sh            # Copy FASTA files, add outlet names to headers
 │   ├── 02_dna_alignment.sh        # Clustal Omega alignment of the 100 DNA sequences
-│   ├── 03_cluster_analysis.r      # distances, PCoA, k-means, silhouette, representatives
+│   ├── 03_cluster_analysis.r      # Distances, PCoA, k-means, silhouette, representatives
 │   ├── 04_orf_predict.py          # ORF prediction and translation
-│   ├── 05_blastp_instructions.sh  # instructions for the manual BLASTP step
-│   ├── 06_build_protein_set.sh    # combine queries, references and outgroup
+│   ├── 05_blastp_instructions.sh  # Instructions for the manual BLASTP step
+│   ├── 06_build_protein_set.sh    # Combine queries, references and outgroup
 │   ├── 07_align_proteins.sh       # Clustal Omega alignment of the 26 proteins
 │   ├── 08_phylogeny.r             # NJ, ML (WAG/LG ± Γ compared by AIC), bootstraps, rooted tree
-│   ├── 09_summary.r               # summary table: species, clusters and outlets
-│   └── main.sh                    # runs the whole pipeline end to end
-├── results/                       # output of every step, prefixed with the step number
+│   ├── 09_summary.r               # Summary table: species, clusters and outlets
+│   └── main.sh                    # Runs the whole pipeline end to end
+├── results/                       # Output of every step, prefixed with the step number
 │   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (Nov 2026)
 └── figures/                       # PCoA and silhouette plots (03_), phylogeny (08_)
 ```
@@ -283,7 +283,7 @@ results/
 ├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query (November 2026)
 ├── 07_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
 ├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
-├── 08_rpoB_ML_tree.nwk          # rooted ML tree, bootstrap proportions as node labels
+├── 08_rpoB_ML_tree.nwk          # Rooted ML tree, bootstrap proportions as node labels
 ├── 09_final_table.csv           # Summarises identified species to their corresponding clusters + outlets
 └── 09_outlet_sampling.csv       # Outlet sampling table
 figures/
@@ -292,7 +292,7 @@ figures/
 ├── 03_silhouette.png            # Mean silhouette width for k = 2 to 10
 ├── 03_pcoa_cluster.png          # PCoA axes 1 and 2, coloured by k-means cluster
 ├── 03_pcoa_3v4_cluster.png      # PCoA axes 3 and 4, coloured by k-means cluster
-└── 08_phylogeny.png             # rooted ML tree with bootstrap percentages
+└── 08_phylogeny.png             # Rooted ML tree with bootstrap percentages
 ```
 
 ## 5. Reflection on the methods used
