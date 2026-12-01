@@ -389,3 +389,7 @@ Whelan, S. and Goldman, N. (2001) 'A general empirical model of protein evolutio
 Yang, Z. (1994) 'Maximum likelihood phylogenetic estimation from DNA sequences with variable rates over sites: approximate methods', *Journal of Molecular Evolution*, 39(3), pp. 306–314. Available at: https://doi.org/10.1007/BF00160154.
  
 Zhang, G. *et al.* (2016) 'Phylogenomic analyses and comparative studies on genomes of the Bifidobacteriales: identification of molecular signatures specific for the order Bifidobacteriales and its different subclades', *Frontiers in Microbiology*, 7, 978. Available at: https://doi.org/10.3389/fmicb.2016.00978.
+
+## AI Use 
+
+AI was used during the course of this assignment, adhering to the University of Bristol's generative AI category 3. All prompts used can be found in `academic_integrity.md`.
