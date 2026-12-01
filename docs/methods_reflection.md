@@ -31,6 +31,7 @@ As a cross-check that does not depend on PCoA or k-means, the JC69 distance matr
 One representative per cluster was used in the next stage using the medoid, the sequence with the smallest total Euclidean distance on the ten PCoA axes to the other members of its cluster. Two further checks were run on the representatives. First, each sequence's ungapped length was compared with the longest in its cluster. 23 of the 100 sequences are shorter than that (3, 3, 7, 7 and 3 in clusters 1 to 5), but none of the medoids is, so all five are full-length sequences (3,489–3,615 bp); the script stops if a medoid is ever truncated. Second, every member of each cluster was translated in its medoid's reading frame and compared with the medoid's protein. There were no amino-acid differences in any of the five clusters, so all within-cluster nucleotide differences are synonymous and each medoid's protein stands for its whole cluster.
 
 
+*Table 1. The species assigned to the medoid representative for each of the five clusters, along with the number of samples in each cluster (n) and how many outlets the samples in each cluster are present in.*
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
 |1|22|outlet_01_seq022|*Lactiplantibacillus plantarum*|all eight|
