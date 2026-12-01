@@ -215,7 +215,9 @@ My pipeline steps and choices are all attached.
 For each step, please:
 
 1. Ask me why I made that choice, and tell me if my reasoning has gaps or is incorrect.
+
 2. Point out any alternatives or limitations I should be aware of, so I can decide whether to mention them.
+
 3. Explain any concept I've got wrong.
 
 Please don't write the justification text for me. I'll write the section myself afterwards.
