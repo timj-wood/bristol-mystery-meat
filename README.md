@@ -78,25 +78,23 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 ### 2.3 Parameters used
 
-| Step | Tool or function | Parameters |
-|---|---|---|
-| 1 | bash `sed` | outlet name prefixed to each FASTA header |
-| 2 | Clustal Omega | defaults; `--outfmt=fasta --force` |
-| 3 | `dist.dna()` | `model = "JC69"`, `pairwise.deletion = TRUE` |
-| 3 | `cmdscale()` | `k = 10`, `eig = TRUE` |
-| 3 | `kmeans()` | `centers` 2 to 10 tested, 5 chosen; `nstart = 25`; `set.seed(123)` |
-| 3 | `silhouette()` | Euclidean distances on the ten PCoA axes |
-| 3 | `hclust()`, `cutree()` | `method = "average"`, `k = 5` |
-| 3 | `medoids()` | Euclidean distances on the ten PCoA axes |
-| 3 | `trans()` | `code = 1`, each member read in its medoid's frame |
-| 4 | Biopython `translate()` | six frames; `table = 11`; longest stop-free stretch; first codon ATG, GTG or TTG read as Met |
-| 5 | NCBI BLASTP (web) | database `refseq_select`; uncultured/environmental sequences excluded; max target sequences 100; expect threshold 0.05; word size 5; BLOSUM62; gap costs 11/1; conditional compositional adjustment; no low-complexity filter; November 2026 |
-| 7 | Clustal Omega | defaults; `--outfmt=fasta --force` |
-| 8 | `dist.ml()`, `nj()` | `model = "LG"`, starting tree |
-| 8 | `pml()`, `optim.pml()` | WAG, LG, WAG+Γ, LG+Γ compared by AIC; `k = 4` and `optGamma = TRUE` for +Γ; `rearrangement = "NNI"` |
-| 8 | `bootstrap.pml()` | `bs = 100`, `optNni = TRUE`, `mc.cores = 2`; `RNGkind("L'Ecuyer-CMRG")`, `set.seed(1)` |
-| 8 | `root()` | `outgroup = "Escherichia_coli_RpoB_outgroup"`, `resolve.root = TRUE` |
-| 9 | `09_summary.r` | largest share missed at 95% = `1 - 0.05^(1/n)` |
+| Tool or function | Parameters |
+|---|---|
+| bash `sed` | outlet name prefixed to each FASTA header |
+| Clustal Omega (DNA and protein alignments) | defaults; `--outfmt=fasta --force` |
+| `dist.dna()` | `model = "JC69"`, `pairwise.deletion = TRUE` |
+| `cmdscale()` | `k = 10`, `eig = TRUE` |
+| `kmeans()` | `centers` 2 to 10 tested, 5 chosen; `nstart = 25`; `set.seed(123)` |
+| `silhouette()` | Euclidean distances on the ten PCoA axes |
+| `hclust()`, `cutree()` | `method = "average"`, `k = 5` |
+| `medoids()` | Euclidean distances on the ten PCoA axes |
+| `trans()` | `code = 1`, each member read in its medoid's frame |
+| Biopython `translate()` | six frames; `table = 11`; longest stop-free stretch; first codon ATG, GTG or TTG read as Met |
+| NCBI BLASTP (web) | database `refseq_select`; uncultured/environmental sequences excluded; max target sequences 100; expect threshold 0.05; word size 5; BLOSUM62; gap costs 11/1; conditional compositional adjustment; no low-complexity filter; November 2026 |
+| `dist.ml()`, `nj()` | `model = "LG"`, starting tree |
+| `pml()`, `optim.pml()` | WAG, LG, WAG+Γ, LG+Γ compared by AIC; `k = 4` and `optGamma = TRUE` for +Γ; `rearrangement = "NNI"` |
+| `bootstrap.pml()` | `bs = 100`, `optNni = TRUE`, `mc.cores = 2`; `RNGkind("L'Ecuyer-CMRG")`, `set.seed(1)` |
+| `root()` | `outgroup = "Escherichia_coli_RpoB_outgroup"`, `resolve.root = TRUE` |
 
 ## 3. Running the analysis
 
