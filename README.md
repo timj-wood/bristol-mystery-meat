@@ -275,20 +275,20 @@ The files below are key outputs within the analysis, which are mentioned in [sec
 ```
 results/
 ├── 02_aligned_dna.fasta         # Clustal Omega alignment of the 100 DNA sequences (3,897 columns)
-├── 03_cluster_by_outlet.csv     # cluster × outlet counts (k = 5)
-├── 03_cluster_summary.csv       # oone row per cluster: representative, size, length, shorter members, max distance, amino-acid differences
-├── 03_representatives.fasta     # the five medoid sequences, one per cluster
-├── 04_translated.fasta          # the five predicted RpoB proteins submitted to BLASTP
+├── 03_cluster_by_outlet.csv     # Cluster x outlet counts (k = 5)
+├── 03_cluster_summary.csv       # One row per cluster: representative, size, length, shorter members, max distance, amino-acid differences
+├── 03_representatives.fasta     # The five medoid sequences, one per cluster
+├── 04_translated.fasta          # The five predicted RpoB proteins submitted to BLASTP
 ├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query (November 2026)
 ├── 07_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
 ├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
 ├── 08_rpoB_ML_tree.nwk          # rooted ML tree, bootstrap proportions as node labels
-├── 09_final_table.csv           # summarises identified species to their corresponding clusters + outlets
-└── 09_outlet_sampling.csv       # outlet sampling table
+├── 09_final_table.csv           # Summarises identified species to their corresponding clusters + outlets
+└── 09_outlet_sampling.csv       # Outlet sampling table
 figures/
 ├── 03_pcoa_1v2_outlet.png       # PCoA axes 1 and 2, coloured by outlet
 ├── 03_pcoa_3v4_outlet.png       # PCoA axes 3 and 4, coloured by outlet
-├── 03_silhouette.png            # mean silhouette width for k = 2 to 10
+├── 03_silhouette.png            # Mean silhouette width for k = 2 to 10
 ├── 03_pcoa_cluster.png          # PCoA axes 1 and 2, coloured by k-means cluster
 ├── 03_pcoa_3v4_cluster.png      # PCoA axes 3 and 4, coloured by k-means cluster
 └── 08_phylogeny.png             # rooted ML tree with bootstrap percentages
@@ -298,7 +298,7 @@ figures/
 
 ### 5.1 Running everything locally 
 
-Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3-5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids the effort of queue and file upload making this pipeline more autonomous.
+Earlier versions of this pipeline ran the alignments on the University of Bristol's [BluePebble HPC cluster](http://www.bristol.ac.uk/acrc/). However, run locally, the full pipeline takes ~3-5 minutes on a laptop. Running it locally means that anyone reproducing the work does not need an HPC login or a second software environment, and avoids the effort of queue and file upload, making this pipeline more autonomous.
 
 ### 5.2 Sequence clustering
 
@@ -327,11 +327,11 @@ One representative per cluster was used in the next stage using the medoid, the 
 
 |Cluster|n|Representative|Species|Outlets|
 |---|---|---|---|---|
-|1|22|outlet_01_seq022|_Lactiplantibacillus plantarum_|all eight|
-|2|17|outlet_02_seq077|_Staphylococcus aureus_|01 and 02 only|
-|3|22|outlet_01_seq069|_Micrococcus luteus_|all except 07|
-|4|22|outlet_02_seq065|_Brachybacterium alimentarium_|all eight|
-|5|17|outlet_06_seq047|_Bifidobacterium longum_|all except 01 and 03|
+|1|22|outlet_01_seq022|*Lactiplantibacillus plantarum*|all eight|
+|2|17|outlet_02_seq077|*Staphylococcus aureus*|01 and 02 only|
+|3|22|outlet_01_seq069|*Micrococcus luteus*|all except 07|
+|4|22|outlet_02_seq065|*Brachybacterium alimentarium*|all eight|
+|5|17|outlet_06_seq047|*Bifidobacterium longum*|all except 01 and 03|
 
 ### 5.3 Identifying the protein and corresponding species
 
