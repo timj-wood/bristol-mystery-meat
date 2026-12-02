@@ -261,6 +261,30 @@ List each error with the original text and the suggested correction, so I can ma
 [README text pasted here]
 ```
 
+```
+In my R summary script (attached), I give each k-means cluster a species name using a vector written in cluster order (first element = cluster 1, and so on). The cluster numbers come from k-means in an earlier script, which also writes a CSV listing each cluster's number and its representative sequence ID. Questions:
+
+1. What could go wrong with assigning species by position if the cluster numbering changed between runs, and why would R not warn me?
+
+2. How do named vectors work in R, and how do I look values up by name rather than by position? How does `match()` line up the rows of one table with those of another?
+
+3. How can I make the script stop with a clear message if a representative has no species assigned to it?
+
+Please don't write the scripts for me. Explain the concepts and functions so I can make the changes myself.
+```
+
+```
+The clustering script attached still contains exploratory lines carried over from a practical: plots that are drawn but never saved, and a k-means run whose result is not used later.
+
+1. When a script is run with `Rscript`, what happens to a plot that is drawn but not saved to a file?
+
+2. I use `set.seed()` immediately before each `kmeans()`. If I delete an earlier `kmeans()` function and its `set.seed()`, will the results of the later functions change?
+
+3. After tidying the script, how can I check that my output files are unchanged?
+
+Please explain the concepts and functions so I can make the changes myself, rather than rewriting the scripts for me.
+```
+
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/
 
 All code and text in this repository and the accompanying report are my own work. AI was used only to explain concepts and syntax, suggest a report structure, and check my reasoning. 
