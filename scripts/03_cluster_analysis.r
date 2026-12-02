@@ -4,6 +4,9 @@ suppressWarnings(suppressPackageStartupMessages({
   library(ggplot2)
 }))
 
+# Colour-blind-safe colours
+cb_colours <- c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#999999", "#000000")
+
 options(width = 120)
 
 # When this script is run in terminal, using Rscript, a null device pdf is saved, this file is irrelevant
@@ -62,23 +65,25 @@ cat("Cumulative over axes 1-4 (%):", round(sum(variance[1:4]), 1), "\n")
 # 4. PCoA coloured by outlet
 # ===========================
 # No plot titles: the figure captions in the report and README describe each panel
-p1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = outlets)) +
+p1 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = sub("outlet_", "", outlets))) +
   geom_point(size = 3, alpha = 0.8) +
   labs(
     x = paste0("PCoA1 (", round(variance[1], 1), "%)"),
     y = paste0("PCoA2 (", round(variance[2], 1), "%)"),
     colour = "Outlet"
   ) +
-  theme_classic()
+  scale_colour_manual(values = cb_colours) +
+  theme_classic(base_size = 18)
 
-p2 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = outlets)) +
+p2 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = sub("outlet_", "", outlets))) +
   geom_point(size = 3, alpha = 0.8) +
   labs(
     x = paste0("PCoA3 (", round(variance[3], 1), "%)"),
     y = paste0("PCoA4 (", round(variance[4], 1), "%)"),
     colour = "Outlet"
   ) +
-  theme_classic()
+  scale_colour_manual(values = cb_colours) +
+  theme_classic(base_size = 18)
 
 p1
 p2
@@ -150,7 +155,8 @@ p3 <- ggplot(pcoa_df, aes(x = PCoA1, y = PCoA2, colour = Clusters)) +
     y = paste0("PCoA2 (", round(variance[2], 1), "%)"),
     colour = "Cluster"
   ) +
-  theme_classic()
+  scale_colour_manual(values = rev(cb_colours)) +
+  theme_classic(base_size = 18)
 
 p4 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
   geom_point(size = 3, alpha = 0.9) +
@@ -159,7 +165,8 @@ p4 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
     y = paste0("PCoA4 (", round(variance[4], 1), "%)"),
     colour = "Cluster"
   ) +
-  theme_classic()
+  scale_colour_manual(values = rev(cb_colours)) +
+  theme_classic(base_size = 18)
 
 p3
 p4
