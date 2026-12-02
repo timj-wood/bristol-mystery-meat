@@ -16,6 +16,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   └── academic_integrity.md      # AI use statement and prompts
 ├── scripts/
 │   ├── 00_install_r_packages.r    # Install the R packages (run once)
+│   ├── 01_data_prep.sh            # Copy the FASTA files, tag headers with outlet, combine
 │   ├── 02_dna_alignment.sh        # Clustal Omega alignment of the 100 DNA sequences
 │   ├── 03_cluster_analysis.r      # Distances, PCoA, k-means, silhouette, representatives
 │   ├── 04_orf_predict.py          # ORF prediction and translation
@@ -26,8 +27,8 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 │   ├── 09_summary.r               # Summary table: species, clusters and outlets
 │   └── main.sh                    # Runs the whole pipeline end to end
 ├── results/                       # Output of every step, prefixed with the step number
-│   └── 05_blast/                  # BLASTP Descriptions and Hit Table downloads (Nov 2026)
-└── figures/                       # # PCoA and silhouette plots (03_), BLASTP screenshots (05_), phylogeny (08_)
+│   └── 05_blast/                  # BLASTP Descriptions, Hit Table downloads, and IPG results (Nov 2026)
+└── figures/                       # PCoA and silhouette plots (03_), BLASTP screenshots (05_), phylogeny (08_)
 ```
 
 ## 2. Software & hardware used
@@ -194,7 +195,7 @@ Submit the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](http
     <img src="figures/05_blastp_suite.png" width="80%"/>
   </p>
 
-***Fig 1.** BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
+*BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
 #### Step 2: Identify suitable references
 
@@ -210,7 +211,7 @@ A `MULTISPECIES` top hit has no species name of its own, so name it using [step 
     <img src="figures/05_blastp_queries.png" width="80%"/>
   </p>
 
-***Fig 2.** BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* S. aureus *NCTC 8325 (YP_499096.2) is the top hit and* S. argenteus *(WP_000918683.1) the next closest species match in the same genus.*
+*BLASTP results for outlet_02_seq077. The* Results for *drop-down switches between the five queries; the Descriptions table gives the species, percent identity and accession for each hit. Here* *S. aureus* *NCTC 8325 (YP_499096.2) is the top hit and* *S. argenteus* *(WP_000918683.1) the next closest species match in the same genus.*
 
 #### Step 3: Resolve `MULTISPECIES` top hits
  
@@ -220,7 +221,7 @@ If the top hit for a query is a `MULTISPECIES` record (the case for seq022, seq0
     <img src="figures/05_blastp_identical.png" width="80%"/>
   </p>
 
-***Fig 3.** Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown explained in the [methods reflection](docs/methods_reflection.md#identifying-the-protein-and-corresponding-species).*
+*Identical Protein Groups page for WP_180535984.1, the top hit for outlet_01_seq069. The Top Organisms panel on the right gives the species breakdown explained in the [methods reflection](docs/methods_reflection.md#identifying-the-protein-and-corresponding-species).*
  
 #### Step 4: Choose and download references
  
@@ -240,7 +241,7 @@ To fetch all 20 references in one go, paste the accessions (comma-separated, wit
     <img src="figures/05_reference_search.png" width="80%"/>
   </p>
 
-***Fig 4.** NCBI Protein results for the 20 reference accessions, with the Send to > File > FASTA menu open.*
+*NCBI Protein results for the 20 reference accessions, with the Send to > File > FASTA menu open.*
  
 #### Step 5: Resume the pipeline
  

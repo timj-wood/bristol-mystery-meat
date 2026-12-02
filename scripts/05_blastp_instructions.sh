@@ -28,7 +28,7 @@ n_queries=$(grep -c '^>' "$queries")
 echo "Proteins for BLASTP: $n_queries"  # expect 5
 
 # If references are not present, print instructions and stop the pipeline (main.sh)
-# Exit code 2 because otherwise the main.sh script would interpret the absence of references as an erorr
+# Exit code 2 because otherwise the main.sh script would interpret the absence of references as an error
 if [ ! -f "$refs" ] || [ ! -f "$outgroup" ]; then
   echo "Steps 1-4 complete. Step 5 is manual (see README section 3.3):"
   echo "  - BLASTP each sequence in $queries (refseq_select_prot)"
@@ -46,6 +46,6 @@ n_refs=$(grep -c '^>' "$refs")
 n_outgroup=$(grep -c '^>' "$outgroup")
 n_tables=$(ls "$blast_dir"/*.csv 2>/dev/null | wc -l | tr -d ' ')
 
-echo "Queries: $n_queries  References: $n_refs  Outgroup: $n_outgroup  BLAST tables: $n_tables"  # expect 5, 20, 1, 10
+echo "Queries: $n_queries  References: $n_refs  Outgroup: $n_outgroup  BLAST tables: $n_tables"
 
 exit 0  # step 5 complete, OK to continue to step 6
