@@ -4,7 +4,7 @@
 # Exit pipeline upon error or failure
 set -euo pipefail
 
-# Clustlo = Clustal Omega package, default parameters are used
+# clustalo = Clustal Omega package, default parameters are used
 clustalo -i results/01_all_sequences.fasta -o results/02_aligned_dna.fasta --outfmt=fasta --force
 
 # Check it has worked

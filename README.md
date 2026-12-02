@@ -37,7 +37,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 
 | Software | Version used | Used for |
 |---|---|---|
-| bash | macOS & Linux defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
+| Bash | macOS & Linux defaults | scripts 01, 02, 05, 06, 07, `main.sh` |
 | Clustal Omega | 1.2.4 | scripts 02 and 07 (conda env) |
 | R | 4.4.1 | scripts 03, 08 and 09 |
 | ape (R) | 5.8.1 | DNA distances, translation check, NJ tree, rooting, tree plotting |
@@ -258,7 +258,7 @@ The files below are key outputs within the analysis, which are mentioned in the 
 results/
 ├── 02_aligned_dna.fasta         # Clustal Omega alignment of the 100 DNA sequences (3,897 columns)
 ├── 03_cluster_by_outlet.csv     # Cluster x outlet counts (k = 5)
-├── 03_cluster_summary.csv       # One row per cluster: representative, size, length, shorter members, max distance, amino-acid differences
+├── 03_cluster_summary.csv       # One row per cluster: representative, size, length, shorter members, max distance, amino acid differences
 ├── 03_representatives.fasta     # The five medoid sequences, one per cluster
 ├── 04_translated.fasta          # The five predicted RpoB proteins submitted to BLASTP
 ├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query, and IPG tables for the three MULTISPECIES top hits (November 2026)
@@ -280,7 +280,7 @@ figures/
 
 The full reflection, with figures and references, is in [`docs/methods_reflection.md`](docs/methods_reflection.md). In summary:
 
-- **Local run:** the pipeline takes 3–5 minutes on a laptop, so a HPC login is not required to reproduce it.
+- **Local run:** the pipeline takes 3–5 minutes on a laptop, so an HPC login is not required to reproduce it.
 - **Alignment first:** the sequences differ in length and `dist.dna()` compares by position.
 - **JC69 rather than raw distances:** the most distant pair differs at 48% of sites, so multiple substitutions must be corrected for.
 - **k-means on ten PCoA axes:** axes 3 and 4 split the largest group, so two axes were not enough.

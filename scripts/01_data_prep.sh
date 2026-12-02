@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Exit pipeline upon error or failure
-set -eo pipefail
+set -euo pipefail
 
 # Set input and output directories
 in_dir="data/sequences_by_outlet"
