@@ -135,7 +135,8 @@ fi
 echo "Aligned proteins: $(grep -c '^>' results/07_aligned_proteins.fasta)" # expect 26
 echo "Tree file: results/08_rpoB_ML_tree.nwk"
 echo "Tree figure: figures/08_phylogeny.png"
-echo "Final table: results/09_final_table.csv"
+echo "Outlet samples: results/09_outlet_sampling.csv"
+echo "Species distributions: results/09_species_distribution.csv"
 
 cat <<'EOF'
 =====================================================

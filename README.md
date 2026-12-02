@@ -151,7 +151,7 @@ The final lines of a full run should read:
 Aligned proteins: 26
 Tree file: results/08_rpoB_ML_tree.nwk
 Tree figure: figures/08_phylogeny.png
-Final table: results/09_final_table.csv
+Final table: results/09_species_distribution.csv
 =====================================================
 
    __________  __  _______  __    __________________
@@ -264,7 +264,7 @@ results/
 ├── 07_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
 ├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
 ├── 08_rpoB_ML_tree.nwk          # Rooted ML tree, bootstrap proportions as node labels
-├── 09_final_table.csv           # Summarises identified species to their corresponding clusters + outlets
+├── 09_species_distribution.csv  # Summarises identified species to their corresponding clusters + outlets
 └── 09_outlet_sampling.csv       # Outlet sampling table
 figures/
 ├── 03_pcoa_1v2_outlet.png       # PCoA axes 1 and 2, coloured by outlet
