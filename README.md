@@ -292,6 +292,6 @@ The full reflection, with figures and references, is in [`docs/methods_reflectio
 - **References and outgroup:** top hit, next closest species in the genus and two other genera per query; *E. coli* lies outside both ingroup phyla.
 - **Protein tree under LG+Γ:** third codon positions are saturated across phyla, and LG+Γ had the lowest AIC of the four models.
 
-## 6. AI Use 
+## 6. AI use 
 
 AI was used during the course of this assignment, adhering to the University of Bristol's generative AI category 3. All prompts used can be found in [`docs/academic_integrity.md`](docs/academic_integrity.md).
