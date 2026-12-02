@@ -71,7 +71,7 @@ Analysis of a simulated food-poisoning outbreak. Bacteria were isolated from mea
 | `medoids()` | Euclidean distances on the ten PCoA axes |
 | `trans()` | `code = 1`, each member read in its medoid's frame |
 | Biopython `translate()` | six frames; `table = 11`; longest stop-free stretch; first codon ATG, GTG or TTG read as Met |
-| NCBI BLASTP (web) | database `refseq_select`; uncultured/environmental sequences excluded; max target sequences 100; expect threshold 0.05; word size 5; BLOSUM62; gap costs 11/1; conditional compositional adjustment; no low-complexity filter; November 2026 |
+| NCBI BLASTP (web) | database `refseq_select_prot`; uncultured/environmental sequences excluded; max target sequences 100; expect threshold 0.05; word size 5; BLOSUM62; gap costs 11/1; conditional compositional adjustment; no low-complexity filter; November 2026 |
 | `dist.ml()`, `nj()` | `model = "LG"`, starting tree |
 | `pml()`, `optim.pml()` | WAG, LG, WAG+Γ, LG+Γ compared by AIC; `k = 4` and `optGamma = TRUE` for +Γ; `rearrangement = "NNI"` |
 | `bootstrap.pml()` | `bs = 100`, `optNni = TRUE`, `mc.cores = 2`; `RNGkind("L'Ecuyer-CMRG")`, `set.seed(1)` |
@@ -151,7 +151,8 @@ The final lines of a full run should read:
 Aligned proteins: 26
 Tree file: results/08_rpoB_ML_tree.nwk
 Tree figure: figures/08_phylogeny.png
-Final table: results/09_species_distribution.csv
+Outlet samples: results/09_outlet_sampling.csv
+Species distributions: results/09_species_distribution.csv
 =====================================================
 
    __________  __  _______  __    __________________
@@ -260,7 +261,7 @@ results/
 ├── 03_cluster_summary.csv       # One row per cluster: representative, size, length, shorter members, max distance, amino-acid differences
 ├── 03_representatives.fasta     # The five medoid sequences, one per cluster
 ├── 04_translated.fasta          # The five predicted RpoB proteins submitted to BLASTP
-├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query (November 2026)
+├── 05_blast/                    # BLASTP Descriptions and Hit Table for each query, and IPG tables for the three MULTISPECIES top hits (November 2026)
 ├── 07_aligned_proteins.fasta    # Clustal Omega alignment of the 26 proteins
 ├── 08_model_comparison.csv      # AIC for WAG, LG, WAG+Γ and LG+Γ
 ├── 08_rpoB_ML_tree.nwk          # Rooted ML tree, bootstrap proportions as node labels
