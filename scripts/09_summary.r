@@ -5,13 +5,24 @@
 options(width = 120)
 
 counts <- read.csv("results/03_cluster_by_outlet.csv", row.names = 1)  # clusters x outlets
+cluster_summary <- read.csv("results/03_cluster_summary.csv")
 
-# Species per cluster, from the BLASTP top hit of its representative (README section 3.3)
-species <- c("Lactiplantibacillus plantarum",   # Cluster 1 - outlet_01_seq022
-             "Staphylococcus aureus",           # Cluster 2 - outlet_02_seq077
-             "Micrococcus luteus",              # Cluster 3 - outlet_01_seq069
-             "Brachybacterium alimentarium",    # Cluster 4 - outlet_02_seq065
-             "Bifidobacterium longum")          # Cluster 5 - outlet_06_seq047
+# Species per representative, from its BLASTP top hit (README section 3.3)
+species_by_rep <- c(
+  outlet_01_seq022 = "Lactiplantibacillus plantarum",
+  outlet_02_seq077 = "Staphylococcus aureus",
+  outlet_01_seq069 = "Micrococcus luteus",
+  outlet_02_seq065 = "Brachybacterium alimentarium",
+  outlet_06_seq047 = "Bifidobacterium longum"
+)
+
+# Stop if clustering chose a representative that was never searched with BLASTP
+stopifnot("A representative has no species - redo the BLASTP step" =
+            all(cluster_summary$Representative %in% names(species_by_rep)))
+
+# One species per row of counts, in cluster order
+reps <- cluster_summary$Representative[match(as.integer(rownames(counts)), cluster_summary$Cluster)]
+species <- unname(species_by_rep[reps])
 
 present <- counts > 0
 
@@ -23,8 +34,7 @@ final_table <- data.frame(
   Outlets   = apply(present, 1, function(x) paste(colnames(counts)[x], collapse = " "))
 )
 
-
-write.csv(final_table, "results/09_final_table.csv", row.names = FALSE)
+write.csv(final_table, "results/09_species_distribution.csv", row.names = FALSE)
 
 # Sampling depth per outlet. "Not found" depends on how many isolates were sequenced: if a taxon made up a fraction p of an outlet's isolates, 
 # the chance of missing it in n isolates is (1 - p)^n. Solving (1 - p)^n = 0.05 gives the largest share a taxon could
