@@ -4,7 +4,7 @@ suppressWarnings(suppressPackageStartupMessages({
   library(ggplot2)
 }))
 
-# Colour-blind-safe colours
+# Colour-blind safe colours
 cb_colours <- c("#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7", "#999999", "#000000")
 
 options(width = 120)
@@ -211,29 +211,37 @@ write.FASTA(del.gaps(alignment[reps]), "results/03_representatives.fasta")
 # ==========================================================
 # 10. Checking the clusters and their representatives
 # ==========================================================
+
 clusters <- km_optimal$cluster
 same_cluster <- outer(clusters, clusters, "==")
 
-# (a) Does a different method, run on the JC69 distances themselves, find the same groups?
-#     k-means and the silhouette widths both use Euclidean distances in PCoA space,
-#     so average-linkage hierarchical clustering is an independent check
+# Some checks:
+#
+# Does a different method, run on the JC69 distances themselves, find the same groups?
+# 
+# k-means and the silhouette widths both use Euclidean distances in PCoA space,
+# so average-linkage hierarchical clustering is an independent check
 hc <- cutree(hclust(jc_dist, method = "average"), k = optimal_k)
 print(table(kmeans = clusters, hclust = hc))
 
-# (b) How far apart are sequences within a cluster compared with between clusters? (raw p-distance)
+# How far apart are sequences within a cluster compared with between clusters? (raw p-distance)
+#
 cat("Largest within-cluster distance:", round(max(raw_mat[same_cluster]), 3), "\n")
 cat("Smallest between-cluster distance:", round(min(raw_mat[!same_cluster]), 3), "\n")
 
-# (c) A representative must be full length, otherwise the ORF predicted in step 4 would be partial
+# A representative must be full length, otherwise the ORF predicted in step 4 would be partial
+#
 full_length <- tapply(seq_length, clusters, max)[as.character(clusters)]
 truncated <- seq_length < full_length
 cat("Sequences shorter than the longest in their cluster:", sum(truncated), "of", length(truncated), "\n")
 stopifnot("A representative is truncated - choose the medoid among full-length sequences" = !truncated[med])
 
-# (d) Do the other members of a cluster encode the same protein as its representative?
-#     Every member is translated in the reading frame of its representative (the representative's
-#     alignment columns); codons containing a gap become X and are ignored. ape's trans() only offers
-#     genetic codes 1-6, and code 1 translates internal codons identically to the bacterial code (11)
+# Do the other members of a cluster encode the same protein as its representative?
+# 
+# Every member is translated in the reading frame of its representative (the representative's
+# alignment columns); codons containing a gap become X and are ignored. ape's trans() only offers
+# genetic codes 1-6, and code 1 translates internal codons identically to the bacterial code (11)
+#
 aln_mat <- as.character(as.matrix(alignment))
 aa_differences <- sapply(med, function(m) {
   members <- which(clusters == clusters[m])
