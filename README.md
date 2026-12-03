@@ -143,7 +143,7 @@ bash scripts/main.sh 8   # rerun only the phylogeny and summary
  
 
 >[!TIP]
->The BLASTP results and reference files are committed, so a fresh clone runs every step without the [manual BLASTP step](#33-manual-step-blastp-and-reference-selection). 
+>The BLASTP results and reference files are committed, so a fresh clone runs end-to-end. 
 
 The final lines of a full run should read:
 
