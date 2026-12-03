@@ -170,7 +170,7 @@ p4 <- ggplot(pcoa_df, aes(x = PCoA3, y = PCoA4, colour = Clusters)) +
 
 p3
 p4
-ggsave("figures/03_pcoa_cluster.png", p3, width = 7, height = 6, dpi = 300)
+ggsave("figures/03_pcoa_1v2_cluster.png", p3, width = 7, height = 6, dpi = 300)
 ggsave("figures/03_pcoa_3v4_cluster.png", p4, width = 7, height = 6, dpi = 300)
 
 

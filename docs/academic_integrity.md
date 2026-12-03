@@ -287,4 +287,4 @@ Please explain the concepts and functions so I can make the changes myself, rath
 
 The ASCII art in `main.sh` was produced with https://patorjk.com/software/taag/
 
-All code and text in this repository and the accompanying report are my own work. AI was used only to explain concepts and syntax, suggest a report structure, and check my reasoning. 
+All code and text in this repository and the accompanying report are my own work. AI was used only to explain concepts and syntax, suggest a report structure, check my reasoning, and for spelling and grammar checks. 

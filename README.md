@@ -196,7 +196,7 @@ Submit the five sequences in `results/04_translated.fasta` to [NCBI BLASTP](http
     <img src="figures/05_blastp_suite.png" width="80%"/>
   </p>
 
-*BLASTP submission page: query pasted from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
+*BLASTP submission page: query uploaded from `results/04_translated.fasta`, database set to RefSeq Select proteins, and Exclude: uncultured/environmental sample sequences ticked.*
  
 #### Step 2: Identify suitable references
 
@@ -280,7 +280,7 @@ figures/
 
 The full reflection, with figures and references, is in [`docs/methods_reflection.md`](docs/methods_reflection.md). In summary:
 
-- **Local run:** the pipeline takes 3–5 minutes on a laptop, so an HPC login is not required to reproduce it.
+- **Local run:** the pipeline takes 3-5 minutes on a laptop, so an HPC login is not required to reproduce it.
 - **Alignment first:** the sequences differ in length and `dist.dna()` compares by position.
 - **JC69 rather than raw distances:** the most distant pair differs at 48% of sites, so multiple substitutions must be corrected for.
 - **k-means on ten PCoA axes:** axes 3 and 4 split the largest group, so two axes were not enough.
