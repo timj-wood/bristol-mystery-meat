@@ -294,4 +294,4 @@ The full reflection, with figures and references, is in [`docs/methods_reflectio
 
 ## 6. AI use 
 
-AI was used during the course of this assignment, adhering to the University of Bristol's generative AI category 3. All prompts used can be found in [`docs/academic_integrity.md`](docs/academic_integrity.md).
+AI was used during the course of this assignment, adhering to the [University of Bristol's generative AI category 3](https://www.bristol.ac.uk/students/support/academic-advice/using-artificial-intelligence/). All prompts used can be found in [`docs/academic_integrity.md`](docs/academic_integrity.md).
