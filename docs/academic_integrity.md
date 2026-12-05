@@ -31,8 +31,7 @@ My R script (run with `Rscript`) prints a lot of console output I don't want, an
 
 3. Fitting a maximum likelihood tree with phangorn (`pml()` or `optim.pml()`) prints optimisation progress at every step. Is there an argument that controls how much of this is shown?
 
-Please explain how each approach works rather than editing my script
-for me.
+Please explain how each approach works rather than editing my script for me.
 ```
 
 ```
